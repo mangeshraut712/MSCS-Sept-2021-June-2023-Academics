@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block header %}
+
+{% endblock %}
+
+{% block title %}
+Our Bikes
+{% endblock %}
+
+{% block content %}
+
+<h1>Our Bikes</h1>
+<p>
+    Compare wheel sizes and available units.
+</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Wheels</th>
+      <th>Size (in)</th>
+      <th>Motor</th>
+      <th>Folding</th>
+      <th>Available</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bike in bikes %}
+    <tr>
+      <td>{{ bike.name }}</td>
+      <td><span class="d-md-none">Wheels </span>{{ bike.wheels }}</td>
+      <td><span class="d-md-none">Size (in) </span>{{ bike.size }}</td>
+      <td><span class="d-md-none">Motor </span>{{ bike.motor }}</td>
+      <td><span class="d-md-none">Folding </span>{{ bike.folding }}</td>
+      <td><span class="d-md-none">Available </span>{{ bike.available }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

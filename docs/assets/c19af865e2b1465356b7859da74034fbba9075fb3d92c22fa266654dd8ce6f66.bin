@@ -1,0 +1,51 @@
+--- a/emu/port/dis.c
++++ b/emu/port/dis.c
+@@ -7,0 +8 @@
++#include	"quantum.h"
+@@ -30,0 +32 @@
++extern ulong	kerndate;
+@@ -34 +35,0 @@
+-
+@@ -38,0 +40 @@
++
+@@ -160 +162 @@
+-	n->quanta = PQUANTA;
++	n->quanta = p == nil ? PQUANTA : p->quanta;
+@@ -708,0 +711 @@
++	p->flags &= ~Ptimesliceflag;
+@@ -1052,0 +1056 @@
++
+@@ -1055,0 +1060,2 @@
++			r->flags |= Ptimesliceflag;
++
+@@ -1060,7 +1066,14 @@
+-			if(isched.runhd != nil)
+-			if(r == isched.runhd)
+-			if(isched.runhd != isched.runtl) {
+-				isched.runhd = r->link;
+-				r->link = nil;
+-				isched.runtl->link = r;
+-				isched.runtl = r;
++			/* A blocked or exited process no longer owns the head. */
++			if(r == isched.runhd){
++				if(r->flags & Ptimesliceflag){
++					/* Round up so a one-instruction slice can grow. */
++					r->quanta += (r->quanta + 1) / 2;
++					if(r->quanta > MAX_QUANTUM)
++						r->quanta = MAX_QUANTUM;
++				}
++				if(r != isched.runtl){
++					isched.runhd = r->link;
++					r->link = nil;
++					isched.runtl->link = r;
++					isched.runtl = r;
++				}
+@@ -1093 +1106 @@
+-	if(vflag)
++	if(vflag){
+@@ -1094,0 +1108,5 @@
++		print("Host owner: \"%s\"\n", eve);
++		print("Kernel built on: %lud\n", kerndate);
++		print("Build time in hours, minutes and seconds: %02lud:%02lud:%02lud\n",
++			(kerndate / 3600) % 24, (kerndate / 60) % 60, kerndate % 60);
++	}

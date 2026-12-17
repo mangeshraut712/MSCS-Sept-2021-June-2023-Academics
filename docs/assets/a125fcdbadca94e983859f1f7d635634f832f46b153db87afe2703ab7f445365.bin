@@ -1,0 +1,26 @@
+--- a/UI/CriminalDisplay.java
++++ b/UI/CriminalDisplay.java
+@@ -261,7 +261,20 @@
+ 				try {
+ 					CrimeDB_Functions db = new CrimeDB_Functions();
+-					if(db.delete_criminal(criminalId.getText()))
+-						JOptionPane.showMessageDialog(frame, "Report deleted successfuly!");
+-					frame.setVisible(false);
++					String id = criminalId.getText();
++                    if (!db.delete_criminal(id)) {
++                        JOptionPane.showMessageDialog(frame, "Report no longer exists");
++                        return;
++                    }
++                    java.nio.file.Path folder = java.nio.file.Path.of("criminals");
++                    try {
++                        if (!id.matches("[0-9]+") || java.nio.file.Files.isSymbolicLink(folder)) {
++                            throw new java.io.IOException("Cannot determine photo location");
++                        }
++                        java.nio.file.Files.deleteIfExists(folder.resolve(id + ".jpg"));
++                        JOptionPane.showMessageDialog(frame, "Report deleted successfully");
++                    } catch (java.io.IOException | SecurityException ex) {
++                        JOptionPane.showMessageDialog(frame, "Report deleted. Check the photo manually.");
++                    }
++                    frame.setVisible(false);
+ 					OfficerCriminals.main(null);
+ 				} catch (ClassNotFoundException | SQLException e1) {

@@ -1,0 +1,24 @@
+GNU Octave 10.3.0
+PASS colors
+PASS edges
+PASS circles
+PASS testSeams
+Grayscale accuracy: 60.00%
+Gradient accuracy: 92.57%
+PASS cars
+PASS clustering
+PASS @() page (1, output)
+PASS @() page (2, output)
+PASS video 1 (1599 frames)
+PASS video 2 (925 frames)
+All four files matched the earlier run byte for byte.
+1600,900,1599
+926,618,925
+PASS page 1: all 8,415,000 output pixels match the source mapping
+Page 1 (459x605): corner error 6.47e-08, inverse error 9.04e-09, RGB differences 0/8415000
+PASS page 2: all 8,415,000 output pixels match the source mapping
+Page 2 (768x1024): corner error 5.37e-09, inverse error 1.19e-09, RGB differences 0/8415000
+b782aa550e85dfff560c4e09be8ea3b0a9f1c2e0d7025e6ef29fc4cb1252912a  page1.png
+74ba7a13e3a58c3573dc2bc5cd602d91ae2602661fab926f37ae5f919f94fe72  page2.png
+2f5ae7b35f66ab08d00b4062014d2adb7507bc8bd62e6bfc89fc9b7a34a136ff  input_1.mp4
+17b9d24685d0f94263363670dfa7b7ccfcd8cb719d609107cd29e0545f99e6da  input_2.mp4

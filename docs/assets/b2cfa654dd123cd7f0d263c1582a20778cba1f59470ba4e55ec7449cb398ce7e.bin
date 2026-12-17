@@ -1,0 +1,53 @@
+init: starting shell
+;
+ls '#K'
+#K/skelctl
+#K/skeldata
+;
+echo aoeuAOEU asdfASDF
+aoeuAOEU asdfASDF
+;
+bind -a '#S' /dev
+;
+kfs: initializing minimal user table
+;
+bind -bc /n/kfs/tmp /tmp
+;
+echo hello > /tmp/a
+;
+echo world > /tmp/b
+;
+echo bind /tmp/a /tmp/b > '#K/skelctl'
+;
+cat '#K/skeldata'
+hello
+;
+echo match > '#K/skeldata'
+;
+cat /tmp/a /tmp/b
+match
+match
+;
+echo bind /tmp/no /tmp/b > '#K/skelctl'
+;
+cat '#K/skeldata'
+match
+;
+echo error > '#K/skeldata'
+echo: write error: cannot open first mirror
+;
+cat /tmp/b
+match
+;
+echo shortx > /tmp/b
+;
+echo bind /tmp/a /tmp/b > '#K/skelctl'
+;
+echo fail > '#K/skeldata'
+echo: write error: mirror sizes unavailable or unequal
+;
+cat /tmp/a /tmp/b
+match
+shortx
+;
+PC-CHECK PASS

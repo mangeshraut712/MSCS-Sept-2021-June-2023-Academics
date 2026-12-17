@@ -1,0 +1,1 @@
+{"title": "SQLite table definitions", "text": "CREATE TABLE \"bikes\" (\n\t\"id\"\tTEXT,\n\t\"name\"\tTEXT NOT NULL,\n\t\"wheels\"\tINTEGER,\n\t\"size\"\tINTEGER,\n\t\"motor\"\tINTEGER,\n\t\"folding\"\tINTEGER,\n\t\"image\"\tTEXT,\n\t\"available\"\tINTEGER,\n\tPRIMARY KEY(\"id\")\n)"}

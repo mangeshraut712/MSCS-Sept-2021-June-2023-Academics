@@ -1,0 +1,113 @@
+init: starting shell
+;
+ls '#K'
+#K/skelctl
+#K/skeldata
+;
+echo aoeuAOEU fgcrl IDHTN xbm asdfASDF
+aoeuAOEU fgcrl IDHTN xbm asdfASDF
+;
+bind -a '#S' /dev
+;
+kfs: initializing minimal user table
+;
+bind -bc /n/kfs/tmp /tmp
+;
+cat '#K/skeldata'
+cat: error reading #K/skeldata: bind two disks before reading
+;
+echo test > '#K/skeldata'
+echo: write error: bind two disks before writing
+;
+bind -a '#K' /dev
+;
+cd /tmp
+;
+echo hello > file1
+;
+echo world > file2
+;
+echo file1 file2 > /dev/skelctl
+echo: write error: unknown control message "file1 file2"
+;
+echo bind file1 file2 > /dev/skelctl
+;
+echo mirror > /dev/skeldata
+;
+cat file1 file2
+mirror
+mirror
+;
+cat /dev/skeldata
+mirror
+;
+echo hello > /tmp/a
+;
+echo world > /tmp/b
+;
+echo bind /tmp/a /tmp/b > '#K/skelctl'
+;
+cat '#K/skeldata'
+hello
+;
+echo bind /tmp/b /tmp/b > '#K/skelctl'
+echo: write error: need two distinct mirror paths
+;
+cat '#K/skeldata'
+hello
+;
+echo match > '#K/skeldata'
+;
+cat /tmp/a /tmp/b
+match
+match
+;
+echo bind /tmp/no /tmp/b > '#K/skelctl'
+;
+cat '#K/skeldata'
+match
+;
+echo error > '#K/skeldata'
+echo: write error: cannot open first mirror
+;
+cat /tmp/b
+match
+;
+echo bind /tmp/a /tmp/missing > '#K/skelctl'
+;
+echo error > '#K/skeldata'
+echo: write error: cannot open second mirror
+;
+cat /tmp/a
+match
+;
+echo bind /tmp/no /tmp/missing > '#K/skelctl'
+;
+cat '#K/skeldata'
+cat: error reading #K/skeldata: both mirror reads failed
+;
+echo shortx > /tmp/b
+;
+echo bind /tmp/a /tmp/b > '#K/skelctl'
+;
+echo fail > '#K/skeldata'
+echo: write error: mirror sizes unavailable or unequal
+;
+cat /tmp/a /tmp/b
+match
+shortx
+;
+echo world > /tmp/b
+;
+echo bind /tmp/b /tmp/a > '#K/skelctl'
+;
+cat '#K/skeldata'
+world
+;
+echo restored > '#K/skeldata'
+;
+cat /tmp/a /tmp/b
+restored
+restored
+;
+PC-CHECK PASS

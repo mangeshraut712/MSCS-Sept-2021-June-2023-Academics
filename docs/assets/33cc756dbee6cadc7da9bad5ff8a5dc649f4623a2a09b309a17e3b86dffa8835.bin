@@ -1,0 +1,1383 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Koi8aMrCFZYB"
+   },
+   "source": [
+    "# DSCI 521 Group project (Summer 21/22)\n",
+    "**Sentiment Analysis and Emotion Detection from Text**\n",
+    "\n",
+    "**Drexel University**\n",
+    "\n",
+    "### Project submission group\n",
+    "- Group member 1\n",
+    "    - Name: Mangesh Raut\n",
+    "    - Email: student@example.org\n",
+    "- Group member 2\n",
+    "    - Name: Josh Clark\n",
+    "    - Email: student@example.org\n",
+    "- Group member 3\n",
+    "    - Name: Mobin Rahimi\n",
+    "    - Email: student@example.org\n",
+    "- Group member 4\n",
+    "    - Name: Will Wu\n",
+    "    - Email: student@example.org\n",
+    "\n",
+    "**Revised analysis.** The original submission and its saved outputs remain in the adjacent 2022 notebook. Run this copy from the first cell after installing the packages in the course guide."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "6Y16V1SHF57i"
+   },
+   "source": [
+    "## Introduction\n",
+    "\n",
+    "In the recent years, lots of research was conducted in NLP for understanding meaning from text, but there are still many gaps, and much work to be done in this field. \n",
+    "\n",
+    "Traditional NLP usually only detects positive or negative meaning, which is biased as emotion is hard to detect in text. But given labeled data, a machine can learn how to detect sentiment from digital text and understand a lot more meaning than simply positive or negative.\n",
+    "\n",
+    "Such method can be applied to monitore social media posts for hate speech and discrimination, monitoring product reviews for problems and ranking them in priority based on customer response. In addition, identifying mental health issues and self harm risk on social media or messaging apps can be a great application of this method.\n",
+    "\n",
+    "\n",
+    "Our dataset was obtained from the Kaggle Machine Learning and Data Science Community.\n",
+    "https://www.kaggle.com/datasets/pashupatigupta/emotion-detection-from-text"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "niYL3y6sozss"
+   },
+   "source": [
+    "## Related work\n",
+    "\n",
+    "Emotion detection has gained a lot of attention in the past decade. As mental health has been recognized a global issue, researchers have done research on emotion detection in suicide notes as well as depression detection by artificial intelligence. Besides, pieces of research have been conducted on emotion detection in instant messaging and social media ."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "kyPygtY3o2_o"
+   },
+   "source": [
+    "## Our approach\n",
+    "\n",
+    "We summarize tokens by emotion and measure tweet polarity with TextBlob. Both classifiers use sparse word counts from a vocabulary fitted on the training split. The exploratory summaries do not enter the fitted models."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "6IQ1kWJWGGXA"
+   },
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "from textblob import TextBlob\n",
+    "from collections import Counter\n",
+    "from wordcloud import WordCloud\n",
+    "from sklearn.linear_model import LogisticRegression\n",
+    "from sklearn.naive_bayes import MultinomialNB\n",
+    "from sklearn.feature_extraction.text import CountVectorizer,TfidfVectorizer\n",
+    "from sklearn.metrics import accuracy_score,confusion_matrix,classification_report\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "\n",
+    "def loadDataset():\n",
+    "  return pd.read_csv('./tweet_emotions.csv', delimiter=',')\n",
+    "\n",
+    "TwitterDataset = loadDataset()\n",
+    "print(TwitterDataset[:10])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "YLwzyLPBgg0B"
+   },
+   "source": [
+    "Our dataset includes tweets of different emotions, and below we can see the count of each value(emotion)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "_NEyBwolGxTt"
+   },
+   "outputs": [],
+   "source": [
+    "# Value counts of emotions\n",
+    "TwitterDataset['sentiment'].value_counts()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "BTY4hkdTgoN7"
+   },
+   "source": [
+    "Here, we visualize the values of our dataset by matplotlib library.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "8NgfZ3TCIijJ"
+   },
+   "outputs": [],
+   "source": [
+    "from matplotlib import pyplot as plt\n",
+    "\n",
+    "def graphValueCounts(dataset):\n",
+    "  valueCounts = dataset.value_counts()\n",
+    "  fig, ax = plt.subplots(figsize=(10, 4), layout='constrained')\n",
+    "  ax.bar(valueCounts.index, valueCounts)\n",
+    "  ax.set(xlabel='Emotion', ylabel='Tweets')\n",
+    "  plt.setp(ax.get_xticklabels(), rotation=30, ha='right')\n",
+    "  plt.show()\n",
+    "\n",
+    "graphValueCounts(TwitterDataset['sentiment'])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "HKz4eqycNTj7"
+   },
+   "source": [
+    "## Usefulness of sentiments and class imbalance\n",
+    "\n",
+    "In this step, we redefine the  emotions. For example, we merge anger and hate into one value."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "tfYWneRHNcko",
+    "scrolled": true
+   },
+   "outputs": [],
+   "source": [
+    "# Reload dataset so this cell can be run in succession\n",
+    "TwitterDataset = loadDataset()\n",
+    "\n",
+    "# Drop the tweet_id column because we don't need it\n",
+    "TwitterDataset.drop('tweet_id', axis=1, inplace=True)\n",
+    "\n",
+    "TwitterDataset['sentiment'] = TwitterDataset['sentiment'].replace(\n",
+    "    {'fun': 'happiness', 'hate': 'anger'}\n",
+    ")\n",
+    "\n",
+    "# Remove 'boredom', 'enthusiasm', 'relief', and 'empty'\n",
+    "TwitterDataset = TwitterDataset[~TwitterDataset['sentiment'].isin(['boredom', 'enthusiasm', 'relief', 'empty'])]\n",
+    "\n",
+    "# Reset index so that its ready to be filtered again\n",
+    "TwitterDataset.reset_index(drop=True, inplace=True)\n",
+    "\n",
+    "# Show the exact count of each sentiment\n",
+    "print(TwitterDataset['sentiment'].value_counts())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "Zzp_8u3pZ1lW"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset.info()\n",
+    "TwitterDataset.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "hN7hI-h1bq4F"
+   },
+   "outputs": [],
+   "source": [
+    "# Cap each emotion reproducibly before splitting the data.\n",
+    "TwitterDataset = pd.concat([\n",
+    "    group.sample(n=min(len(group), 3000), random_state=45)\n",
+    "    for _, group in TwitterDataset.groupby('sentiment')\n",
+    "], ignore_index=True)\n",
+    "graphValueCounts(TwitterDataset['sentiment'])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "ZpcXQPKsZ1lW"
+   },
+   "source": [
+    "# EDA\n",
+    "Exploratory Data Analysis (EDA) is an approach to analyze the data using visual techniques. It is used to discover trends, patterns, or to check assumptions with the help of statistical summary and graphical representations."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "3gYjZ8LfZ1lX"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset['sentiment'].value_counts(normalize=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "vm90QbaMZ1lX"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset['text_length'] = TwitterDataset['content'].astype(str).apply(len)\n",
+    "TwitterDataset['text_word_count'] = TwitterDataset['content'].apply(lambda x: len(str(x).split()))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "jwmnxJc_Z1lX"
+   },
+   "outputs": [],
+   "source": [
+    "plt.figure(figsize=(8, 4))\n",
+    "sns.histplot(TwitterDataset['text_length'])\n",
+    "plt.xlim([0, 200]);\n",
+    "plt.xlabel('Tweet length (characters)')\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "O7to9kE0Z1lY"
+   },
+   "outputs": [],
+   "source": [
+    "plt.figure(figsize=(10, 5))\n",
+    "sns.boxplot(x=\"sentiment\", y=\"text_word_count\", data=TwitterDataset)\n",
+    "plt.ylabel(\"Words per tweet\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "lAng1HqfZ1lY"
+   },
+   "outputs": [],
+   "source": [
+    "fig, (ax1, ax2)  = plt.subplots(nrows=1, ncols=2, figsize=(12,8))\n",
+    "sizes = TwitterDataset['sentiment'].value_counts()\n",
+    "labels = sizes.index\n",
+    "ax2.pie(sizes, startangle=60, labels=labels, autopct='%1.0f%%', pctdistance=0.8)\n",
+    "ax2.add_artist(plt.Circle((0,0),0.4,fc='white'))\n",
+    "sns.countplot(y=\"sentiment\", data=TwitterDataset, ax=ax1)\n",
+    "ax1.set_title(\"Count of each emotion\")\n",
+    "ax2.set_title(\"Percentage of each emotion\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Pt7ktIJbiBXV"
+   },
+   "source": [
+    "In this step, we do sentiment analysis by using Textblob library. Our sentiments are classified as positive, negative, or neutral."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "x1OY1ekOZ1lY"
+   },
+   "outputs": [],
+   "source": [
+    "def get_sentiment(text):\n",
+    "    blob = TextBlob(text)\n",
+    "    sentiment = blob.sentiment.polarity\n",
+    "    if sentiment > 0:\n",
+    "        result = \"Positive\"\n",
+    "    elif sentiment < 0:\n",
+    "        result = \"Negative\"\n",
+    "    else:\n",
+    "        result = \"Neutral\"\n",
+    "    return result     "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "qC0UgKg9Z1lY"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset[\"sentiment_emotions\"] = TwitterDataset[\"content\"].apply(get_sentiment)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "GE0vQjXQZ1lY"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "IHaR_qwKZ1lZ"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset.groupby(['sentiment', 'sentiment_emotions']).size()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "agZLgK7SZ1lZ"
+   },
+   "outputs": [],
+   "source": [
+    "## Compare TextBlob polarity with the seven emotion labels"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "ARdNqetgZ1lZ"
+   },
+   "outputs": [],
+   "source": [
+    "sns.catplot(x='sentiment',hue='sentiment_emotions',data=TwitterDataset,kind='count',height=8,aspect=2)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "72BmKau3gSVC"
+   },
+   "source": [
+    "## Data cleaning\n",
+    "\n",
+    "Data cleaning is one of the most important processes during big data analysis as a tidy dataset that has a clear structure can be easily analyzed, modeled and visualized."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "HGC_lBfcgvw-"
+   },
+   "source": [
+    "### Cleaning data in preparation for tokenization\n",
+    "\n",
+    "Cleaning the dataset is a significant step in our project, as unsanitized text negatively impacts accuracy of our classifier."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "q6fLc6sgjLCD"
+   },
+   "outputs": [],
+   "source": [
+    "print(TwitterDataset[:10])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "fCijMJVE2Tqa"
+   },
+   "outputs": [],
+   "source": [
+    "# Install neattext before starting this notebook. See the course README."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "dXUPN3cZjgdB"
+   },
+   "source": [
+    "Now, we do preprocessing by using regular expression operations (re) function to clean our content. "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "fRipYWH7hzRQ"
+   },
+   "outputs": [],
+   "source": [
+    "import re\n",
+    "import neattext as nt\n",
+    "\n",
+    "# Remove obstructions that would hinder tokenization or be hard to remove after\n",
+    "def cleanText(content):\n",
+    "    # Make everything lowercase\n",
+    "    content = content.lower()\n",
+    "    \n",
+    "    # Remove website URLs\n",
+    "    content = re.sub(r'((https?|ftp|smtp):\\/\\/)?(www.)?[a-z0-9]+\\.[a-z]+(\\/[a-z0-9-_#]+\\/?)*', ' ', content)\n",
+    "\n",
+    "    # Remove ending punctuation and hyphens between words and separate with a space instead\n",
+    "    content = re.sub(r'(?<=\\w)([\\.!?,-]+)(?=\\w+)',' ', content)\n",
+    "    \n",
+    "    # Remove twitter handles\n",
+    "    content = re.sub(r'(@\\w+)', '', content)\n",
+    "    \n",
+    "    # Use neattext to automate some text cleaning\n",
+    "    tf = nt.TextFrame(content)\n",
+    "    tf.remove_urls()\n",
+    "    \n",
+    "    # Switch to normal regex to remove ending punctuation and hyphens between words\n",
+    "    content = tf.text\n",
+    "    content = re.sub(r'(?<=\\w)([\\.!?-]+)(?=\\w+)','', content)\n",
+    "    \n",
+    "    # Switch back to neattext for the other functions\n",
+    "    tf = nt.TextFrame(content)\n",
+    "    tf.remove_emails()\n",
+    "    tf.remove_phone_numbers()\n",
+    "    tf.remove_numbers()\n",
+    "    tf.remove_emojis()\n",
+    "#     tf.remove_stopwords()\n",
+    "    \n",
+    "    # Switch to regex to remove twitter handles\n",
+    "    content = tf.text\n",
+    "    content = re.sub(r'(@\\w+)', '', content)\n",
+    "    \n",
+    "    # Use neattext again to remove punctuation\n",
+    "    tf = nt.TextFrame(content)\n",
+    "    tf.remove_special_characters()\n",
+    "    \n",
+    "    # Use regex to undo some texting slang\n",
+    "    content = tf.text\n",
+    "    content = re.sub(r'(?<=\\W)(u)(?=\\W)', 'you', content)\n",
+    "    content = re.sub(r'(?<=\\W)(bc)(?=\\W)', 'because', content)\n",
+    "    content = re.sub(r'(?<=\\W)(bf)(?=\\W)', 'boyfriend', content)\n",
+    "    content = re.sub(r'(?<=\\W)(gf)(?=\\W)', 'girlfriend', content)\n",
+    "    content = re.sub(r'(?<=\\W)(n)(?=\\W)', 'and', content)\n",
+    "    content = re.sub(r'(?<=\\W)(rn)(?=\\W)', 'right now', content)\n",
+    "    content = re.sub(r'(?<=\\W)(r)(?=\\W)', 'are', content)\n",
+    "    content = re.sub(r'(?<=\\W)(y)(?=\\W)', 'why', content)\n",
+    "    content = re.sub(r'(?<=\\W)(b)(?=\\W)', 'be', content)\n",
+    "    content = re.sub(r'(?<=\\W)(w)(?=\\W)', 'with', content)\n",
+    "    \n",
+    "    # Remove successive whitespace\n",
+    "    content = re.sub(r'\\s{2,}', ' ', content)\n",
+    "    \n",
+    "    return content\n",
+    "\n",
+    "# Create a new object for the processed tweets and print it\n",
+    "CleanDataset = TwitterDataset.copy()\n",
+    "CleanDataset['content'] = CleanDataset['content'].apply(cleanText)\n",
+    "\n",
+    "print(CleanDataset[:10])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "r-XJYJLfZ1la"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset['CleanText'] = CleanDataset['content']"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "ciZQRGxMZ1la"
+   },
+   "outputs": [],
+   "source": [
+    "TwitterDataset"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "QlfpakULkaxP"
+   },
+   "source": [
+    "Below, we extract the keywords of each emotion from our content in seperate dictionaries and visualize the most common words."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "B2b1gICaZ1la"
+   },
+   "outputs": [],
+   "source": [
+    "def extract_keywords(text,num=50):\n",
+    "    tokens = [ tok for tok in text.split()]\n",
+    "    most_common_tokens = Counter(tokens).most_common(num)\n",
+    "    return dict(most_common_tokens)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "L0H6I3f3Z1lb"
+   },
+   "outputs": [],
+   "source": [
+    "emotion_list = TwitterDataset['sentiment'].unique().tolist()\n",
+    "emotion_list"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "0mP0hDsTZ1lb"
+   },
+   "outputs": [],
+   "source": [
+    "surprise_list = TwitterDataset[TwitterDataset['sentiment'] == 'surprise']['CleanText'].tolist()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "2TCAFcT8Z1lb"
+   },
+   "outputs": [],
+   "source": [
+    "surprise_list"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "954h_jaSZ1lc"
+   },
+   "outputs": [],
+   "source": [
+    "surprise_doc = ' '.join(surprise_list)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "7N1LK61UZ1lc"
+   },
+   "outputs": [],
+   "source": [
+    "surprise_doc"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "gqbhxTYbZ1lc"
+   },
+   "outputs": [],
+   "source": [
+    "love_list = TwitterDataset[TwitterDataset['sentiment'] == 'love']['CleanText'].tolist()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "Kls7t2tGZ1ld"
+   },
+   "outputs": [],
+   "source": [
+    "love_list"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "RXZHdKtzZ1ld"
+   },
+   "outputs": [],
+   "source": [
+    "love_doc = ' '.join(love_list)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "z_sKYgClZ1ld"
+   },
+   "outputs": [],
+   "source": [
+    "love_doc"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "KtkqOZ9cZ1ld"
+   },
+   "outputs": [],
+   "source": [
+    "anger_list = TwitterDataset[TwitterDataset['sentiment'] == 'anger']['CleanText'].tolist()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "vyHQDn6pZ1ld"
+   },
+   "outputs": [],
+   "source": [
+    "anger_list"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "LEmLiRuNZ1le"
+   },
+   "outputs": [],
+   "source": [
+    "anger_doc = ' '.join(anger_list)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "TeE3dponZ1le"
+   },
+   "outputs": [],
+   "source": [
+    "anger_doc"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "dzfWmYanZ1lf"
+   },
+   "outputs": [],
+   "source": [
+    "keyword_surprise = extract_keywords(surprise_doc)\n",
+    "keyword_surprise"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "MscKC4AJZ1lf"
+   },
+   "outputs": [],
+   "source": [
+    "keyword_love = extract_keywords(love_doc)\n",
+    "keyword_love"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "-X9XqOuUZ1lf"
+   },
+   "outputs": [],
+   "source": [
+    "keyword_anger = extract_keywords(anger_doc)\n",
+    "keyword_anger"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "UECxuN49Z1lf"
+   },
+   "outputs": [],
+   "source": [
+    "token_counts = TwitterDataset.groupby(\"sentiment\")[\"CleanText\"].apply(\n",
+    "    lambda texts: sum(len(text.split()) for text in texts)\n",
+    ")\n",
+    "token_counts.plot.bar(title=\"Total cleaned tokens by emotion\", ylabel=\"Tokens\")\n",
+    "plt.tight_layout()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "iXxOjGmRZ1lf"
+   },
+   "outputs": [],
+   "source": [
+    "def plot_most_common_words(mydict,emotion_name):\n",
+    "    df_01 = pd.DataFrame(mydict.items(),columns=['tokens','count'])\n",
+    "    plt.figure(figsize=(20,10))\n",
+    "    plt.title(\"Plot of {} Most common keywords.\".format(emotion_name))\n",
+    "    sns.barplot(x='tokens',y='count',data=df_01)\n",
+    "    plt.xticks(rotation=60, ha=\"right\")\n",
+    "    plt.tight_layout()\n",
+    "    plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "30shRcNlZ1lf"
+   },
+   "outputs": [],
+   "source": [
+    "plot_most_common_words(keyword_surprise,\"surprise\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "tFf1_ZyXZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "plot_most_common_words(keyword_love,\"love\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "K5sGVw7-Z1lg"
+   },
+   "outputs": [],
+   "source": [
+    "plot_most_common_words(keyword_anger,\"anger\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "11OHllb2l3oK"
+   },
+   "source": [
+    "In this step, we use Word Cloud representation technique to represent text data frequency."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "bsYzWqazZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "unique_counts = TwitterDataset.groupby(\"sentiment\")[\"CleanText\"].apply(\n",
+    "    lambda texts: len(set(\" \".join(texts).split()))\n",
+    ")\n",
+    "unique_counts.plot.bar(title=\"Distinct cleaned tokens by emotion\", ylabel=\"Unique tokens\")\n",
+    "plt.tight_layout()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "LiPqqnYyZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "def plot_wordcloud(docx):\n",
+    "    mywordcloud = WordCloud(random_state=45).generate(docx)\n",
+    "    plt.figure(figsize=(20,10))\n",
+    "    plt.imshow(mywordcloud,interpolation='bilinear')\n",
+    "    plt.axis('off')\n",
+    "    plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "sosXmJetZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "plot_wordcloud(surprise_doc)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "yrWTj8jLZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "plot_wordcloud(love_doc)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "BVMQY4AJZ1lg"
+   },
+   "outputs": [],
+   "source": [
+    "plot_wordcloud(anger_doc)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "xTgypU-LiLTX"
+   },
+   "source": [
+    "## Building a statistical model\n",
+    "\n",
+    "Here, we use the counter function to supply the values, count frequency of each word in our sentiments and begin building our statistical model by creating a dataframe."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "jwtjaGvoiiRp"
+   },
+   "outputs": [],
+   "source": [
+    "# Count up the number of instances of each word for each sentiment so we have a count of\n",
+    "# each sentiment for each word (words x sentiment dataframe)\n",
+    "\n",
+    "from collections import defaultdict\n",
+    "import numpy as np\n",
+    "\n",
+    "# Get list of sentiments so we don't have to call this multiple times\n",
+    "sentiments = CleanDataset['sentiment'].unique()\n",
+    "\n",
+    "# Create a counter of words for each sentiment\n",
+    "sentimentCounter = {}\n",
+    "for sentiment in sentiments:\n",
+    "    sentimentCounter[sentiment] = defaultdict(int)\n",
+    "\n",
+    "# for every word in a tweet, increment that tweet's sentiment counter\n",
+    "for index, tweet in CleanDataset.iterrows():\n",
+    "    for word in tweet['content'].split():\n",
+    "        sentimentCounter[tweet['sentiment']][word] += 1\n",
+    "\n",
+    "# Turn these counters into dataframes\n",
+    "sentimentDataFrames = []\n",
+    "for sentiment in sentiments:\n",
+    "    df = pd.DataFrame(sentimentCounter[sentiment].items(), columns=['word', sentiment])\n",
+    "    df.set_index('word', inplace=True)\n",
+    "    sentimentDataFrames.append(df)\n",
+    "\n",
+    "# Merge all these dataframes\n",
+    "mergedDataFrame = sentimentDataFrames[0]\n",
+    "for i in range(1,sentiments.shape[0]):\n",
+    "    mergedDataFrame = mergedDataFrame.join(sentimentDataFrames[i], how='outer')\n",
+    "# Fill all places where a word did not occur for a sentiment with 0\n",
+    "mergedDataFrame.fillna(0, inplace=True)\n",
+    "\n",
+    "# Show the dataframe with a count of every time a word was used in a tweet for each sentiment\n",
+    "print(mergedDataFrame)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "eD6s74y4Us8y"
+   },
+   "outputs": [],
+   "source": [
+    "# Turn this dataframe from discrete counts to a probability distribution with an extra column for the total\n",
+    "total = mergedDataFrame.sum(axis=1)\n",
+    "wordStatistics = mergedDataFrame / mergedDataFrame.sum(axis=0)\n",
+    "wordStatistics['total'] = total\n",
+    "\n",
+    "# Show the final statistics model\n",
+    "print(wordStatistics)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "_46uanVOZ1lh"
+   },
+   "outputs": [],
+   "source": [
+    "CleanDataset.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "P1TznuVeUniP"
+   },
+   "outputs": [],
+   "source": [
+    "# Show that we no longer have any NANs\n",
+    "print(mergedDataFrame.isna().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "lBH6ALrei6-g"
+   },
+   "outputs": [],
+   "source": [
+    "# Show cleaned words\n",
+    "CleanDataset['content']"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "4cfEyywhjvh4"
+   },
+   "outputs": [],
+   "source": [
+    "# Use raw counts because each emotion has its own denominator.\n",
+    "top_words = pd.concat({\n",
+    "    emotion: counts.nlargest(10).rename(\"count\").reset_index()\n",
+    "    for emotion, counts in mergedDataFrame.items()\n",
+    "}, names=[\"emotion\", \"rank_index\"])\n",
+    "top_words.unstack(\"emotion\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "4C6keP_7kDzC"
+   },
+   "source": [
+    "## Tweet text sentiment classification using Naive Bayes and Logistic Regression\n",
+    "\n",
+    "In this project, we employed Naive Bayes and Logistic Regression methods to classify our sentiments."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "JQoV5IW8Z1lh"
+   },
+   "source": [
+    "## Naive Bayes Model\n",
+    "Naive Bayes is a probabilistic machine learning method that is used for classification. This method is based on the Bayes theorem."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "B8FjRSjQZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "#build features from our data\n",
+    "Xfeatures = TwitterDataset['CleanText']\n",
+    "ylabels = TwitterDataset['sentiment']"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "zJtG_hmKZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "Xfeatures"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "ccUSgjJOZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "train_text, test_text, y_train, y_test = train_test_split(\n",
+    "    Xfeatures, ylabels, test_size=0.5, random_state=45, stratify=ylabels\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "DPqolmemZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "# Learn vocabulary from training data only. Keep the matrices sparse.\n",
+    "cv = CountVectorizer()\n",
+    "X_train = cv.fit_transform(train_text)\n",
+    "X_test = cv.transform(test_text)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "xSIE2GO9Z1li"
+   },
+   "outputs": [],
+   "source": [
+    "X_train.shape, X_test.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "z48bXFhFZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "#build our model\n",
+    "nv_model = MultinomialNB()\n",
+    "nv_model.fit(X_train,y_train)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "5A5NQgGcZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "#accuracy\n",
+    "nv_model.score(X_test,y_test)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "i9uxq31OZ1li"
+   },
+   "outputs": [],
+   "source": [
+    "#predictions\n",
+    "y_pred_for_nv = nv_model.predict(X_test)\n",
+    "y_pred_for_nv"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "qSZ1X2V5Z1li"
+   },
+   "outputs": [],
+   "source": [
+    "sample_text = [\"I love coding\"]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "wcy66jWDZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "vect = cv.transform([cleanText(text) for text in sample_text])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "Q8M7QjTCZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "#make prediction\n",
+    "nv_model.predict(vect)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "A7xPqo4tZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "#check for prediction probability (percentage)/confidence score\n",
+    "nv_model.predict_proba(vect)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "pwQXpr9ZZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "np.max(nv_model.predict_proba(vect))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "9eLNGZb4Z1lj"
+   },
+   "outputs": [],
+   "source": [
+    "#model classification\n",
+    "# Show NB metrics and visualizations\n",
+    "print(classification_report(y_test,y_pred_for_nv))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Yemad0_NkXER"
+   },
+   "source": [
+    "### Logistic Regression\n",
+    "\n",
+    "Logistic Regression is a statistical Machine Learning method which is used for classification. This method is based on the concept of probability."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "d1SVEUvskisE"
+   },
+   "outputs": [],
+   "source": [
+    "# Build Logistic Regression model\n",
+    "lr_model = LogisticRegression(max_iter=1000)\n",
+    "lr_model.fit(X_train,y_train)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "Vfz8l5h7Z1lj"
+   },
+   "outputs": [],
+   "source": [
+    "#accuracy\n",
+    "lr_model.score(X_test,y_test)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "oMIqvXFrZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "lr_model.classes_"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "vKliUlfjZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "def predict_emotion(text, model):\n",
+    "    vector = cv.transform([cleanText(text)])\n",
+    "    probabilities = model.predict_proba(vector)[0]\n",
+    "    return dict(zip(model.classes_, probabilities))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "PfqIMZmpZ1lj"
+   },
+   "outputs": [],
+   "source": [
+    "predict_emotion(sample_text[0], lr_model)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "_tRP9cp_Z1lk"
+   },
+   "outputs": [],
+   "source": [
+    "# Prediction for the previously vectorized example\n",
+    "lr_model.predict(vect)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "y13Nd0Jvkmbg"
+   },
+   "outputs": [],
+   "source": [
+    "y_pred_lr = lr_model.predict(X_test)\n",
+    "print(classification_report(y_test, y_pred_lr, zero_division=0))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "_gCPKcthlb8x"
+   },
+   "source": [
+    "## Held-out results\n",
+    "\n",
+    "Compare the two classifiers with always predicting the most common training label. The seven emotions use a capped distribution. TextBlob polarity is a separate descriptive measure, excluded from model features."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "metadata": {},
+   "execution_count": null,
+   "outputs": [],
+   "source": [
+    "unseen = ~test_text.str.strip().isin(train_text.str.strip())\n",
+    "print(f\"{(~unseen).sum()} test rows repeat cleaned training text.\")\n",
+    "predictions = {\n",
+    "    \"Majority baseline\": np.repeat(y_train.mode().iloc[0], len(y_test)),\n",
+    "    \"Naive Bayes\": y_pred_for_nv,\n",
+    "    \"Logistic regression\": y_pred_lr,\n",
+    "}\n",
+    "pd.DataFrame({\n",
+    "    name: {\n",
+    "        \"All test rows\": accuracy_score(y_test, pred),\n",
+    "        \"Unseen cleaned text\": accuracy_score(y_test[unseen], pred[unseen])\n",
+    "    }\n",
+    "    for name, pred in predictions.items()\n",
+    "}).T"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "5U_9whiyn_Jg"
+   },
+   "source": [
+    "## Limitations and follow-up\n",
+    "\n",
+    "A row split may place the same cleaned text on both sides. Compare these results with a split grouped by normalized text before drawing conclusions about unseen phrasing. Evaluate the original class distribution separately and report per-class recall for rare emotions."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "GZGUjaTfZ1lk"
+   },
+   "source": [
+    "# Citation\n",
+    "Emotion Detection from Text, Kaggle, January 24, 2021,\n",
+    "\n",
+    "https://www.kaggle.com/datasets/pashupatigupta/emotion-detection-from-text\n",
+    "\n",
+    "Emotion Detection of Text Using Machine Learning and Python, YouTube, April 29, 2021, \n",
+    "\n",
+    "https://youtu.be/t1TkAcSDsI8\n"
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {
+   "collapsed_sections": [
+    "6Y16V1SHF57i",
+    "niYL3y6sozss",
+    "HGC_lBfcgvw-",
+    "4C6keP_7kDzC",
+    "_gCPKcthlb8x",
+    "5U_9whiyn_Jg",
+    "GZGUjaTfZ1lk"
+   ],
+   "name": "DSCI_521_Group_Project_2022.ipynb",
+   "provenance": []
+  },
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.9.12"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 1
+}

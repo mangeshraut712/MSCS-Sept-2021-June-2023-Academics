@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Community cycles{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/base.css">
+{% block header %}{% endblock %}
+<nav aria-label="Main"><a href="/">Home</a> <a href="/about">About</a>
+<a href="/bikes">Our Bikes</a></nav>
+<main>{% block content %}{% endblock %}</main>
+</html>

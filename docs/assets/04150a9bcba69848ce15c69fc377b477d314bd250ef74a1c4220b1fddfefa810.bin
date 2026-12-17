@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Loop Bikes · Rental desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1df;color:#123931;font:1.1rem/1.5 system-ui}
+main{max-width:36rem;margin:9vh auto;padding:1.4rem}
+header{border-top:6px solid;padding-top:1rem;letter-spacing:.12em;font-weight:750;font-size:.85rem}
+h1{font-size:clamp(2.2rem,7vw,3.5rem);line-height:1.05;letter-spacing:-.045em}
+output{display:block;font-size:1.3rem;font-weight:bold}
+progress{display:block;width:100%;height:1.6rem;accent-color:#14684c;margin:.7rem 0 2rem}
+section{display:flex;gap:.7rem;flex-wrap:wrap}
+button{font:inherit;font-weight:bold;border:2px solid #123931;border-radius:.45rem;padding:.8rem 1rem;cursor:pointer;background:#123931;color:white;flex:auto}
+button+button{background:transparent;color:#123931}
+button:focus-visible{outline:4px solid #b34012;outline-offset:3px}
+button[aria-disabled=true]{background:#d9d8cf;color:#414742;cursor:default;border-color:#73786f}
+small{display:block;margin-top:2rem}
+</style>
+<main>
+<header>RIVER LOOP BIKES</header>
+<h1>City cruisers</h1>
+<output aria-live="polite"></output>
+<progress aria-label="Bikes available" max="3"></progress>
+<section aria-label="Rental controls">
+<button id="rent">Rent a bike</button><button id="giveBack">Return a bike</button>
+</section>
+<small>Practice station · Reload to reset the three bikes.</small>
+</main>
+<script src="station.js"></script>
+</html>

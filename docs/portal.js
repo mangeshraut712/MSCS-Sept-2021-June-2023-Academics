@@ -206,24 +206,33 @@ function updateProgress(c) {
     week.scrollIntoView({ block: "start" });
   };
 }
-// Keep the path intact even with spaces, non-ASCII names and literal # signs.
+function localPath(url) {
+  return decodeURIComponent(
+    url.slice(repo.length).replace(/^\/(tree|blob)\/main\/?/, ""),
+  );
+}
+function previewLink(target, label, style = "") {
+  const path = localPath(target);
+  return `<a class="${style}" data-preview="${esc(path)}" href="#preview">${label}</a>`;
+}
+function assetURL(path) {
+  return "assets/" + catalog.assets[path].key + ".bin";
+}
 function fileRow(root, path, source) {
-  const encoded = path.split("/").map(encodeURIComponent).join("/");
-  const blob = root.replace("/tree/main", "/blob/main") + "/" + encoded;
-  const raw =
-    root.replace("/tree/main", "/raw/refs/heads/main") + "/" + encoded;
+  const full = [localPath(root), path].filter(Boolean).join("/");
   const parts = path.split("/");
   const name = parts.pop();
   return `<li class="file-row" data-path="${esc(path)}" data-source="${source}">
- <a class="open-file" href="${esc(blob)}" target="_blank" rel="noopener"><small>${source}${parts.length ? " · " + esc(parts.join(" / ")) : ""}</small>${esc(name)} ↗</a>
- <a class="raw" href="${esc(raw)}" target="_blank" rel="noopener" aria-label="Open raw file ${esc(path)}" title="Open or download the raw file">${icon("downloads", 17)} Raw</a></li>`;
+ <a class="open-file" href="#preview" data-preview="${esc(full)}"><small>${source}${parts.length ? " · " + esc(parts.join(" / ")) : ""}</small>${esc(name)}</a>
+ <div class="actions"><button class="preview" data-preview="${esc(full)}" aria-label="Preview ${esc(name)}">Preview</button>
+ <a class="raw" href="${assetURL(full)}" download="${esc(name)}" aria-label="Download ${esc(name)}">${icon("downloads", 16)} Download</a></div></li>`;
+}
+function bundleRow(d, style = "package") {
+  return `<div class="bundle"><a class="${style}" href="#preview" data-bundle="${esc(d.name)}"><small>${esc(d.name)} · ${d.count} ${d.count === "1" ? "file" : "files"}</small>${esc(d.title)}</a><div class="actions"><button class="preview" data-bundle="${esc(d.name)}">Preview</button><a class="raw" href="${d.url}" download="${d.name}">${icon("downloads", 16)} Download ZIP</a></div></div>`;
 }
 function packageLinks(names) {
   return names
-    .map((name) => {
-      const d = downloads.find((d) => d.name === name);
-      return `<a class="package" href="${d.url}">${icon("downloads", 16)} ${esc(d.name)}<small>${esc(d.title)}</small></a>`;
-    })
+    .map((name) => bundleRow(downloads.find((d) => d.name === name)))
     .join("");
 }
 function related(c, entry) {
@@ -241,7 +250,7 @@ function related(c, entry) {
 }
 function library(c) {
   return `<div class="panel library" id="library" tabindex="-1"><h2>Course files</h2>
- <p class="sub">Browse archived materials and the study edition, including assignments, practice, source code and tests. Open a filename on GitHub or choose Raw to view or download it.</p>
+ <p class="sub">Browse archived materials and the study edition, including assignments, practice, source code and tests. Choose Preview to read a file here or Download to keep the original.</p>
  <div class="tools"><label class="search">${icon("search", 18)}<input type="search" placeholder="Find a file or folder" aria-label="Find a file or folder"></label>
  <select aria-label="File collection"><option value="">All files</option><option value="Archive">Archive</option><option value="Study">Study edition</option></select>
  <output aria-live="polite"></output></div>
@@ -285,7 +294,7 @@ function detail(c) {
  <p class="tag">${c.code} · ${c.term}</p><h1>${esc(c.title)}</h1>
  <div class="links"><button data-jump="library">Browse all files (${c.study.length + c.originals.length}) ↓</button>
  <button data-jump="assessments">Assessments &amp; projects ↓</button>
- <a href="${c.files}">Assignments ↗</a><a href="${c.archive}">Original folder ↗</a><a href="${c.guide}">Setup and lab ↗</a><a href="#downloads">Downloads</a></div>
+ ${previewLink(c.files, "Assignments")}${previewLink(c.archive, "Original folder")}${previewLink(c.guide + "/README.md", "Setup and lab")}<a href="#downloads">Downloads</a></div>
  <div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
  ${c.weeks
    .map(
@@ -293,13 +302,13 @@ function detail(c) {
        w,
        i,
      ) => `<details ${matchesWeek(w) ? "open" : ""}><summary><span>Week ${i}</span>${esc(w.title)}</summary><p>${esc(w.question)}</p>
- <details><summary>Worked answer</summary><p>${esc(w.answer)}</p></details><div class="links"><a href="${w.resource}">Course material ↗</a><a href="${w.page}">Week notes ↗</a></div>
+ <details><summary>Worked answer</summary><p>${esc(w.answer)}</p></details><div class="links">${previewLink(w.resource, "Course material")}${previewLink(w.page, "Week notes")}</div>
  ${related(c, w)}<label class="complete"><input type="checkbox" data-week="${i}" ${finished.has(c.id + "/" + i) ? "checked" : ""}> Mark Week ${i} complete</label></details>`,
    )
    .join("")}</section>
  <aside class="panel"><h2>My progress</h2>
  <p id="completed" aria-live="polite"></p><progress id="progress" aria-labelledby="completed" max="${c.weeks.length}"></progress>
- <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2 id="assessments" tabindex="-1">Assessments &amp; projects</h2>${c.tests.map((t) => `<a class="item" href="${t.url}"><small>${t.label}</small>${esc(t.title)} ↗</a>${related(c, t)}`).join("")}</aside></div>${library(c)}`;
+ <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2 id="assessments" tabindex="-1">Assessments &amp; projects</h2>${c.tests.map((t) => `${previewLink(t.url, `<small>${t.label}</small>${esc(t.title)}`, "item")}${related(c, t)}`).join("")}</aside></div>${library(c)}`;
   setupLibrary();
   updateProgress(c);
   main.querySelectorAll("[data-week]").forEach((box) => {
@@ -330,8 +339,8 @@ function render() {
   if (c) detail(c);
   else if (page === "downloads") {
     main.innerHTML = `<h1>Downloads</h1><p class="sub">Extract the ZIPs inside the repository’s archive folder to restore the course inputs.</p>
- <div class="links"><a href="${repo}/blob/main/archive/DOWNLOADS.md">Setup instructions ↗</a><a href="${repo}/blob/main/archive/SHA256SUMS">SHA-256 checksums ↗</a></div>
- <div class="panel">${downloads.map((d) => `<a class="item" href="${d.url}"><small>${d.name} · ${d.count} ${d.count === "1" ? "file" : "files"}</small>${esc(d.title)} ↓</a>`).join("")}</div>
+ <div class="links">${previewLink(repo + "/blob/main/archive/DOWNLOADS.md", "Setup instructions")}${previewLink(repo + "/blob/main/archive/SHA256SUMS", "SHA-256 checksums")}</div>
+ <div class="panel">${downloads.map((d) => bundleRow(d, "item")).join("")}</div>
  <div class="panel"><h2>Quarter guides and shared tools</h2><ul class="file-list">${catalog.shared.map((path) => fileRow(repo + "/tree/main", path, "Archive")).join("")}</ul></div>`;
   } else listing();
   document.title = main.querySelector("h1").textContent + " · MSCS Learn";

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keep the interpreter independent of the working directory and system Python.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+python=${COURSEWORK_PYTHON:-"$HOME/.local/share/drexel-coursework/bin/python"}
+if [ ! -x "$python" ]; then
+    echo "Set COURSEWORK_PYTHON to the full path of your Python interpreter. See README.md for setup." >&2
+    exit 1
+fi
+exec "$python" -B "$root/Tools/check_quarters.py" "$@"

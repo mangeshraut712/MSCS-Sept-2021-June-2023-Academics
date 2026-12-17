@@ -1,0 +1,106 @@
+--- a/emu/port/alloc.c
++++ b/emu/port/alloc.c
+@@ -18,0 +19,2 @@
++int slabsize(ulong);
++
+@@ -32,0 +35 @@
++	Bhdr*   slabs[8];
+@@ -40,0 +44 @@
++
+@@ -47,0 +52 @@
++
+@@ -65,0 +71 @@
++
+@@ -159,0 +166 @@
++	int slot;
+@@ -160,0 +168,6 @@
++	/* The cache indexes the same blocks as the free tree. Invalidate on
++	 * allocations and coalescing, keeping the next same-size block if any. */
++	slot = slabsize(t->size) - 1;
++	if(slot >= 0 && p->slabs[slot] == t)
++		p->slabs[slot] = t->fwd == t ? nil : t->fwd;
++
+@@ -242,0 +256,3 @@
++	size = slabsize(q->size);
++	if(size != 0)
++		p->slabs[size - 1] = q;
+@@ -293 +308,0 @@
+-
+@@ -445,0 +461,55 @@
++slabadd(Pool *p, ulong asize, ulong pc)
++{
++	Bhdr *q;
++	int slot;
++
++	/* Use the same header and alignment calculation as dopoolalloc. */
++	slot = slabsize((asize + BHDRSIZE + p->quanta) & ~p->quanta) - 1;
++	if(slot >= 0){
++		lock(&p->l);
++		q = p->slabs[slot];
++		if(q != nil){
++			pooldel(p, q);
++			q->magic = MAGIC_A;
++			p->cursize += q->size;
++			p->nalloc++;
++			if(p->cursize > p->hw)
++				p->hw = p->cursize;
++			unlock(&p->l);
++			if(p->monitor)
++				MM(p->pnum, pc, (ulong)B2D(q), q->size);
++			return B2D(q);
++		}
++		unlock(&p->l);
++	}
++	return dopoolalloc(p, asize, pc);
++}
++
++int
++slabsize(ulong asize)
++{
++switch(asize){
++
++	case 32:
++		return 1;
++	case 64:
++		return 2;
++	case 128:
++		return 3;
++	case 256:
++		return 4;
++	case 512:
++		return 5;
++	case 1024:
++		return 6;
++	case 2048:
++		return 7;
++	case 4096:
++		return 8;
++	default:
++		return 0;
++
++}
++}
++
++void *
+@@ -451,0 +522,4 @@
++	if(asize <= 4096)
++		return slabadd(p, asize, getcallerpc(&p));
++	else
++	{
+@@ -453,0 +528 @@
++	}
+@@ -469 +544,2 @@
+-	if(c->magic == MAGIC_F) {	/* Join forward */
++
++	if(c->magic == MAGIC_F) {	// Join forward
+@@ -477 +552,0 @@
+-
+@@ -479 +554,2 @@
+-	if(c->magic == MAGIC_F) {	/* Join backward */
++
++	if(c->magic == MAGIC_F) {	// Join backward
+@@ -497 +573 @@
+-	int osize;
++	int osize = 0;
+@@ -840,0 +917 @@
++	memset(pool->slabs, 0, sizeof(pool->slabs));

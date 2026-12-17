@@ -1,0 +1,116 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "4bd3d09b",
+   "metadata": {},
+   "source": [
+    "# DSCI 521 · Assignment 1\n",
+    "\n",
+    "Run this study notebook beside the companion Python files. It uses small synthetic inputs to exercise the adapted local solutions. Install the dependencies in requirements.txt first."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3157ccd6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "import pandas as pd"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2b0ec57d",
+   "metadata": {},
+   "source": [
+    "## 1A · Location vectors\n",
+    "\n",
+    "Read the [implementation](a1a_locations.py). Predict the result before executing the check. Change one input, update your expectation and rerun."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e1092d76",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import a1a_locations as locations\n",
+    "frame = pd.DataFrame({\"Location\": [\"A\", \"B\"], \"x\": [1, 0], \"y\": [2, 0]}, index=[3, 8])\n",
+    "assert locations.get_location_difference_dict(frame, \"x\", \"y\") == {\"A\": -1}\n",
+    "assert locations.compute_cosine_similarity(frame, [\"x\", \"y\"])[0] == (\"A\", \"B\", 0)\n",
+    "frame"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d25fc905",
+   "metadata": {},
+   "source": [
+    "## 1B · A positional index\n",
+    "\n",
+    "Read the [implementation](a1b_context.py). Predict the result before executing the check. Change one input, update your expectation and rerun."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "30e93ef0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import a1b_context as context\n",
+    "doc, index = context.index_book([[[\"one\", \"two\"], [\"two\"]]])\n",
+    "assert context.fast_kwic(doc, index, [\"two\"])[\"two\"][1] == [[0, 1, 0], [\"two\"]]\n",
+    "index"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "50ec53ee",
+   "metadata": {},
+   "source": [
+    "## 1C · Nearest text without the query\n",
+    "\n",
+    "Read the [implementation](a1c_similarity.py). Predict the result before executing the check. Change one input, update your expectation and rerun."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "58bf1432",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import a1c_similarity as similarity\n",
+    "matrix = np.array([[0, 0], [1, 0], [2, 0]])\n",
+    "assert similarity.most_similar(\"b\", list(\"abc\"), matrix, 1) == [[2, 1, \"c\"]]\n",
+    "similarity.most_similar(\"b\", list(\"abc\"), matrix, 1)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.16"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

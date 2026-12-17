@@ -1,0 +1,13 @@
+# When a product count becomes a design problem
+
+*Reconstructed study essay based on the archive. This account makes no claim about attendance or an individual participant’s experience.*
+
+A filter count looks like a small detail until someone uses it to decide what to do next. Consider a shopper who knows which hardware interface a component needs and sees three compatible options. If applying the filter reveals only two items, the shopper has to decide whether a product disappeared, another restriction applies, or the search itself is unreliable. The outcome may be perfectly reasonable, for example if a store hides unavailable products. The design fails when the shopper has to guess the rule.
+
+The most useful lesson from the Newegg materials is how the same problem can call for several kinds of evidence. The persona and scenario give the shopper a goal. A heuristic inspection can identify where the interface forces the shopper to remember information or interpret conflicting labels. A survey can describe reported experiences. Only an observed task designed around that mismatch could show how a particular shopper responds. Counting each reviewer observation as a failed shopping session would obscure these distinctions.
+
+One rating also shows why the underlying records deserve as much attention as the chart. The sorted worksheet contains a text value alongside four numeric ratings. The four numeric scores sum to seven, so the mean is 1.75. The worksheet displays it as 2 because the cell is formatted without decimal places. Replacing the text with zero changes the mean to 1.40, which could change the issue’s priority. The defensible next step is to preserve the original entry, describe the uncertainty and ask the evaluator to clarify it. An attractive dashboard would do little to resolve that ambiguity.
+
+A revised study should begin with a controlled catalog and a task that has a known answer. First, verify product counts against the inventory across pages. Then compare two interfaces with the same catalog. One keeps applied filters and availability rules in view, while the other uses the older presentation. Alternate the order across participants and use equivalent searches so familiarity with one product does not decide the outcome. Record completion, unnecessary changes and whether the shopper can explain why a result disappeared.
+
+This approach separates a retrieval error from a communication error. A correct list with a confusing label calls for clearer feedback. An incorrect list needs a change to the filtering logic. Treating both as a request for more filters could make the interface harder to use while leaving the original problem intact.

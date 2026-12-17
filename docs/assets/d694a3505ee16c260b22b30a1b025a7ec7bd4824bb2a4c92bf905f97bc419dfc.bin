@@ -1,0 +1,57 @@
+--- a/DB/CrimeDB_Functions.java
++++ b/DB/CrimeDB_Functions.java
+@@ -20,5 +20,5 @@
+ 		String valid = null;
+ 		
+-		PreparedStatement login = con.prepareStatement("Select name from police_station where username = ?");
++		PreparedStatement login = con.prepareStatement("Select name from police_officer where username = ?");
+ 		login.setString(1, username);
+ 
+--- a/UI/OfficerHome.java
++++ b/UI/OfficerHome.java
+@@ -388,7 +388,29 @@
+ 						JComboBox<Integer> comboBox_2 = new JComboBox<>();
+ 						comboBox_2.setBounds(172, 299, 205, 24);
++						for (int i = 0; i < act.getItemCount(); i++) comboBox_2.addItem(act.getItemAt(i));
+ 						desktopPane_1.add(comboBox_2);
+ 						
+ 						JButton btnSearch = new JButton("Search");
++						btnSearch.addMouseListener(new MouseAdapter() {
++						    @Override
++						    public void mouseClicked(MouseEvent event) {
++						        int code = (Integer) comboBox_2.getSelectedItem();
++						        if (code == 0) {
++						            JOptionPane.showMessageDialog(frmOfficerHome, "Select an ACT before searching");
++						            return;
++						        }
++						        try {
++						            rs = db.search_all_fir(Integer.toString(code));
++						            if (rs == null) {
++						                JOptionPane.showMessageDialog(frmOfficerHome, "No FIR found for ACT " + code);
++						                return;
++						            }
++						            frmOfficerHome.setVisible(false);
++						            FIRdisplay.main(null);
++						        } catch (SQLException error) {
++						            JOptionPane.showMessageDialog(frmOfficerHome, "Server not responding");
++						        }
++						    }
++						});
+ 						btnSearch.setForeground(Color.WHITE);
+ 						btnSearch.setBounds(416, 299, 117, 25);
+--- a/DB/CrimeDB_Functions.java
++++ b/DB/CrimeDB_Functions.java
+@@ -273,9 +273,8 @@
+ 	public boolean delete_criminal(String criminalId) throws SQLException {
+ 		
+-		PreparedStatement delete = con.prepareStatement("DELETE FROM criminal WHERE criminalId = ?");
+-		delete.setString(1, criminalId);
+-		delete.execute();
+-		
+-		return true;
++		try (PreparedStatement delete = con.prepareStatement("DELETE FROM criminal WHERE criminalId = ?")) {
++            delete.setString(1, criminalId);
++            return delete.executeUpdate() == 1;
++        }
+ 		
+ 	}

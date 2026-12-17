@@ -6,37 +6,35 @@ const assert = require("node:assert/strict");
 const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
   .split("\0")
   .filter(Boolean);
-const relevant = new Set(
-  files.filter((f) => /^(archive|0[1-6]-[^/]+\/[^/]+)\//.test(f)),
-);
-const browserBase =
-  "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/";
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
+const hashes = new Map();
+function checkFile(path, href) {
+  assert(expected.has(path), path);
+  if (!hashes.has(path))
+    hashes.set(
+      path,
+      createHash("sha256").update(readFileSync(path)).digest("hex"),
+    );
+  assert.equal(href, "assets/" + hashes.get(path) + ".bin");
+}
 const expected = new Set(
   files.filter((f) => /^archive\/|^0[1-6]-[^/]+\/[^/]+\//.test(f)),
 );
 const found = new Set(),
   packages = new Set(),
   seen = new Set();
-function checkLink(href, kind) {
-  assert(href.startsWith(browserBase + kind + "/"), href);
-  const path = decodeURIComponent(
-    href.slice((browserBase + kind + "/").length),
-  );
-  assert(expected.has(path), path);
-  return path;
-}
 function checkRows(rows) {
-  for (const [href, raw] of rows) {
-    const path = checkLink(href, "blob/main");
-    assert.equal(checkLink(raw, "raw/refs/heads/main"), path);
+  for (const [path, href] of rows) {
+    checkFile(path, href);
     found.add(path);
   }
 }
 async function fileLinks(locator) {
   return locator.evaluateAll((els) =>
     els.map((e) => [
-      e.querySelector(".open-file").href,
-      e.querySelector(".raw").href,
+      e.querySelector(".open-file").dataset.preview,
+      e.querySelector(".raw").getAttribute("href"),
     ]),
   );
 }
@@ -118,13 +116,10 @@ async function fileLinks(locator) {
         const visiblePaths = new Set(links.map((pair) => pair[0]));
         for (const [href, raw] of related) {
           assert(visiblePaths.has(href), href);
-          assert.equal(
-            checkLink(href, "blob/main"),
-            checkLink(raw, "raw/refs/heads/main"),
-          );
+          checkFile(href, raw);
         }
         for (const name of await p
-          .locator("#library .package")
+          .locator("#library .bundle .raw")
           .evaluateAll((els) => els.map((a) => a.href)))
           packages.add(name);
         await p.selectOption("#library select", "Archive");
@@ -145,7 +140,7 @@ async function fileLinks(locator) {
     await p.waitForSelector(".file-list");
     checkRows(await fileLinks(p.locator(".file-list li")));
     const links = await p
-      .locator(".item")
+      .locator(".bundle .raw")
       .evaluateAll((els) => els.map((a) => a.href));
     assert.equal(links.length, 8);
     assert.deepEqual(packages, new Set(links));

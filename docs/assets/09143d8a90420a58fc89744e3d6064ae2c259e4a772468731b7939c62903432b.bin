@@ -1,0 +1,22 @@
+Powers of 2
+  Power                  Built-In        myPower1        myPower2
+||2^(0)|	       | 1              | 1              | 1              |
+||2^(1)|	       | 2              | 2              | 2              |
+||2^(2)|	       | 4              | 4              | 4              |
+||2^(3)|	       | 8              | 8              | 8              |
+||2^(4)|	       | 16             | 16             | 16             |
+||2^(5)|	       | 32             | 32             | 32             |
+
+Time in Nanoseconds for Powers of 2
+  Power                  Built-In        myPower1        myPower2
+||2^(0)|	       | 4500           | 292            | 125            |
+||2^(1)|	       | 6250           | 2958           | 1458           |
+||2^(2)|	       | 5041           | 3500           | 2417           |
+||2^(3)|	       | 4875           | 4833           | 3292           |
+||2^(4)|	       | 4875           | 5250           | 3167           |
+||2^(5)|	       | 8750           | 7209           | 5709           |
+
+Summary of Average Execution Times (in Nanoseconds):
+       Built-In:            5715
+       myPower1:            4007
+       myPower2:            2694

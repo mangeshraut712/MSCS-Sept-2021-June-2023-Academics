@@ -1,0 +1,33 @@
+body { font: 1rem/1.5 system-ui, sans-serif; color: #153447; margin: 0; }
+main { max-width: 60rem; padding: 1rem; margin: auto; }
+nav { background: #006298; padding: 1rem; }
+nav a { color: white; margin-right: .75rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { border-bottom: 1px solid #ced4da; padding: .5rem; }
+@media (min-width: 768px) { .d-md-none { display: none; } }
+button { padding: .6rem; font: inherit; }
+.unavailable { background: #edf1f4; }
+[role=status] { position: sticky; top: 0; background: white; }
+@media (max-width: 767.98px) {
+    .table, .table tbody, .table thead { display: block; }
+    .table tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        border-top: 1px solid #ced4da;
+    }
+    .table td, .table th { border: 0; padding: .5rem; }
+    .table td:first-child { overflow-wrap: anywhere; }
+    .table td:first-child { grid-column: 1 / -1; font-weight: bold; }
+    .table thead tr { display: block; text-align: right; border: 0; }
+    .table thead th {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    .table td:nth-child(2)::before { content: "Available "; }
+    .table td:last-child { min-width: 0; display: flex; flex-wrap: wrap; gap: .25rem; }
+    .table button { min-width: 44px; min-height: 44px; }
+}

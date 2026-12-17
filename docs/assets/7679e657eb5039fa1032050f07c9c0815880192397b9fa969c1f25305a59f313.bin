@@ -1,0 +1,37 @@
+MATLAB 26.2.0.3476561 (R2026b) Update 3, MACA64
+PASS colors
+PASS edges
+PASS circles
+PASS testSeams
+Grayscale accuracy: 65.43%
+Gradient accuracy: 92.86%
+PASS cars
+PASS clustering
+PASS @()page(1,output)
+PASS @()page(2,output)
+Decoded 1599 frames for input 1
+PASS @()video(1,mode,output)
+Decoded 925 frames for input 2
+PASS @()video(2,mode,output)
+PASS page 1: all 8,415,000 output pixels match the source mapping
+Page 1 (459x605): corner error 6.47e-08, inverse error 9.04e-09, RGB differences 0/8415000
+PASS page 2: all 8,415,000 output pixels match the source mapping
+Page 2 (768x1024): corner error 5.37e-09, inverse error 1.19e-09, RGB differences 0/8415000
+h264,1600,900,1599
+h264,926,618,925
+b5727dbfbaecb5a5444c29888eff8a9ceeee65e72a77166c91bbb88505d4ee04  native_1.mp4
+e426688a7bfd1848df5e8c8a88707a43c31f2effbec697d489c6e51bb472d746  native_2.mp4
+00dcc09002ea199e8f6565054e77aaa5394cffd3a1cf61a23d31d4dbd23af6bd  page1.png
+73896c75fc96548ce93b1acf296fda565c348ffa9e91f6f73c536ab6849af802  page2.png
+
+Separate MATLAB HW5 figure checks
+Grayscale accuracy: 65.43%
+Gradient accuracy: 92.86%
+PASS Grayscale Correct car
+PASS Grayscale Correct non-car
+PASS Grayscale Missed car
+PASS Grayscale False positive
+PASS Gradient Correct car
+PASS Gradient Correct non-car
+PASS Gradient Missed car
+PASS Gradient False positive

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Community cycles</h1>
+<a href="/bikes">Our Bikes</a>
+{% endblock %}

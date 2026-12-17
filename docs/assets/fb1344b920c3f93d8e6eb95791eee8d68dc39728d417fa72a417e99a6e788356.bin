@@ -1,0 +1,426 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Programming HW4"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Module submission header\n",
+    "### Submission preparation instructions \n",
+    "_Completion of this header is mandatory, subject to a 2-point deduction to the assignment._ Only add plain text in the designated areas, i.e., replacing the relevant 'NA's. You must fill out all group member Names and Drexel email addresses in the below markdown list, under header __Module submission group__. It is required to fill out descriptive notes pertaining to any tutoring support received in the completion of this submission under the __Additional submission comments__ section at the bottom of the header. If no tutoring support was received, leave NA in place. You may as well list other optional comments pertaining to the submission at bottom. _Any distruption of this header's formatting will make your group liable to the 2-point deduction._\n",
+    "\n",
+    "### Module submission group\n",
+    "- Group member 1\n",
+    "    - Name: Beni Singh\n",
+    "    - Email: student@example.org \n",
+    "- Group member 2\n",
+    "    - Name: Mangesh Raut\n",
+    "    - Email: student@example.org\n",
+    "- Group member 3\n",
+    "    - Name: Ruchita Paithankar\n",
+    "    - Email: student@example.org\n",
+    "- Group member 4\n",
+    "    - Name: NA\n",
+    "    - Email: NA\n",
+    "\n",
+    "### Additional submission comments\n",
+    "- Tutoring support received: NA\n",
+    "- Other (other): NA"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Spam Classifier (10 points)\n",
+    "\n",
+    "Implement a Naive Bayes classification `naiveBayes_classify(word_probs, message)` for classifying an email message into spam or non-spam by using the word probability distributions, word_probs,  learned from a set of training data. \n",
+    "\n",
+    "In this question, you are asked to implement the Naive Bayes method from scratch by implementing the following functions. To simplify the implementation, we assume that any message is equally likely to be spam or not-spam.\n",
+    "* `tokenize(message)`: extracts a set of unique words from the given text message.\n",
+    "* `count_words(training_set)`: creates a dictionary containing the mappings from unique words to the frequencies of the words in \n",
+    "    spam and non-spam messages in the training set\n",
+    "*  `word_probabilities(counts, total_spams, total_non_spams, k=0.5)`: turns the word_counts into a list of triplets w, p(w | spam) and p(w | ~spam)\n",
+    "* `spam_probability(word_probs, message, total_spams, total_non_spams, k = 0.5)`: computes the probablity of spam for the given message.\n",
+    "* `naiveBayes_classify(word_probs, message, total_spams, total_non_spams, k)`: classifies the message as spam or ham\n",
+    "\n",
+    "Using the data set `spam.csv` to evaluate the classification in terms of accuracy, recall, precision, and F1-score."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Implement the following functions"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from collections import Counter, defaultdict\n",
+    "import math,re\n",
+    "\n",
+    "def tokenize(message):\n",
+    "    \"\"\"\n",
+    "    extracts the set of unique words from the given text message\n",
+    "    INPUT:\n",
+    "        message: a piece of text\n",
+    "    OUTPUT:\n",
+    "        a set of unique words\n",
+    "    \"\"\"\n",
+    "    message = message.lower()                       # convert to lowercase\n",
+    "    all_words = re.findall(\"[a-z0-9']+\", message)   # extract the words\n",
+    "    return set(all_words)                           # remove duplicates"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def count_words(training_set):\n",
+    "    \"\"\"\n",
+    "    creates a dictionary containing the mappings from unique words to the frequencies of the words in \n",
+    "    spam and non-spam messages in the training set\n",
+    "    INPUT:\n",
+    "        training_set: training set consists of pairs (message, is_spam)\n",
+    "    OUTPUT:\n",
+    "        a map from unique words to their frequencies in spam and non-spam messages\n",
+    "    \"\"\"\n",
+    "    counts = defaultdict(lambda: [0, 0])\n",
+    "    for message, is_spam in training_set:\n",
+    "        for word in tokenize(message):\n",
+    "            counts[word][0 if is_spam else 1] += 1\n",
+    "    return counts"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def word_probabilities(counts, total_spams, total_non_spams, k=0.5):\n",
+    "    \"\"\"\n",
+    "    turns the word_counts into a list of triplets w, p(w | spam) and p(w | ~spam)\n",
+    "    INPUT:\n",
+    "        counts: a maps from unique words to their frequencies in spam and non-spam messages\n",
+    "        total_spams: the total number of spam messages\n",
+    "        total_non_spams: the total number of non-spam messages\n",
+    "        k=0.5: the smoothing parameter, default 0.5\n",
+    "    OUTPUT:\n",
+    "        a list of triples (w, p(w|spam), p(w|non-spam))\n",
+    "    \"\"\"\n",
+    "    return [(w,\n",
+    "             (spam + k) / (total_spams + 2 * k),\n",
+    "             (non_spam + k) / (total_non_spams + 2 * k))\n",
+    "             for w, (spam, non_spam) in counts.items()]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def spam_probability(word_probs, message, total_spams, total_non_spams, k = 0.5):\n",
+    "    \"\"\"\n",
+    "    computes the probablity of spam for the given message\n",
+    "    INPUT:\n",
+    "        word_probs: a list of triple (w, p(w|spam), p(w|non-spam))\n",
+    "        message: a message under classification\n",
+    "    OUTPUT:\n",
+    "        the probability of being spam for the message\n",
+    "    HINTS:\n",
+    "        First, get a set of unique words in the mesage.\n",
+    "        Second, sum up all the log probabilities of the unique words in the message.\n",
+    "        Third, get probabilities by taking exponentials of the probabilites (for spam and non-spam).\n",
+    "        Finally, return the ratio of probability of spam over the sum of the probabiliy of spam and the \n",
+    "        probability of not spam.\n",
+    "    \"\"\"\n",
+    "    ############YOUR CODE HERE##################\n",
+    "    uniqueWords = tokenize(message) \n",
+    "    log_prob_if_spam = log_prob_if_ham = 0 \n",
+    "    for word, prob_if_spam, prob_if_ham in word_probs:\n",
+    "        if word in uniqueWords:\n",
+    "            log_prob_if_spam += math.log(prob_if_spam)\n",
+    "            log_prob_if_ham += math.log(prob_if_ham)     \n",
+    "        else:\n",
+    "            log_prob_if_spam += math.log(1 - prob_if_spam)\n",
+    "            log_prob_if_ham += math.log(1 - prob_if_ham)\n",
+    "    \n",
+    "    # Shift both log likelihoods before exponentiation to avoid 0/0.\n",
+    "    offset = max(log_prob_if_spam, log_prob_if_ham)\n",
+    "    spam = math.exp(log_prob_if_spam - offset)\n",
+    "    ham = math.exp(log_prob_if_ham - offset)\n",
+    "    return spam / (spam + ham)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def naiveBayes_classify(word_probs, message, total_spams, total_non_spams, k):\n",
+    "    \"\"\"\n",
+    "    classifies the message as spam or ham\n",
+    "    INPUT:\n",
+    "        word_probs: a list of triples (w, p(w|spam), p(w|non-spam))\n",
+    "        message: the message under classifiation\n",
+    "    OUTPUT:\n",
+    "        'spam' or 'ham' indicating the classification of the message.\n",
+    "    \"\"\"\n",
+    "    spam_prob = spam_probability(word_probs, message, total_spams, total_non_spams, k)\n",
+    "    if spam_prob >= k:\n",
+    "        return 'spam'\n",
+    "    else:\n",
+    "        return 'ham'\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Test and Evaluate"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "from pathlib import Path\n",
+    "\n",
+    "# See ../README.md for the public SMS collection and the two-column transformation.\n",
+    "if not Path(\"spam.csv\").is_file():\n",
+    "    raise FileNotFoundError(\"Missing spam.csv. Run from the Homework 4 directory or restore the CSV as described in ../README.md.\")\n",
+    "spam = pd.read_csv(\"spam.csv\", encoding=\"ISO-8859-1\")\n",
+    "assert set(spam.label) == {\"spam\", \"ham\"}\n",
+    "assert spam.text.notna().all()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "spam.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "spam.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "spam['is_spam'] = spam['label'].map({'spam':1, 'ham':0})"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "spam.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Splitting the dataset into the Training set and Test set\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "X_train, X_test, y_train, y_test = train_test_split(spam['text'], spam['is_spam'], test_size = 0.2, random_state = 0)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "y_test = list(y_test.map({0:'ham',1:'spam'}))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "training_set = zip(X_train,y_train)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "counts = count_words(training_set)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "counts"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "total_spams = y_train.sum()\n",
+    "total_spams"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "total_non_spams = y_train.shape[0] - total_spams\n",
+    "total_non_spams"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "word_probs = word_probabilities(counts, total_spams, total_non_spams, k=0.5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#just check if this works for any given text in the dataset.\n",
+    "naiveBayes_classify(word_probs, spam['text'][2], total_spams, total_non_spams, 0.5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "X_train.iloc[0]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "X_test.iloc[0]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "y_pred = []\n",
+    "for i in range(X_test.shape[0]):\n",
+    "    y_pred.append(naiveBayes_classify(word_probs, X_test.iloc[i], total_spams, total_non_spams, 0.5))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.metrics import classification_report\n",
+    "print(classification_report(y_test, y_pred))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score\n",
+    "\n",
+    "print(\"Accuracy score: \", accuracy_score(y_test, y_pred))\n",
+    "print(\"Recall score: \", recall_score(y_test, y_pred, average = 'weighted'))\n",
+    "print(\"Precision score: \", precision_score(y_test, y_pred, average = 'weighted'))\n",
+    "print(\"F1 score: \", f1_score(y_test, y_pred, average = 'weighted'))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Individually exponentiating these likelihoods would underflow.\n",
+    "terms = [(str(i), 0.5, 0.5) for i in range(3000)]\n",
+    "assert spam_probability(terms, \"\", 1, 1) == 0.5\n",
+    "assert tokenize(\"Tea tea TEA\") == {\"tea\"}"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.9.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}

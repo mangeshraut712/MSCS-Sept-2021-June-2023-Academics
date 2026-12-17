@@ -1,0 +1,19 @@
+--- a/emu/port/dis.c
++++ b/emu/port/dis.c
+@@ -8,0 +9 @@
++
+@@ -30,0 +32 @@
++extern ulong	kerndate;
+@@ -34 +35,0 @@
+-
+@@ -38,0 +40 @@
++
+@@ -1093 +1095 @@
+-	if(vflag)
++	if(vflag){
+@@ -1094,0 +1097,5 @@
++		print("Host owner: \"%s\"\n", eve);
++		print("Kernel built on: %lud\n", kerndate);
++		print("Build time in hours, minutes and seconds: %02lud:%02lud:%02lud\n",
++			(kerndate / 3600) % 24, (kerndate / 60) % 60, kerndate % 60);
++	}

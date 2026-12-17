@@ -1,0 +1,48 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Temurin JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build Swing module (strict lint)
+        run: |
+          cd "Crime-Investigation-System"
+          javac -Xlint:all -cp '../Jar File/mysql-connector-java-8.0.11.jar' -d /tmp/cis-build $(find src -name '*.java')
+
+      - name: Build network module (strict lint)
+        run: |
+          cd "client-network-project"
+          javac -Xlint:all -d /tmp/network-build Server/*.java Client/*.java
+
+      - name: Run network pipeline self-test
+        run: |
+          cd "client-network-project"
+          java -ea -cp /tmp/network-build ServerPipelineSelfTest
+
+      - name: Smoke test network server/client
+        run: |
+          cd "client-network-project"
+          PORT=12347
+          java -cp /tmp/network-build Server --port=${PORT} > /tmp/server.log 2>&1 &
+          SERVER_PID=$!
+          cleanup() { kill "$SERVER_PID" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          sleep 2
+          printf 'github ci test\nexit\n' | java -cp /tmp/network-build Client --port=${PORT} > /tmp/client.log 2>&1
+          grep -q "Processed output from server" /tmp/client.log
+          grep -q "ci test github" /tmp/client.log

@@ -1,0 +1,211 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "a8cead5d",
+   "metadata": {},
+   "source": [
+    "# DSCI 501 · HW1 · Elimination and rank\n",
+    "\n",
+    "A tiny residual at a missing pivot can change a rank decision. Compare floating arithmetic and exact decimal representations.\n",
+    "\n",
+    "This public notebook pairs local answer excerpts with the revised implementation. It uses small demonstration inputs. Run the cells in order. The test below handles known failures in the earlier version."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b935006e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from types import SimpleNamespace\n",
+    "import numpy as np\n",
+    "check = np.testing.assert_allclose"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cc1e0f4a",
+   "metadata": {},
+   "source": [
+    "## Earlier answer excerpt"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a93bf4ac",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def old_version():\n",
+    "    \"\"\"HW1 · Original notebook excerpts. See README for adaptations.\"\"\"\n",
+    "    import numpy as np\n",
+    "\n",
+    "\n",
+    "    class ItIsSingular(Exception):\n",
+    "        pass\n",
+    "\n",
+    "\n",
+    "    def alterRowTwo(A):\n",
+    "\n",
+    "        def alterRowOne(A):\n",
+    "            A[2] = A[2] - A[2, 0] * A[0]\n",
+    "            A[2] = A[2] - A[2, 1] * A[1]\n",
+    "        if A[2, 2] == 0:\n",
+    "            A[2] = A[2] + A[3]\n",
+    "            A[2] = A[2] - A[2, 0] * A[0]\n",
+    "            A[2] = A[2] - A[2, 1] * A[1]\n",
+    "        if A[2, 2] == 0:\n",
+    "            raise ItIsSingular()\n",
+    "        A[2] = A[2] / A[2, 2]\n",
+    "        return A\n",
+    "\n",
+    "\n",
+    "    def alterRowThree(A):\n",
+    "        A[3] = A[3] - A[3, 0] * A[0]\n",
+    "        A[3] = A[3] - A[3, 1] * A[1]\n",
+    "        A[3] = A[3] - A[3, 2] * A[2]\n",
+    "        if A[3, 3] == 0:\n",
+    "            raise ItIsSingular()\n",
+    "        A[3] = A[3] / A[3, 3]\n",
+    "        return A\n",
+    "    return SimpleNamespace(**locals())\n",
+    "\n",
+    "old = old_version()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e6d78733",
+   "metadata": {},
+   "source": [
+    "## Revised implementation"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cd1bc89a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def new_version():\n",
+    "    \"\"\"HW1 · Corrected notebook excerpts. See README for adaptations.\"\"\"\n",
+    "    import numpy as np\n",
+    "    from fractions import Fraction\n",
+    "\n",
+    "\n",
+    "    def exact_copy(A):\n",
+    "        return np.vectorize(lambda x: Fraction(str(x)), otypes=[object])(np.asarray(A, dtype=object))\n",
+    "\n",
+    "\n",
+    "    def reduce_square(A):\n",
+    "        \"\"\"Return (singular, RREF) using exact fractions of the displayed decimals.\"\"\"\n",
+    "        B = exact_copy(A)\n",
+    "        if B.ndim != 2 or B.shape[0] != B.shape[1]:\n",
+    "            raise ValueError('Expected a square matrix')\n",
+    "        n = len(B)\n",
+    "        row = 0\n",
+    "        for col in range(n):\n",
+    "            pivot = next((i for i in range(row, n) if B[i, col]), None)\n",
+    "            if pivot is None:\n",
+    "                continue\n",
+    "            B[[row, pivot]] = B[[pivot, row]]\n",
+    "            B[row] /= B[row, col]\n",
+    "            for i in range(n):\n",
+    "                if i != row and B[i, col]:\n",
+    "                    B[i] -= B[i, col] * B[row]\n",
+    "            row += 1\n",
+    "        return (row < n, B)\n",
+    "\n",
+    "\n",
+    "    class ItIsSingular(Exception):\n",
+    "        pass\n",
+    "\n",
+    "\n",
+    "    def alterRowTwo(A):\n",
+    "        A[2] = A[2] - A[2, 0] * A[0]\n",
+    "        A[2] = A[2] - A[2, 1] * A[1]\n",
+    "        if A[2, 2] == 0:\n",
+    "            A[2] = A[2] + A[3]\n",
+    "            A[2] = A[2] - A[2, 0] * A[0]\n",
+    "            A[2] = A[2] - A[2, 1] * A[1]\n",
+    "        if A[2, 2] == 0:\n",
+    "            raise ItIsSingular()\n",
+    "        A[2] = A[2] / A[2, 2]\n",
+    "        return A\n",
+    "\n",
+    "\n",
+    "    def alterRowThree(A):\n",
+    "        A[3] = A[3] - A[3, 0] * A[0]\n",
+    "        A[3] = A[3] - A[3, 1] * A[1]\n",
+    "        A[3] = A[3] - A[3, 2] * A[2]\n",
+    "        if A[3, 3] == 0:\n",
+    "            raise ItIsSingular()\n",
+    "        A[3] = A[3] / A[3, 3]\n",
+    "        return A\n",
+    "    return SimpleNamespace(**locals())\n",
+    "\n",
+    "new = new_version()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f4fc1f32",
+   "metadata": {},
+   "source": [
+    "## Check the result"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0417d297",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "a = np.array([[1., 0, 0, 0], [0, 1, 0, 0], [2, 4, 2, 0], [3, 2, 1, 4]])\n",
+    "check(old.alterRowTwo(a.copy())[2], [1, 2, 1, 0])\n",
+    "check(new.alterRowThree(new.alterRowTwo(a.copy())), np.eye(4))\n",
+    "singular, reduced = new.reduce_square([[0, .1, .2], [0, .3, .6], [0, 0, 4]])\n",
+    "check(singular, True)\n",
+    "check(reduced.astype(float), [[0, 1, 0], [0, 0, 1], [0, 0, 0]])\n",
+    "check(new.reduce_square(a)[1].astype(float), np.eye(4))\n",
+    "print(\"HW1 passed · elimination and exact decimal pivots\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "84d8f97b",
+   "metadata": {},
+   "source": [
+    "## Try a change\n",
+    "\n",
+    "Change the last row to a linear combination of the first two. How many pivots remain?"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.16"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

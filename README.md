@@ -11,8 +11,10 @@ Search by course number, name or topic. Try **Hough**, open the computer vision 
 ### Find a handout, assignment or project
 
 1. Choose a quarter and open a course. Expand a week and select **Related files** to see its handouts, code or examples. The same control appears under each midterm, final and project.
-2. Choose **Browse all files** to search by filename or folder. Filter by **Archive** for the historical collection or **Study edition** for the guides, exercises and checks. Select a filename for GitHub’s viewer or **Raw** to open or download the file directly.
-3. Use the ZIP links beside relevant lessons for large inputs. [Downloads](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#downloads) also lists shared quarter guides and tools.
+2. Choose **Browse all files** to search by filename or folder. Filter by **Archive** for the historical collection or **Study edition** for the guides, exercises and checks. Select a filename or **Preview** to read it inside the portal. **Download** saves the original file. Folder previews include a ZIP download for the files in that folder.
+3. Preview the companion ZIPs to search their inventories and see available data samples or short silent video clips. **Download ZIP** saves the full package from the release without navigating away. [Downloads](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#downloads) also lists shared quarter guides and tools.
+
+The viewer displays Office documents as PDF reading copies. Pagination and formatting can differ. Tables show up to 200 rows. Notebooks show their saved source cells without execution. Specialized binary files show an inventory, data summary or hexadecimal sample. Use the original download for full fidelity.
 
 A week can link to the same material as another week. Practice and reconstructed work describe the topic when an original assessment is unavailable. The archive includes earlier revisions and public adaptations.
 
@@ -147,7 +149,7 @@ To compare the exact copies with the published hashes, run `shasum -a 256 -c res
 
 ## Preview or update the website
 
-Open [docs/index.html](docs/index.html) locally after cloning the repository, or serve it with the following commands from the repository root.
+From a full clone, serve the site over HTTP so the browser can load preview files and the PDF renderer.
 
 ```sh
 python3 -B build_portal.py

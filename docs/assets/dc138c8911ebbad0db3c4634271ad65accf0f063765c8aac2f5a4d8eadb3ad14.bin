@@ -1,0 +1,21 @@
+#!/bin/sh
+# Run from any directory. Each invocation gets a fresh output folder.
+set -eu
+cd "$(dirname "$0")"
+octave=${OCTAVE_COURSE:-"$HOME/.local/share/drexel-coursework/bin/octave-course"}
+if [ ! -x "$octave" ]; then octave=octave-cli; fi
+for tool in "$octave" ffmpeg ffprobe; do
+    command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
+done
+CS583_OUT=$(mktemp -d "$PWD/Octave-run.XXXXXXXX")
+export CS583_OUT
+printf 'Saving results in %s\n' "$CS583_OUT"
+"$octave" -qf --eval "verifyCourse('octave',getenv('CS583_OUT'))"
+cd HW4
+"$octave" -qf --eval "
+for n=1:2
+    img=imread(sprintf('input_%d.png',n));
+    last=seamCarvingVideo(img,fullfile(getenv('CS583_OUT'),sprintf('input_%d.mp4',n)));
+    assert(isequal(size(last),[size(img,1),1,3]));
+    fprintf('PASS video %d (%d frames)\n',n,size(img,2)-1);
+end"

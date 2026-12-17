@@ -31,9 +31,16 @@ For runner changes, follow the [setup instructions](README.md#setup) and run bot
 
 Edit the course README, the relevant `weeks/week-NN.md` or [download table](archive/DOWNLOADS.md). Keep the numbered heading, question, resource link and worked answer structure. When adding or renaming course materials, stage them first and update [course_materials.py](course_materials.py). Each course lists related archive paths for Weeks 0–10 followed by its assessment rows in order. The generator rejects patterns with no matches. Use practice labels for substitute exercises.
 
-Regenerate the site data with `python3 -B build_portal.py` and include [catalog.js](docs/catalog.js) in the same change. Run `python3 -B build_portal.py --check` to verify the result without rewriting it.
+Regenerate the site data with `python3 -B build_portal.py` and include [catalog.js](docs/catalog.js) and new content under `docs/assets/` in the same change. Identical files share a SHA-256 key. The site stores files with a neutral extension and supplies the original name on download. Run `python3 -B build_portal.py --check` to verify the result without rewriting it.
 
 [Preview the site](README.md#preview-or-update-the-website) at phone and desktop widths. Check keyboard navigation, quarter selection, search, saved courses, week completion and the links you changed.
+
+### Preview assets
+
+- Most changes need only `python3 -B build_portal.py`. Review generated files before staging. If a source file is removed, check for unreferenced copies under `docs/assets` and `docs/reading`.
+- For new Office or RTF sources and binary summaries, install LibreOffice with `soffice` on PATH and SciPy. Run `python3 -B build_previews.py` before rebuilding the catalog. Conversion uses an isolated LibreOffice profile. Review the PDF output before publishing.
+- To update the package inventories and clips, put the eight release ZIPs in one directory and run `python3 build_packages.py /path/to/zip-directory` with FFmpeg installed. The script verifies each package against the release hashes.
+- The viewer uses local copies of PDF.js 4.10.38, Marked 15.0.12, DOMPurify 3.3.3 and fflate 0.8.2. Keep their licenses alongside them under `docs/vendor/`.
 
 ## Participation and permissions
 
@@ -52,4 +59,13 @@ NODE_PATH="$driver/node_modules" node tests/materials.cjs
 
 The first check opens the local portal, tests five viewport widths, exercises all 17 course pages and verifies that the two CS 521 progress records stay independent.
 
-The materials check visits every quarter, expands the weeks and assessment panels, tests filename filtering, and compares the rendered viewer and raw paths with the Git index. It checks URL construction offline. To check the deployed page against the same revision, append its URL as an argument to either browser command.
+The materials check visits every quarter, expands the weeks and assessment panels, tests filename filtering, and compares the rendered preview paths and download hashes with the Git index. It checks URL construction offline. To check the deployed page against the same revision, append its URL as an argument to either browser command.
+
+
+For the complete preview test, start the [local HTTP server](README.md#preview-or-update-the-website) in another terminal. In the shell with the temporary driver, run the following.
+
+```sh
+NODE_PATH="$driver/node_modules" node tests/viewer.cjs http://127.0.0.1:8000/ --all
+```
+
+Omit `--all` for a smaller cross-format sample. The test checks the viewer, downloads, folder navigation and the eight package inventories.

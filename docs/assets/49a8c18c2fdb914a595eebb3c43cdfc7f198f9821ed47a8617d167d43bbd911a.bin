@@ -1,0 +1,269 @@
+--- Week7/shellex.c
++++ Week7/shellex.c
+@@ -1,5 +1,6 @@
+ /* $begin shellmain */
+ #include "csapp.h"
++#include "shell_args.h"
+ #include <unistd.h>
+ 
+ #define MAXARGS   128
+@@ -33,77 +34,17 @@
+     char buf[MAXLINE];   /* holds modified command line */
+     int bg;              /* should the job run in bg or fg? */
+     pid_t pid, chpid;           /* process id */
+-    int fd0,fd1,i,j,temp, p;
+-    char input[100];
+-    char output[100];
++    int fd0,fd1,temp, p;
++    const char *input, *output;
+     int fdpipe[2];
+     strcpy(buf, cmdline);
+     bg = parseline(buf, argv);
+     if (argv[0] == NULL)
+         return;   /* ignore empty lines */
+     
+-    // finds where '<' or '>' occurs and make that argv[i] = NULL , to ensure that command wont't read that
+-    input[0] = output[0] = 0;
+-    for(i=0;argv[i];i++)
+-    {
+-        if(*argv[i] == '<')
+-        {
+-            strcpy(input,argv[i+1]);
+-        }
+-        
+-        if(*argv[i] == '>')
+-        {
+-            strcpy(output,argv[i+1]);
+-        }
+-        
+-    }
+-    
+-    for(i=0;argv[i];i++)
+-    {
+-        if(*argv[i] == '<')
+-        {
+-            *argv[i] = *argv[i+1] = 0;
+-        }
+-        
+-        if(*argv[i] == '>')
+-        {
+-            *argv[i] = *argv[i+1] = 0;
+-        }
+-    }
+-    temp = 0;
+-    for(i=0;argv[i];i++)
+-    {
+-        if(*argv[i]!=0)
+-            argv2[temp++] = argv[i];
+-    }
+-    argv2[temp] = NULL;
+-    
+-    for(i=0;argv2[i];i++)
+-        argv[i] = argv2[i];
+-    argv[i] = NULL;
+-    
+-    p = 0;
+-    for(temp=0;argv[temp];temp++)
+-        if(*argv[temp] == '|')
+-        {
+-            argv[temp] = NULL;
+-            p = 1;
+-            break;
+-        }
+-    if(p)
+-    {
+-        temp++;
+-        for(j=0;argv[temp];temp++)
+-        {
+-            argv2[j++] = argv[temp];
+-        }
+-        argv2[j] = NULL;
+-    }
+-    else
+-    {
+-        argv2[0] = NULL;
+-    }
+-    
++    p = split_command(argv, argv2, &input, &output);
++    if (p < 0) return;
++
+     if (!builtin_command(argv))
+     {
+         if(!p)
+@@ -125,14 +66,14 @@
+                 //if '>' char was found in string inputted by user
+                 if (*output)
+                 {
+-                    fd1 = open(output , O_CREAT|O_TRUNC|O_RDWR, 0600);
++                    fd1 = open(output , O_CREAT|O_TRUNC|O_WRONLY, 0600);
+                     if (fd1 < 0) { perror(output); _exit(1); }
+                     dup2(fd1, 1); // 1 here can be replaced by STDOUT_FILENO
+                     close(fd1);
+                 }
+                 if(execve(argv[0],argv,environ) < 0){
+-                    printf("%s: Command not found.\n",argv[0]);
+-                    exit(0);
++                    perror(argv[0]);
++                    _exit(127);
+                 }
+             }
+         }
+@@ -155,8 +96,8 @@
+                 close(fdpipe[0]);
+                 if (execve (argv[0], argv, environ) < 0)
+                 {
+-                    printf ("%s: Command not found.\n", argv[0]) ;
+-                    exit (0) ;
++                    perror(argv[0]);
++                    _exit(127);
+                 }
+             }
+             else
+@@ -170,7 +111,7 @@
+                 {
+                     if (*output)
+                     {
+-                        fd1 = open(output , O_CREAT|O_TRUNC|O_RDWR, 0600);
++                        fd1 = open(output , O_CREAT|O_TRUNC|O_WRONLY, 0600);
+                         if (fd1 < 0) { perror(output); _exit(1); }
+                         dup2(fd1, 1); // 1 here can be replaced by STDOUT_FILENO
+                         close(fd1);
+@@ -179,8 +120,8 @@
+                     close(fdpipe[1]);
+                     if(execve(argv2[0],argv2,environ) < 0)
+                     {
+-                        printf("%s: Command not found.\n",argv[0]);
+-                        exit(0);
++                        perror(argv2[0]);
++                        _exit(127);
+                     }
+                 }
+                 else
+--- Week8/shellex.c
++++ Week8/shellex.c
+@@ -1,4 +1,5 @@
+ #include "csapp.h"
++#include "shell_args.h"
+ #include <unistd.h>
+ 
+ #define MAXARGS 128
+@@ -51,11 +52,9 @@
+     char *argv[MAXARGS];  /* argv for execve ()  */
+     char *argvtemp[MAXARGS];  /* argv for execve ()  */
+     char buf[MAXLINE];  /* holds modified command line */
+-    char  inputfilename[100];
+-    char outputfilename[100];
+-
+-    int HavePipe, i, j, bg;  /* should the job run in bg or fg? */
+-    int argc;  /* number of args */
++    const char *inputfilename, *outputfilename;
++
++    int HavePipe, i, bg;  /* should the job run in bg or fg? */
+     int fdin, fdout;
+     int pfds[2];
+     
+@@ -65,50 +64,9 @@
+     bg = parseline (buf, argv) ;
+     if (argv[0] == NULL) return;  /* ignore empty lines */
+     
+-    inputfilename[0] = outputfilename[0] = 0;
+-    for (argc = 0; argv[argc]; argc++)
+-    {
+-        if (*argv[argc] == '<') strcpy( inputfilename,argv[argc+1]);
+-        if (*argv[argc] == '>') strcpy(outputfilename,argv[argc+1]);
+-    }
+-    for (argc = 0; argv[argc]; argc++)
+-    {
+-        if (*argv[argc] == '<') *argv[argc] = *argv[argc+1] = 0;
+-        if (*argv[argc] == '>') *argv[argc] = *argv[argc+1] = 0;
+-    }
+-    i = 0;
+-    for (argc = 0; argv[argc]; argc++)
+-    {
+-        if (*argv[argc] != 0) argvtemp[i++] = argv[argc];
+-    }
+-    argvtemp[i] = NULL;
+-    for (argc = 0; argvtemp[argc]; argc++)
+-        argv[argc] = argvtemp[argc];
+-    argv[argc] = NULL;
+-    
+-    HavePipe = 0;
+-    for (i = 0; argv[i]; i++)
+-        if (*argv[i] == '|')
+-        {
+-            argv[i] = NULL;
+-            HavePipe = 1;
+-            break;
+-        }
+-    if (HavePipe)
+-    {
+-        i++;
+-        j = 0;
+-        for (; argv[i]; i++)
+-        {
+-            argvtemp[j++] = argv[i];
+-        }
+-        argvtemp[j] = NULL;
+-    }
+-    else
+-    {
+-        argvtemp[0] = NULL;
+-    }
+-    
++    HavePipe = split_command(argv, argvtemp, &inputfilename, &outputfilename);
++    if (HavePipe < 0) return;
++
+     if (!builtin_command (argv) )
+     {
+         if (!HavePipe)
+@@ -125,15 +83,15 @@
+                 }
+                 if (*outputfilename)
+                 {
+-                    fdout = open(outputfilename,O_CREAT|O_TRUNC|O_RDWR, S_IRUSR|S_IWUSR);
++                    fdout = open(outputfilename,O_CREAT|O_TRUNC|O_WRONLY, S_IRUSR|S_IWUSR);
+                     if (fdout < 0) { perror(outputfilename); _exit(1); }
+                     dup2(fdout,1);
+                     close(fdout);
+                 }
+                 if (execve (argv[0], argv, environ) < 0)
+                 {
+-                    printf ("%s: Command not found.\n", argv[0]) ;
+-                    exit (0) ;
++                    perror(argv[0]);
++                    _exit(127);
+                 }
+             }
+             else
+@@ -157,8 +115,8 @@
+                 close(pfds[0]); /* we don't need this */
+                 if (execve (argv[0], argv, environ) < 0)
+                 {
+-                    printf ("%s: Command not found.\n", argv[0]) ;
+-                    exit (0) ;
++                    perror(argv[0]);
++                    _exit(127);
+                 }
+             }
+             else
+@@ -171,7 +129,7 @@
+                     /* child 2 runs command 2 */
+                     if (*outputfilename)
+                     {
+-                        fdout = open(outputfilename,O_CREAT|O_TRUNC|O_RDWR,S_IRUSR|S_IWUSR);
++                        fdout = open(outputfilename,O_CREAT|O_TRUNC|O_WRONLY,S_IRUSR|S_IWUSR);
+                         if (fdout < 0) { perror(outputfilename); _exit(1); }
+                         dup2(fdout,1);
+                         close(fdout);
+@@ -179,7 +137,10 @@
+                     dup2(pfds[0],0);   /* make stdin same as pfds[0] */
+                     close(pfds[1]); /* we don't need this */
+                     if (execve (argvtemp[0], argvtemp, environ) < 0)
+-                    { printf ("%s: Command not found.\n", argvtemp[0]) ; exit (0) ; }
++                    {
++                        perror(argvtemp[0]);
++                        _exit(127);
++                    }
+                 }
+                 else
+                 { /* parent */

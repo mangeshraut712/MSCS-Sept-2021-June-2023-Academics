@@ -1,3 +1,7 @@
 **/coursework/** -text
 *.png binary
 archive/** -text
+docs/assets/** binary
+docs/packages/** binary
+docs/reading/** binary
+docs/vendor/** -text -diff

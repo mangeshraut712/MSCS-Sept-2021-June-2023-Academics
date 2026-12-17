@@ -1,0 +1,24 @@
+JMP main
+input_value: DB 10
+result_value: DB 0
+main:
+    PUSH [input_value]
+    CALL sum
+    POP A
+    MOV [result_value], A
+    HLT
+
+; Replace the caller's argument with its triangular number.
+sum:
+    MOV A, [SP+2]
+    CMP A, 0
+    JZ done
+    DEC A
+    PUSH A
+    CALL sum
+    POP B
+    MOV A, [SP+2]
+    ADD A, B
+    MOV [SP+2], A
+done:
+    RET

@@ -1,6 +1,9 @@
 """Rebuild the static course catalog from the repository guides."""
 from pathlib import Path
 import argparse
+import hashlib
+import zipfile
+from build_previews import OFFICE
 from fnmatch import fnmatchcase
 import subprocess
 import json
@@ -73,7 +76,39 @@ def course(key, files):
                 files=url(folder/'coursework'), archive=url(folder/unquote(archive)))
 
 
-def render():
+def publish_files(files, write):
+    """Store each file once in the site, without an executable web extension."""
+    manifest = {}
+    assets = ROOT / 'docs/assets'
+    if write:
+        assets.mkdir(exist_ok=True)
+    for name in files:
+        if not re.match(r'^(archive/|0[1-6]-[^/]+/[^/]+/)', name):
+            continue
+        path = ROOT / name
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        target = assets / (digest + '.bin')
+        if write and not target.exists():
+            target.write_bytes(data)
+        if not target.is_file() or target.read_bytes() != data:
+            raise ValueError(f'Missing or changed site file for {name}. Rebuild the portal.')
+        entry = dict(key=digest, size=len(data))
+        if path.suffix.lower() in OFFICE:
+            pdf = ROOT / 'docs/reading' / (digest + '.pdf')
+            if not pdf.is_file() or not pdf.read_bytes().startswith(b'%PDF'):
+                raise ValueError(f'Run build_previews.py for {name}')
+            entry['pdf'] = True
+        if path.suffix in {'.p', '.mat', '.db'}:
+            entry['summary'] = json.loads((ROOT / 'docs/reading' / (digest + '.json')).read_text())
+        if path.suffix == '.jar':
+            with zipfile.ZipFile(path) as jar:
+                entry['entries'] = jar.namelist()
+        manifest[name] = entry
+    return manifest
+
+
+def render(write=False):
     files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     courses = [course(key, files) for key in LABS]
     roots = tuple(unquote(c['archive'].split('/main/')[1]) + '/' for c in courses)
@@ -85,7 +120,8 @@ def render():
     if set(PACKAGES) != {d['name'] for d in downloads} or set(PACKAGES) != {
             name for c in courses for name in c['packages']}:
         raise ValueError('Missing or unassigned download')
-    data = dict(repo=REPO, courses=courses, downloads=downloads, shared=shared)
+    data = dict(repo=REPO, courses=courses, downloads=downloads, shared=shared,
+                assets=publish_files(files, write))
     return 'const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
 
 
@@ -93,8 +129,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='fail if the portal needs a rebuild')
     target = ROOT / 'docs/catalog.js'
-    content = render()
-    if parser.parse_args().check:
+    check = parser.parse_args().check
+    content = render(write=not check)
+    if check:
         if not target.is_file() or target.read_text() != content:
             raise SystemExit('Catalog is out of date. Run python3 -B build_portal.py')
         print('Portal catalog matches course guides and downloads.')

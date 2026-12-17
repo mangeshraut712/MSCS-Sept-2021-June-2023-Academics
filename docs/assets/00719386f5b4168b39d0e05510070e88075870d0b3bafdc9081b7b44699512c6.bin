@@ -1,0 +1,11 @@
+--- a/final-assignment-student-mangesh-raut/Server/Subject.java
++++ b/final-assignment-student-mangesh-raut/Server/Subject.java
+@@ -9,7 +9,7 @@
+     }
+ 
+     protected void notifyAllObservers(String message) {
+-        for (Observer observer : observers) {
++        for (Observer observer : new ArrayList<>(observers)) {
+             observer.update(message);
+         }
+     }

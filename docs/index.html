@@ -7,10 +7,16 @@
       name="description"
       content="Independent MSCS learning archive from Drexel University. Browse six quarters of coursework, weekly exercises, assessments and projects."
     />
+    <link rel="icon" href="data:," />
     <title>MSCS Learn · Course catalog</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="catalog.js"></script>
+    <script defer src="vendor/marked.min.js"></script>
+    <script defer src="vendor/purify.min.js"></script>
+    <script defer src="vendor/fflate.js"></script>
     <script defer src="portal.js"></script>
+    <script defer src="viewer.js"></script>
+    <link rel="stylesheet" href="viewer.css" />
   </head>
   <body>
     <header>
@@ -43,6 +49,18 @@
         >.</noscript
       >
     </main>
+    <dialog id="viewer" aria-labelledby="file-name">
+      <div class="viewer-head">
+        <div class="identity">
+          <small id="file-path"></small>
+          <h2 id="file-name"></h2>
+        </div>
+        <a id="get-file" class="download-link">Download</a>
+        <button id="close-file" aria-label="Close preview" autofocus>×</button>
+      </div>
+      <div id="viewer-tools"></div>
+      <div id="file-content" tabindex="0"></div>
+    </dialog>
     <footer class="wrap">
       <div class="links">
         <a

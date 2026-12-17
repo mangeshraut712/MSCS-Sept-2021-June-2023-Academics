@@ -1,0 +1,11 @@
+*.class
+.DS_Store
+bin/
+.settings/
+.project
+
+# Runtime-generated criminal images
+Crime-Investigation-System/criminals/
+
+# Local logs
+*.log
