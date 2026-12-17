@@ -1,6 +1,6 @@
 [Previous](week-04.md) · [Course guide](../README.md#weekly-guide) · [Next](week-06.md)
 
-# CS 583 · Week 5 · HW3 voting
+# CS 583 · Week 5 · HW3 Hough voting
 
 Independent study exercise. Study sequence for five homework sets and the page rectification project.
 

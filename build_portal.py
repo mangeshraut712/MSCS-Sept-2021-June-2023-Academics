@@ -1,5 +1,6 @@
 """Rebuild the static course catalog from the repository guides."""
 from pathlib import Path
+import argparse
 import json
 import re
 from urllib.parse import quote, unquote
@@ -39,10 +40,24 @@ def course(key):
                 files=url(folder/'coursework'), archive=url(folder/unquote(archive)))
 
 
-courses = [course(key) for key in LABS]
-downloads = [dict(name=n, url=u, count=c, title=t) for n,u,c,t in re.findall(
-    r'^\| \[(.*?\.zip)\]\((https://github.com/.*?)\) \| ([\d,]+) \| (.*?) \|',
-    (ROOT/'archive/DOWNLOADS.md').read_text(), re.M)]
-assert len(downloads) == 8 and len(set(c['id'] for c in courses)) == len(courses)
-data = dict(repo=REPO, courses=courses, downloads=downloads)
-(ROOT/'docs/catalog.js').write_text('const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
+def render():
+    courses = [course(key) for key in LABS]
+    downloads = [dict(name=n, url=u, count=c, title=t) for n,u,c,t in re.findall(
+        r'^\| \[(.*?\.zip)\]\((https://github.com/.*?)\) \| ([\d,]+) \| (.*?) \|',
+        (ROOT/'archive/DOWNLOADS.md').read_text(), re.M)]
+    assert len(downloads) == 8 and len(set(c['id'] for c in courses)) == len(courses)
+    data = dict(repo=REPO, courses=courses, downloads=downloads)
+    return 'const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='fail if the portal needs a rebuild')
+    target = ROOT / 'docs/catalog.js'
+    content = render()
+    if parser.parse_args().check:
+        if not target.is_file() or target.read_text() != content:
+            raise SystemExit('Catalog is out of date. Run python3 -B build_portal.py')
+        print('Portal catalog matches course guides and downloads.')
+    else:
+        target.write_text(content, encoding='utf-8')

@@ -17,7 +17,7 @@ Study sequence for five homework sets and the page rectification project. The qu
 | [2 · HW1 color](weeks/week-02.md) | [HW1](coursework/HW1) |
 | [3 · HW2 smoothing](weeks/week-03.md) | [HW2](coursework/HW2) |
 | [4 · HW2 edges](weeks/week-04.md) | [HW2](coursework/HW2) |
-| [5 · HW3 voting](weeks/week-05.md) | [HW3](coursework/HW3) |
+| [5 · HW3 Hough voting](weeks/week-05.md) | [HW3](coursework/HW3) |
 | [6 · HW4 dynamic programming](weeks/week-06.md) | [HW4](coursework/HW4) |
 | [7 · HW4 video](weeks/week-07.md) | [HW4](coursework/HW4) |
 | [8 · HW5 classification](weeks/week-08.md) | [HW5](coursework/HW5) |

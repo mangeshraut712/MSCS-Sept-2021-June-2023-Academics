@@ -1,4 +1,4 @@
-"""Run one lab or all 17 from a clean checkout. Builds stay in temporary folders."""
+"""Run starter labs, a course, a quarter or the full study edition. Builds stay in temporary folders."""
 import argparse
 from pathlib import Path
 import os
@@ -27,6 +27,13 @@ LABS = {
     '05-winter-2023/cs543-operating-systems': ['test_written.py', 'exam_controller.c'],
     '06-spring-2023/cs583-computer-vision': ['testHW4.m'],
 }
+
+
+# These introductory labs run with Python and its standard library alone.
+STARTER = [key for key in LABS if key.split('/')[1].startswith(
+    ('cs510-', 'coop500-', 'cs521-recursion', 'info608-', 'info648-', 'dsci521-', 'cs500-')
+)]
+QUARTERS = list(dict.fromkeys(key.split('/')[0] for key in LABS))
 
 
 def exercise(folder, entry, tmp):
@@ -76,11 +83,20 @@ def exercise(folder, entry, tmp):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('lab', nargs='?', choices=list(LABS))
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('lab', nargs='?', choices=list(LABS))
+    scope.add_argument('--starter', action='store_true', help='Python standard library labs only')
+    scope.add_argument('--quarter', choices=QUARTERS, help='run a single quarter')
     parser.add_argument('--list', action='store_true')
     parser.add_argument('--coursework', action='store_true', help='run the extended course checks')
     args = parser.parse_args()
     selected = [args.lab] if args.lab else list(LABS)
+    if args.starter:
+        if args.coursework:
+            parser.error('--starter applies to introductory labs only')
+        selected = STARTER
+    elif args.quarter:
+        selected = [key for key in LABS if key.startswith(args.quarter + '/')]
     if args.list:
         print(*selected, sep='\n')
         return

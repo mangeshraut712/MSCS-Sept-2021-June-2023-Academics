@@ -6,7 +6,7 @@
 
 I’m [Mangesh Raut](https://github.com/mangeshraut712). I built this independent study archive to share the code, questions and corrections from my six quarters at Drexel. You can start with a single exercise in your browser. No account or installation is required.
 
-Search by course name or number, filter by quarter and bookmark courses in your browser. Open a week, try the question and expand the worked answer. Each course also links to its assignments, midterm, final and project materials where available.
+Search by course number, name or topic. Try **Hough**, open the computer vision course and work through the matching exercise before revealing its answer. Bookmark courses and mark weeks complete to resume later in the same browser. Clearing site data removes that progress. Each course also links to its assignments, midterm, final and project materials where available.
 
 | Start here | What you’ll find |
 | --- | --- |
@@ -25,7 +25,17 @@ There are 16 distinct courses. CS 521 appears in Fall 2021 and Summer 2022 with 
 
 ## Start in five minutes
 
-With Python 3.10 or newer, run this from the repository root. No packages are needed for this first lab.
+For browser-only study, use the [portal](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/) or the [plain Markdown directory](COURSES.md). To run examples locally, use Git and Python 3.10 or newer with SQLite support. The starter set needs no package installation.
+
+```sh
+git clone --depth 1 https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics.git
+cd MSCS-Sept-2021-June-2023-Academics
+python3 check.py --starter
+```
+
+Expect `7/7 labs passed`. This set covers sentiment classification, interview practice, recurrence relations, usability ratings, healthcare allocations, data leakage and database queries. No external accounts or companion ZIPs are needed.
+
+To repeat just the AI example, run this from the repository root.
 
 ```sh
 python3 check.py 01-fall-2021/cs510-artificial-intelligence
@@ -36,6 +46,15 @@ Compare the scores for “warm story” and “not warm”. Both are +1.099. The
 Prefer a browser? Download the repository, open [the rental desk](05-winter-2023/cs530-user-interfaces/index.html) locally and try to rent a fourth bike. Use Tab and Enter to see what happens to focus.
 
 ## Study by quarter
+
+Use the directory name after `--quarter`. Add `--list` to preview the selection or `--coursework` to run its extended checks after [setup](#setup).
+
+```sh
+python3 check.py --quarter 01-fall-2021 --list
+python3 check.py --quarter 01-fall-2021
+python3 check.py --quarter 01-fall-2021 --coursework
+```
+
 
 ### [Fall 2021](01-fall-2021/)
 
@@ -129,10 +148,16 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Visit [localhost on port 8000](http://127.0.0.1:8000/). The generator reads the course guides, week pages and archive download list. After editing them, regenerate and commit [docs/catalog.js](docs/catalog.js) alongside the source changes. GitHub Pages serves the `docs` folder on `main`.
 
+## Help improve a course
+
+[Report a broken example or propose an exercise](https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/issues/new/choose) · [Contribute a correction](CONTRIBUTING.md) · [Report a sensitive issue privately](SECURITY.md)
+
+An easy first contribution is to try a weekly question with a different input and document where the explanation becomes unclear. Run `python3 -B verify_repo.py` in a full Git checkout to check the local links, inventories, archived copies, generated catalog and starter labs.
+
 ## About this collection
 
 This is a personal learning resource. Drexel University does not maintain this repository. The course names are reference points for the topics I studied. Consult the [Drexel University Catalog](https://catalog.drexel.edu/) for university course descriptions.
 
-The archive includes materials from other contributors. Retain their notices and respect their terms. If you are taking a related course, follow its collaboration rules and write your own solutions.
+See the [reuse guide](REUSE.md) for the scope of the MIT license, third-party materials and attribution. If you are taking a related course, follow its collaboration rules and write your own solutions.
 
 My code and notes are free to use, adapt and share under the [MIT License](LICENSE). Contributions are welcome. See [how to contribute](CONTRIBUTING.md).

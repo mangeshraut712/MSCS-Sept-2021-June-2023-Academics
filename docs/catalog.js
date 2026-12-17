@@ -1728,7 +1728,7 @@ const catalog = {
           "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-04.md"
         },
         {
-          "title": "HW3 voting",
+          "title": "HW3 Hough voting",
           "question": "Generate a line and a circle of known geometry. Compare a detected peak with its known parameters.",
           "answer": "Compare circles by center and radius. For lines, account for the equivalence of opposite normals with opposite signed distances.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW3",
