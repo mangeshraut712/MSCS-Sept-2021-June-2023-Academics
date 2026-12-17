@@ -342,3 +342,38 @@ body:has(#viewer[open]) {
     font-size: clamp(12px, 8.3cqw, 16px);
   }
 }
+.directory.material-folders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 30px;
+}
+.material-folders .directory-name {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+@container (max-width:600px) {
+  .directory.material-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 4%;
+  }
+  .material-folders .directory-name {
+    font-size: 12px;
+  }
+}
+@media (min-width: 641px) {
+  #viewer:has(.material-folders) {
+    height: fit-content;
+    max-height: 94dvh;
+  }
+  #viewer:has(.material-folders) #file-content {
+    flex: 0 1 auto;
+  }
+  #viewer:has(.material-folders > .tile:only-child),
+  #viewer:has(.material-folders > .tile:nth-child(2):last-child) {
+    width: min(780px, 96vw);
+  }
+  .material-folders:has(> .tile:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+  }
+}

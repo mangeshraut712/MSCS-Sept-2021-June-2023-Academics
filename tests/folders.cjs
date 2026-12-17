@@ -145,6 +145,20 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
           .locator("#file-content")
           .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
       );
+      await touch.tap("#close-file");
+      await touch.locator(".week-grid .tile").nth(10).tap();
+      await touch.locator('#viewer .tile[title="Week notes"]').tap();
+      await touch.locator("#viewer .open-file").tap();
+      await touch.waitForSelector("#viewer .reading");
+      await touch.tap("#close-file");
+      await touch.locator(".shortcuts .tile").last().tap();
+      await touch.locator('#viewer .tile[title="Archive"]').tap();
+      await touch.waitForSelector("#viewer .directory");
+      assert(
+        await touch
+          .locator("#file-content")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
       await touch.close();
     }
     assert.deepEqual(errors, []);

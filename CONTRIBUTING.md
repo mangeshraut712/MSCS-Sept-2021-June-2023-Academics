@@ -71,4 +71,4 @@ NODE_PATH="$driver/node_modules" node tests/viewer.cjs http://127.0.0.1:8000/ --
 
 The folder check covers pointer motion, Quick Look, drag to save, history, keyboard controls and emulated touch. Append `--webkit` to the folder command to run it with Playwright WebKit if installed.
 
-The local `--all` run also downloads each course archive and every individual assignment and supporting folder ZIP. It compares the extracted files byte for byte with the checkout. Omit `--all` for a smaller cross-format sample. The test checks the viewer, downloads, folder navigation and the eight package inventories.
+The local `--all` run downloads each course archive, assignment and supporting folder ZIP. It also downloads the separate archive, study edition and applicable week notes ZIPs for all weeks, exams and projects. It compares the extracted files byte for byte with the checkout. Omit `--all` for a smaller cross-format sample. The test checks the viewer, downloads, folder navigation and the eight package inventories.

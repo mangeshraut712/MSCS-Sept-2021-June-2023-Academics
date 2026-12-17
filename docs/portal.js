@@ -296,18 +296,12 @@ function packageLinks(names) {
     .map((name) => bundleRow(downloads.find((d) => d.name === name)))
     .join("");
 }
-function related(c, entry) {
-  const target = entry.resource || entry.url;
-  const folder = target.startsWith(c.guide + "/")
-    ? decodeURIComponent(target.slice(c.guide.length + 1))
-    : null;
-  const study = folder
-    ? c.study.filter((path) => path.startsWith(folder + "/"))
-    : [];
-  return `<details class="related"><summary>Related files (${study.length + entry.related.length})</summary>
- <ul class="file-list">${entry.related.map((index) => fileRow(c.archive, c.originals[index], "Archive")).join("")}
- ${study.map((path) => fileRow(c.guide, path, "Study")).join("")}</ul>
- </details>${packageLinks(entry.packages)}`;
+function related(item) {
+  return collectionLink(
+    item,
+    `<span class="mini" style="${color(0)}" aria-hidden="true"></span>Open ${esc(item.label)} folders · ${countGroup(item.names.length, "file")}`,
+    "related",
+  );
 }
 function library(c) {
   return `<div class="panel library" id="library" tabindex="-1"><h2>Course files</h2>
@@ -356,7 +350,7 @@ const collections = new Map();
 function courseFolders(c) {
   const root = localPath(c.guide),
     archive = localPath(c.archive);
-  function collect(key, label, topic, entries, targets, packages) {
+  function collect(key, label, topic, entries, targets, packages, weekIndex) {
     const id = "@" + c.id + "/" + key;
     const names = new Set(
       entries.flatMap((entry) =>
@@ -376,6 +370,7 @@ function courseFolders(c) {
       id,
       label,
       topic,
+      weekIndex,
       course: c,
       names: [...names],
       packages: [...new Set(packages)],
@@ -404,6 +399,7 @@ function courseFolders(c) {
       [w],
       [w.page, w.resource],
       w.packages,
+      i,
     ),
   );
   return { work, weeks };
@@ -542,8 +538,7 @@ function assignmentGroups(group) {
 function collectionLink(item, html, cls = "") {
   return `<a class="${cls}" href="#preview" aria-haspopup="dialog" data-preview="${item.id}">${html}</a>`;
 }
-function inside(c) {
-  const { work, weeks } = courseFolders(c);
+function inside(c, { work, weeks }) {
   const cover = covers[courses.indexOf(c)];
   function tile(item, i, weekly = false) {
     const seed = (cover + i * 5 + (weekly ? 3 : 0)) % 16;
@@ -568,12 +563,13 @@ function inside(c) {
  </div></div>`;
 }
 function detail(c) {
+  const sections = courseFolders(c);
   main.innerHTML = `<a class="back" href="${term !== "All quarters" ? "#quarter/" + termId(term) : "#" + page}">← Back to ${page === "saved" ? "saved courses" : term !== "All quarters" ? term : "catalog"}</a>
  <p class="tag">${c.code} · ${c.term}</p><h1>${esc(c.title)}</h1>
  <div class="links"><button data-jump="library">Browse all files (${c.study.length + c.originals.length}) ↓</button>
  <button data-jump="assessments">Assessments &amp; projects ↓</button>
  ${previewLink(c.guide + "/README.md", "Setup and lab")}<a href="#downloads">Downloads</a></div>
- ${inside(c)}<div class="detail"><section class="panel" id="study-guide" tabindex="-1"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
+ ${inside(c, sections)}<div class="detail"><section class="panel" id="study-guide" tabindex="-1"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
  ${c.weeks
    .map(
      (
@@ -581,12 +577,12 @@ function detail(c) {
        i,
      ) => `<details ${matchesWeek(w) ? "open" : ""}><summary><span>Week ${i}</span>${esc(w.title)}</summary><p>${esc(w.question)}</p>
  <details><summary>Worked answer</summary><p>${esc(w.answer)}</p></details><div class="links">${previewLink(w.resource, "Course material")}${previewLink(w.page, "Week notes")}</div>
- ${related(c, w)}<label class="complete"><input type="checkbox" data-week="${i}" ${finished.has(c.id + "/" + i) ? "checked" : ""}> Mark Week ${i} complete</label></details>`,
+ ${related(sections.weeks[i])}<label class="complete"><input type="checkbox" data-week="${i}" ${finished.has(c.id + "/" + i) ? "checked" : ""}> Mark Week ${i} complete</label></details>`,
    )
    .join("")}</section>
  <aside class="panel"><h2>My progress</h2>
  <p id="completed" aria-live="polite"></p><progress id="progress" aria-labelledby="completed" max="${c.weeks.length}"></progress>
- <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2 id="assessments" tabindex="-1">Assessments &amp; projects</h2>${c.tests.map((t) => `${previewLink(t.url, `<small>${t.label}</small>${esc(t.title)}`, "item")}${related(c, t)}`).join("")}</aside></div>${library(c)}`;
+ <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2 id="assessments" tabindex="-1">Assessments &amp; projects</h2>${c.tests.map((t, i) => `${previewLink(t.url, `<small>${t.label}</small>${esc(t.title)}`, "item")}${related(sections.work[i + 1])}`).join("")}</aside></div>${library(c)}`;
   setupLibrary();
   updateProgress(c);
   main.querySelectorAll("[data-week]").forEach((box) => {

@@ -107,7 +107,10 @@ async function openPreview(path) {
     viewer.querySelector("#file-path").textContent =
       archiveCourse.term + " / " + archiveCourse.code;
   }
-  if (group?.assignment)
+  if (group?.trail)
+    viewer.querySelector("#file-path").textContent +=
+      " / " + group.trail.join(" / ");
+  else if (group?.assignment)
     viewer.querySelector("#file-path").textContent +=
       " / Assignments" +
       (group.owner
@@ -381,14 +384,67 @@ async function showPDF(url, signal) {
 function sourceLabel(path) {
   return path.startsWith("archive/") ? "Archive" : "Study";
 }
+// Each branch keeps only the files selected for this week or assessment.
+// A physical directory can also contain files for other weeks.
+function materialFolders(group) {
+  const { course, names, weekIndex } = group;
+  const note =
+    weekIndex === undefined ? null : localPath(course.weeks[weekIndex].page);
+  const branches = [
+    [
+      "archive",
+      "Archive",
+      names.filter((n) => sourceLabel(n) === "Archive"),
+      "Related archive files",
+    ],
+    [
+      "study",
+      "Study edition",
+      names.filter((n) => sourceLabel(n) === "Study" && n !== note),
+      "Coursework and study resources",
+    ],
+    [
+      "notes",
+      "Week notes",
+      names.filter((n) => n === note),
+      "Questions and worked answers",
+    ],
+  ];
+  return branches
+    .filter(([, , files]) => files.length)
+    .map(([key, label, files, description]) => {
+      // Enter at the common parent so one-file branches open straight to the file.
+      let base = files[0].slice(0, files[0].lastIndexOf("/"));
+      while (base && !files.every((n) => n.startsWith(base + "/")))
+        base = base.split("/").slice(0, -1).join("/");
+      const id = group.id + "/" + key;
+      const child = {
+        id,
+        label,
+        description,
+        course,
+        names: files,
+        base,
+        trail: [group.label],
+        packages: [],
+      };
+      collections.set(id, child);
+      return child;
+    });
+}
+
 function folderGrid(items) {
   if (!items.length) return;
   const grid = element("div", undefined, "folders directory");
+  if (items[0].description) grid.classList.add("material-folders");
   grid.innerHTML = items
-    .map(({ id, label, names, owner, base }, i) => {
+    .map(({ id, label, names, owner, base, description }, i) => {
       const accessible = owner ? sourceLabel(base) + " · " + label : label;
       const seed =
-        Array.from(label).reduce((sum, c) => sum + c.codePointAt(0), i) % 16;
+        Array.from(description ? id : label).reduce(
+          (sum, c) => sum + c.codePointAt(0),
+          i,
+        ) % 16;
       const long = label.length > 15;
       const numbered = label.match(/^A(\d+)-student/i);
       const title = numbered
@@ -404,7 +460,7 @@ function folderGrid(items) {
         [seed, (seed + 5) % 16, (seed + 11) % 16],
         i,
       );
-      return `<a class="tile" data-preview="${esc(id)}" href="#preview" aria-label="${esc(accessible)}, ${countGroup(names.length, "file")}" title="${esc(accessible)}">${face}${long ? '<span class="directory-name">' + esc(label) + "</span>" : ""}</a>`;
+      return `<a class="tile" data-preview="${esc(id)}" href="#preview" aria-label="${esc(accessible)}, ${countGroup(names.length, "file")}" title="${esc(accessible)}">${face}${long || description ? '<span class="directory-name">' + esc(description || label) + "</span>" : ""}</a>`;
     })
     .join("");
   content.append(grid);
@@ -416,7 +472,7 @@ function showFolder(path, signal) {
   if (!names.length) throw Error("Unknown folder");
   tools.append(element("span", countGroup(names.length, "file")));
   const isAssignments = group?.id.endsWith("/assignments");
-  const browse = !group || isAssignments || group.assignment;
+  const material = group && !group.base && !group.assignment && !isAssignments;
   const course = group?.course;
   const baseFor = (n) =>
     group
@@ -461,7 +517,8 @@ function showFolder(path, signal) {
           course,
           base: dir,
           owner: group?.owner || group?.id,
-          assignment: true,
+          assignment: group?.assignment,
+          trail: group?.trail ? [...group.trail, group.label] : undefined,
           packages: [],
         };
         children.set(label, item);
@@ -481,6 +538,7 @@ function showFolder(path, signal) {
     if (group?.topic) content.append(element("h3", group.topic));
     if (isAssignments) folderGrid(assignmentGroups(group));
     else if (!group || group.base) directory(names, group?.base || path);
+    else if (material) folderGrid(materialFolders(group));
     else
       for (const source of ["Archive", "Study"]) {
         const files = names.filter((n) => sourceLabel(n) === source);
@@ -494,17 +552,16 @@ function showFolder(path, signal) {
               files.length,
           ),
         );
-        if (group.assignment) {
-          if (source === "Study") base = localPath(course.files);
-          // Skip a repeated outer label such as Assignment 1 / A1.
-          const outer = files[0].slice(base.length + 1).split("/")[0];
-          if (
-            group.label !== "Supporting files" &&
-            files.every((n) => n.startsWith(base + "/" + outer + "/"))
-          )
-            base += "/" + outer;
-          directory(files, base);
-        } else listFiles(files, base);
+
+        if (source === "Study") base = localPath(course.files);
+        // Skip a repeated outer label such as Assignment 1 / A1.
+        const outer = files[0].slice(base.length + 1).split("/")[0];
+        if (
+          group.label !== "Supporting files" &&
+          files.every((n) => n.startsWith(base + "/" + outer + "/"))
+        )
+          base += "/" + outer;
+        directory(files, base);
       }
     if (group?.packages.length) {
       content.append(
@@ -514,22 +571,19 @@ function showFolder(path, signal) {
     }
   }
   renderDirectory();
-  if (group && !browse) {
-    const index = course.weeks.findIndex((_, i) =>
-      group.id.endsWith("/week-" + i),
+  if (group?.weekIndex !== undefined) {
+    const index = group.weekIndex;
+    tools.append(
+      button("Open study guide", () => {
+        viewer.close();
+        const week = document.querySelectorAll("#study-guide>details")[index];
+        week.open = true;
+        week.querySelector("summary").focus();
+        week.scrollIntoView({ block: "start" });
+      }),
     );
-    if (index >= 0)
-      tools.append(
-        button("Open study guide", () => {
-          viewer.close();
-          const week = document.querySelectorAll("#study-guide>details")[index];
-          week.open = true;
-          week.querySelector("summary").focus();
-          week.scrollIntoView({ block: "start" });
-        }),
-      );
   }
-  if (names.length > 10 || browse) {
+  if (names.length > 10 || !material) {
     const input = element("input", undefined, "folder-search");
     input.type = "search";
     input.placeholder = "Find in folder";
@@ -580,11 +634,14 @@ function showFolder(path, signal) {
       if (signal.aborted) return;
       const a = element("a");
       a.download =
-        (group?.base
-          ? sourceLabel(group.base) + "-" + group.label
-          : group
-            ? path.slice(1).replaceAll("/", "-")
-            : basename(path)) + ".zip";
+        (group?.trail
+          ? group.id.split("/").slice(0, 3).join("-").slice(1) +
+            (group.owner ? "-" + group.label : "")
+          : group?.base
+            ? sourceLabel(group.base) + "-" + group.label
+            : group
+              ? path.slice(1).replaceAll("/", "-")
+              : basename(path)) + ".zip";
       a.href = URL.createObjectURL(
         new Blob([fflate.zipSync(files, { level: 0 })], {
           type: "application/zip",

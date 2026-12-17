@@ -18,6 +18,8 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     await p.locator(".shortcuts .tile").first().click();
     const unzip = require("../docs/vendor/fflate.js").unzipSync;
     async function checkZip(paths, base = "", filename) {
+      // Pace bulk local downloads so Chrome can process each save.
+      if (process.argv.includes("--all")) await p.waitForTimeout(130);
       const event = p.waitForEvent("download");
       await p.click("#get-file");
       const download = await event;
@@ -53,10 +55,19 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     assert.equal(await p.inputValue(".folder-search"), "build");
     await p.click("#close-file");
     await p.locator(".shortcuts .tile").filter({ hasText: "Midterm" }).click();
-    const midtermPaths = await p
-      .locator("#viewer .open-file")
-      .evaluateAll((links) => links.map((link) => link.dataset.preview));
-    await checkZip(midtermPaths, "", "cs543-operating-systems-midterm.zip");
+    const paper = "archive/Winter 2023/CS543/Written work/Midterm OS.docx";
+    const study =
+      "05-winter-2023/cs543-operating-systems/coursework/written.md";
+    await checkZip([paper, study], "", "cs543-operating-systems-midterm.zip");
+    const archived = p.locator('#viewer .material-folders [title="Archive"]');
+    await archived.hover();
+    await p.waitForSelector("#viewer .material-folders .lift");
+    await archived.press("Space");
+    await checkZip(
+      ["Midterm OS.docx"],
+      paper.slice(0, paper.lastIndexOf("/") + 1),
+      "cs543-operating-systems-midterm-archive.zip",
+    );
     await p
       .locator('#viewer .file-row[data-source="Archive"] .preview')
       .first()
@@ -75,6 +86,12 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     );
     await p.getByRole("button", { name: "← Back" }).click();
     await p.waitForSelector("#viewer .file-row");
+    await back.click();
+    await p
+      .locator('#viewer .material-folders [title="Study edition"]')
+      .click();
+    await p.locator("#viewer .open-file").click();
+    await p.waitForSelector("#viewer .reading");
     await p.keyboard.press("Escape");
     await p.click("section>details:first-of-type>summary");
     await p.getByText("Week notes", { exact: true }).first().click();
@@ -196,7 +213,8 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
           archive: localPath(c.archive),
         })),
       );
-      let zipCount = 0;
+      let zipCount = 0,
+        sectionCount = 0;
       for (const c of courseList) {
         await p.goto(base + "#course/" + c.id);
         await p.waitForFunction(
@@ -221,9 +239,53 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
           await back.click();
         }
         await p.click("#close-file");
+        // Drive each week and assessment through its actual on-site ZIP control.
+        const sections = await p
+          .locator(".course-folders [data-preview]")
+          .evaluateAll((links) =>
+            links
+              .map((l) => l.dataset.preview)
+              .filter(
+                (id) => id.startsWith("@") && !id.endsWith("/assignments"),
+              ),
+          );
+        for (const id of sections) {
+          const branches = await p.evaluate((id) => {
+            document.querySelector('[data-preview="' + id + '"]').click();
+            return [
+              ...document.querySelectorAll("#viewer .material-folders .tile"),
+            ].map((a) => {
+              const g = collections.get(a.dataset.preview);
+              return {
+                base: g.base + "/",
+                files: g.names.map((n) => n.slice(g.base.length + 1)),
+              };
+            });
+          }, id);
+          assert.equal(branches.length, id.includes("/week-") ? 3 : 2, id);
+          for (const [index, branch] of branches.entries()) {
+            await p.evaluate(
+              (i) =>
+                document
+                  .querySelectorAll("#viewer .material-folders .tile")
+                  [i].click(),
+              index,
+            );
+            await checkZip(branch.files, branch.base);
+            await p.evaluate(() =>
+              document.querySelector("#viewer-tools button").click(),
+            );
+            sectionCount++;
+          }
+          await p.evaluate(() => document.querySelector("#close-file").click());
+        }
         zipCount += groups.length + 1;
         console.log(c.term, c.id, groups.length + 1, "ZIPs verified");
       }
+      console.log(
+        sectionCount,
+        "weekly and assessment subfolder ZIPs verified",
+      );
       console.log(
         zipCount,
         "assignment, supporting and archive ZIPs matched local files",

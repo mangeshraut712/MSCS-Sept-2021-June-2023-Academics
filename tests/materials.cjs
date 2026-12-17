@@ -82,6 +82,13 @@ async function checkCourseFolders(p) {
         const children = () => [...viewer.querySelectorAll(".directory .tile")];
         const ids = children().map((a) => a.dataset.preview);
         if (!rows.length && !ids.length) error("empty folder " + directory);
+        if (!depth && label !== "Archive" && label !== "Assignments") {
+          const titles = children().map((el) => el.title);
+          const wanted = ["Archive", "Study edition"];
+          if (label.startsWith("Week ")) wanted.push("Week notes");
+          if (rows.length || titles.join("|") !== wanted.join("|"))
+            error("incorrect material folders");
+        }
         if (label === "Assignments" && !depth) {
           if (rows.length || ids.length < 2)
             error("missing assignment folders");
@@ -102,6 +109,17 @@ async function checkCourseFolders(p) {
         for (const row of rows) {
           const path = row.querySelector(".open-file").dataset.preview;
           const download = row.querySelector("a.raw");
+          if (depth && label !== "Archive" && label !== "Assignments") {
+            const branch = directory
+              .slice(tile.dataset.preview.length + 1)
+              .split("/")[0];
+            const expectedBranch = path.startsWith(root)
+              ? "archive"
+              : entries[0].page && path === source(entries[0].page)
+                ? "notes"
+                : "study";
+            if (branch !== expectedBranch) error("wrong source " + path);
+          }
           if (
             label === "Archive" &&
             path.slice(0, path.lastIndexOf("/")) !== directory
@@ -210,17 +228,31 @@ async function checkCourseFolders(p) {
             if (!answer.open || !answer.querySelector("p").innerText.trim())
               throw Error("Worked answer " + i);
           }
-          for (const group of document.querySelectorAll(".related")) {
-            group.querySelector("summary").click();
+          const expectedLinks = [
+            ...document.querySelectorAll(
+              ".week-grid .tile:not(:last-child),.shortcuts .tile:not(:first-child)",
+            ),
+          ].map((a) => a.dataset.preview);
+          for (const link of document.querySelectorAll(".related")) {
             if (
-              !group.open ||
-              !group
-                .querySelector(".file-row[data-source=Archive] a")
-                .getClientRects().length
+              !link.getClientRects().length ||
+              !expectedLinks.includes(link.dataset.preview)
             )
               throw Error("Missing related material");
-            summary.push(group.querySelectorAll("li").length);
+            link.click();
+            const sources = document.querySelectorAll(
+              "#viewer[open] .material-folders .tile",
+            );
+            if (
+              sources[0]?.title !== "Archive" ||
+              sources[1]?.title !== "Study edition"
+            )
+              throw Error("Missing material source");
+            summary.push(link.dataset.preview);
+            document.querySelector("#close-file").click();
           }
+          if (new Set(summary).size !== expectedLinks.length)
+            throw Error("Mismatched section links");
           if (document.documentElement.scrollWidth > innerWidth)
             throw Error("Horizontal overflow");
           return {
@@ -237,7 +269,15 @@ async function checkCourseFolders(p) {
         assert.equal(details.summary.length, 11 + details.labels.length);
         weeks += 11;
         tests += details.labels.length;
-        const related = await fileLinks(p.locator(".related li"));
+        const related = await p
+          .locator(".related")
+          .evaluateAll((links) =>
+            links.flatMap((a) =>
+              collections
+                .get(a.dataset.preview)
+                .names.map((n) => [n, assetURL(n)]),
+            ),
+          );
         await p.click('[data-jump="library"]');
         const links = await fileLinks(p.locator("#library li"));
         assert(links.length);

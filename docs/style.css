@@ -1025,22 +1025,18 @@ details details p {
   background: white;
 }
 .related {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 8px 0 16px;
-  padding: 0 11px;
-  border: 0;
-  background: #f2f7fb;
-  border-radius: 8px;
-}
-.related summary {
-  color: var(--link);
-  padding: 12px 0;
+  padding: 12px;
   font-size: 14px;
+  font-weight: 550;
+  background: #f2f6fc;
+  border-radius: 9px;
 }
-.related .file-list {
-  max-height: 19rem;
-}
-.related .open-file {
-  font-size: 14px;
+.related:hover {
+  background: #e6f0ff;
 }
 .package {
   display: block;
