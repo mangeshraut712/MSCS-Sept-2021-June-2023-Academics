@@ -2,6 +2,10 @@
 
 **Master of Science in Computer Science** · Philadelphia, PA · September 2021 – June 2023
 
+Choose a course from the catalog, then follow its weekly exercises. Check reuse terms before redistributing course material.
+
+[Course catalog](COURSES.md) · [Reuse terms](REUSE.md) · [Contributing](CONTRIBUTING.md)
+
 ## [Open the course portal ↗](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/)
 
 I’m [Mangesh Raut](https://github.com/mangeshraut712). I built this independent study archive to share the code, questions and corrections from my six quarters at Drexel. You can start with a single exercise in your browser. No account or installation is required.
