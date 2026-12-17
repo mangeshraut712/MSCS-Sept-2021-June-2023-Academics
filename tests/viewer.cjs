@@ -15,8 +15,33 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
       if (e.text().startsWith("Preview error")) errors.push(e.text());
     });
     await p.goto(base + "#course/cs543-operating-systems");
-    await p.locator("aside summary").first().click();
-    await p.locator("aside .preview").first().click();
+    await p.locator(".shortcuts .tile").first().click();
+    await p.fill("#viewer .folder-search", "no-such-file-123");
+    assert.equal(await p.locator("#viewer .file-row:visible").count(), 0);
+    await p.fill("#viewer .folder-search", "build");
+    assert((await p.locator("#viewer .file-row:visible").count()) > 0);
+    await p.click("#close-file");
+    await p.locator(".shortcuts .tile").filter({ hasText: "Midterm" }).click();
+    const midtermPaths = await p
+      .locator("#viewer .open-file")
+      .evaluateAll((links) => links.map((link) => link.dataset.preview));
+    const zipEvent = p.waitForEvent("download");
+    await p.click("#get-file");
+    const zip = await zipEvent;
+    assert.equal(
+      zip.suggestedFilename(),
+      "cs543-operating-systems-midterm.zip",
+    );
+    const entries = require("../docs/vendor/fflate.js").unzipSync(
+      readFileSync(await zip.path()),
+    );
+    assert.deepEqual(Object.keys(entries).sort(), midtermPaths.sort());
+    for (const path of midtermPaths)
+      assert(readFileSync(path).equals(entries[path]), path);
+    await p
+      .locator('#viewer .file-row[data-source="Archive"] .preview')
+      .first()
+      .click();
     await p.waitForSelector("#viewer canvas");
     await p.getByRole("button", { name: "Next", exact: true }).click();
     await p.waitForSelector('canvas[aria-label="Page 2"]');
@@ -29,6 +54,8 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
         readFileSync("archive/Winter 2023/CS543/Written work/Midterm OS.docx"),
       ),
     );
+    await p.getByRole("button", { name: "← Back" }).click();
+    await p.waitForSelector("#viewer .file-row");
     await p.keyboard.press("Escape");
     await p.click("section>details:first-of-type>summary");
     await p.getByText("Week notes", { exact: true }).first().click();

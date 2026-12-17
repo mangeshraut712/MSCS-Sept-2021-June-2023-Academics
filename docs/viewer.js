@@ -54,9 +54,23 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   e.preventDefault();
   const path = b.dataset.preview || b.dataset.bundle;
-  if (!viewer.open) historyStack = [];
-  historyStack.push(path);
-  openPreview(path);
+  const show = () => {
+    if (!viewer.open) historyStack = [];
+    historyStack.push(path);
+    openPreview(path);
+  };
+  if (
+    b.matches(".tile") &&
+    e.detail &&
+    matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)")
+      .matches
+  ) {
+    b.classList.add("opening");
+    setTimeout(() => {
+      b.classList.remove("opening");
+      if (b.isConnected && !viewer.open) show();
+    }, 320);
+  } else show();
 });
 window.addEventListener("hashchange", () => viewer.close());
 async function load(url, signal) {
@@ -71,10 +85,15 @@ async function openPreview(path) {
   viewer.querySelector("#close-file").focus();
   const file = catalog.assets[path];
   const bundle = downloads.find((d) => d.name === path);
-  viewer.querySelector("#file-name").textContent = basename(path);
-  viewer.querySelector("#file-path").textContent = bundle
-    ? "Companion package"
-    : path.split("/").slice(0, -1).join(" / ");
+  const group = collections.get(path);
+  viewer.querySelector("#file-name").textContent = group
+    ? group.label
+    : basename(path);
+  viewer.querySelector("#file-path").textContent = group
+    ? group.course.term + " / " + group.course.code
+    : bundle
+      ? "Companion package"
+      : path.split("/").slice(0, -1).join(" / ");
   if (historyStack.length > 1)
     tools.append(
       button("← Back", () => {
@@ -327,21 +346,95 @@ async function showPDF(url, signal) {
   await draw(1);
 }
 function showFolder(path, signal) {
-  const prefix = path + "/";
-  const names = assetNames.filter((n) => n.startsWith(prefix));
+  const group = collections.get(path);
+  const prefix = group ? "" : path + "/";
+  const names = group?.names ?? assetNames.filter((n) => n.startsWith(prefix));
   if (!names.length) throw Error("Unknown folder");
-  tools.append(element("span", names.length + " files"));
-  const list = element("ul", undefined, "file-list");
-  list.innerHTML = names
-    .map((n) =>
-      fileRow(
-        repo + "/tree/main/" + encodeURIComponent(path),
-        n.slice(prefix.length),
-        path.startsWith("archive/") ? "Archive" : "Study",
-      ),
-    )
-    .join("");
-  content.replaceChildren(list);
+  tools.append(element("span", countGroup(names.length, "file")));
+  content.replaceChildren();
+  if (group) {
+    content.append(element("h3", group.topic));
+    const index = group.course.weeks.findIndex((_, i) =>
+      group.id.endsWith("/week-" + i),
+    );
+    if (index >= 0)
+      tools.append(
+        button("Open study guide", () => {
+          viewer.close();
+          const week = document.querySelectorAll("#study-guide>details")[index];
+          week.open = true;
+          week.querySelector("summary").focus();
+          week.scrollIntoView({ block: "start" });
+        }),
+      );
+  }
+  function listFiles(paths, base, source) {
+    if (!paths.length) return;
+    const list = element("ul", undefined, "file-list");
+    list.innerHTML = paths
+      .map((n) =>
+        fileRow(
+          repo + "/tree/main/" + encodeURIComponent(base),
+          n.slice(base.length + 1),
+          source,
+        ),
+      )
+      .join("");
+    content.append(list);
+  }
+  if (group) {
+    const c = group.course;
+    for (const [source, url] of [
+      ["Archive", c.archive],
+      ["Study", c.guide],
+    ]) {
+      const base = localPath(url);
+      const paths = names.filter((n) => n.startsWith(base + "/"));
+      if (!paths.length) continue;
+      content.append(
+        element(
+          "h4",
+          (source === "Archive" ? "Related archive files" : "Study edition") +
+            " · " +
+            paths.length,
+        ),
+      );
+      listFiles(paths, base, source);
+    }
+    if (group.packages.length) {
+      content.append(
+        element("h4", "Companion downloads · separate from folder ZIP"),
+      );
+      content.insertAdjacentHTML("beforeend", packageLinks(group.packages));
+    }
+  } else
+    listFiles(names, path, path.startsWith("archive/") ? "Archive" : "Study");
+  if (names.length > 10) {
+    const input = element("input", undefined, "folder-search");
+    input.type = "search";
+    input.placeholder = "Find in folder";
+    input.setAttribute("aria-label", input.placeholder);
+    const result = element("output");
+    const rows = [...content.querySelectorAll(".file-row")];
+    input.oninput = () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/);
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !words.every((word) =>
+          row.dataset.path.toLowerCase().includes(word),
+        );
+        if (!row.hidden) count++;
+      }
+      for (const list of content.querySelectorAll(".file-list")) {
+        const heading = list.previousElementSibling;
+        if (heading?.matches("h4"))
+          heading.hidden = !list.querySelector(".file-row:not([hidden])");
+      }
+      content.scrollTop = 0;
+      result.textContent = input.value ? count + " matches" : "";
+    };
+    tools.append(input, result);
+  }
   getFile.textContent = "Download ZIP";
   getFile.href = "#zip";
   getFile.onclick = async (e) => {
@@ -360,7 +453,8 @@ function showFolder(path, signal) {
       }
       if (signal.aborted) return;
       const a = element("a");
-      a.download = basename(path) + ".zip";
+      a.download =
+        (group ? path.slice(1).replace("/", "-") : basename(path)) + ".zip";
       a.href = URL.createObjectURL(
         new Blob([fflate.zipSync(files, { level: 0 })], {
           type: "application/zip",

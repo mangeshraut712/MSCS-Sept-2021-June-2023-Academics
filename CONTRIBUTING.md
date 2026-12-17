@@ -59,7 +59,7 @@ NODE_PATH="$driver/node_modules" node tests/materials.cjs
 
 The first check opens the local portal, tests five viewport widths, exercises all 17 course pages and verifies that the two CS 521 progress records stay independent.
 
-The materials check visits every quarter, expands the weeks and assessment panels, tests filename filtering, and compares the rendered preview paths and download hashes with the Git index. It checks URL construction offline. To check the deployed page against the same revision, append its URL as an argument to either browser command.
+The materials check visits every quarter, opens all 273 course folders, compares their files with the catalog, expands the weeks and assessment panels, tests filename filtering, and compares the rendered preview paths and download hashes with the Git index. It checks URL construction offline. To check the deployed page against the same revision, append its URL as an argument to either browser command.
 
 
 For the complete preview test, start the [local HTTP server](README.md#preview-or-update-the-website) in another terminal. In the shell with the temporary driver, run the following.

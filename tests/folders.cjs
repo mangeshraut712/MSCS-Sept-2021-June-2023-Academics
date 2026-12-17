@@ -76,14 +76,19 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
       await p.click("#close-file");
       assert.equal(p.url(), url);
     }
-    await p.locator("[data-exams]").click();
     assert.equal(
-      await p.locator("#peek-list a").count(),
-      await p.locator("aside a.item").count(),
+      await p.locator(".shortcuts a").count(),
+      1 + (await p.locator("aside a.item").count()),
     );
-    await p.locator("#peek-list a").first().click();
+    const week = p.locator(".week-grid a").first();
+    await week.hover();
+    await p.waitForSelector(".week-grid .lift");
+    await week.press("Space");
     await p.waitForSelector("#viewer[open]");
-    await p.click("#close-file");
+    await p.getByRole("button", { name: "Open study guide" }).click();
+    assert(
+      await p.locator("#study-guide>details[open] [data-week='0']").isVisible(),
+    );
     await p.click('[data-go="-1"]');
     await p.waitForSelector(".course-tile");
     await p.click('[data-go="1"]');

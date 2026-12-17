@@ -14,13 +14,13 @@ Press **⌘ K** or **Ctrl K** to search by course number, name or topic. Try **H
 
 ### Find a handout, assignment or project
 
-1. Choose a quarter and open a course. Expand a week and select **Related files** to see its handouts, code or examples. The same control appears under each midterm, final and project.
+1. Open a quarter and a course. Select **Assignments**, **Midterm**, **Final**, a project or **Week 0–10**. Each folder groups related archive files and study materials. Choose **Download ZIP** for the whole folder. Companion packages have separate downloads. The **Archive** folder after Week 10 lists all archived files for that course.
 2. Choose **Browse all files** to search by filename or folder. Filter by **Archive** for the historical collection or **Study edition** for the guides, exercises and checks. Select a filename or **Preview** to read it inside the portal. **Download** saves the original file. Folder previews include a ZIP download for the files in that folder.
 3. Preview the companion ZIPs to search their inventories and see available data samples or short silent video clips. **Download ZIP** saves the full package from the release without navigating away. [Downloads](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#downloads) also lists shared quarter guides and tools.
 
 The viewer displays Office documents as PDF reading copies. Pagination and formatting can differ. Tables show up to 200 rows. Notebooks show their saved source cells without execution. Specialized binary files show an inventory, data summary or hexadecimal sample. Use the original download for full fidelity.
 
-A week can link to the same material as another week. Practice and reconstructed work describe the topic when an original assessment is unavailable. The archive includes earlier revisions and public adaptations.
+The weekly folders follow the study guide order. They do not establish original due dates. The Assignments folder combines coursework with the archive files linked from the weeks. A file can appear in several folders. Practice and reconstructed work describe the topic when an original assessment is unavailable. The archive includes earlier revisions and public adaptations.
 
 | Start here | What you’ll find |
 | --- | --- |

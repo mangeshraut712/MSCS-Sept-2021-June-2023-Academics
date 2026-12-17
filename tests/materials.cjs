@@ -38,6 +38,76 @@ async function fileLinks(locator) {
     ]),
   );
 }
+async function checkCourseFolders(p) {
+  return p.evaluate(() => {
+    const c = catalog.courses.find((c) => location.hash === "#course/" + c.id);
+    const work = [...document.querySelectorAll(".shortcuts .tile")];
+    const weeks = [...document.querySelectorAll(".week-grid .tile")];
+    const archive = weeks.pop();
+    const source = (link) =>
+      decodeURIComponent(new URL(link).pathname.split("/main/")[1]);
+    const root = source(c.archive) + "/";
+    const original = c.originals.map((n) => root + n);
+    const study = c.study.map((n) => source(c.guide) + "/" + n);
+    function check(tile, label, entries, resources) {
+      const error = (msg) => {
+        throw Error(c.id + " " + label + " " + msg);
+      };
+      if (tile?.querySelector("strong").textContent !== label)
+        error("wrong folder");
+      const expected = new Set(
+        entries.flatMap((e) => e.related.map((i) => original[i])),
+      );
+      for (const url of resources) {
+        const prefix = source(url);
+        const files = [...study, ...original].filter(
+          (n) => n === prefix || n.startsWith(prefix + "/"),
+        );
+        if (!files.length) error("unmapped " + prefix);
+        files.forEach((n) => expected.add(n));
+      }
+      tile.click();
+      const viewer = document.querySelector("#viewer[open]");
+      if (
+        !viewer ||
+        viewer.querySelector("#get-file").textContent !== "Download ZIP"
+      )
+        error("no ZIP");
+      const rows = [...viewer.querySelectorAll(".file-row")];
+      if (!rows.length || rows.length !== expected.size)
+        error(rows.length + " rows for " + expected.size + " files");
+      for (const row of rows) {
+        const path = row.querySelector(".open-file").dataset.preview;
+        const download = row.querySelector("a.raw");
+        if (
+          !expected.delete(path) ||
+          row.querySelector(".preview").dataset.preview !== path ||
+          download.download !== path.split("/").pop() ||
+          download.getAttribute("href") !==
+            "assets/" + catalog.assets[path].key + ".bin"
+        )
+          error(path);
+      }
+      for (const name of entries.flatMap((e) => e.packages)) {
+        if (
+          ![...viewer.querySelectorAll("[data-bundle]")].some(
+            (b) => b.dataset.bundle === name,
+          )
+        )
+          error(name);
+      }
+      viewer.querySelector("#close-file").click();
+    }
+    check(work.shift(), "Assignments", c.weeks, [c.files]);
+    c.tests.forEach((t, i) => check(work[i], t.label, [t], [t.url]));
+    c.weeks.forEach((w, i) =>
+      check(weeks[i], "Week " + i, [w], [w.resource, w.page]),
+    );
+    check(archive, "Archive", [], [c.archive]);
+    return weeks.length + work.length + 2;
+  });
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -51,7 +121,8 @@ async function fileLinks(locator) {
     await p.waitForSelector("[data-term]");
     const terms = await p.locator("[data-term]").allTextContents();
     assert.equal(terms.length, 7);
-    let weeks = 0,
+    let folders = 0,
+      weeks = 0,
       tests = 0;
     for (const term of terms.slice(1)) {
       await p.getByRole("button", { name: term, exact: true }).click();
@@ -65,6 +136,7 @@ async function fileLinks(locator) {
         await p.goto(base + id);
         await p.waitForSelector("#library");
         assert((await p.locator("main>p.tag").innerText()).includes(term));
+        folders += await checkCourseFolders(p);
         const details = await p.evaluate(() => {
           const summary = [];
           for (const [i, week] of [
@@ -148,7 +220,14 @@ async function fileLinks(locator) {
     assert.equal(weeks, 187);
     assert.deepEqual(found, expected);
     assert.deepEqual(errors, []);
-    console.log({ weeks, tests, files: found.size, downloads: packages.size });
+    assert.equal(folders, 273);
+    console.log({
+      folders,
+      weeks,
+      tests,
+      files: found.size,
+      downloads: packages.size,
+    });
   } finally {
     await browser.close();
   }

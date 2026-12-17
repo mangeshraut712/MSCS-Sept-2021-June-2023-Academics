@@ -350,30 +350,91 @@ function setupLibrary() {
   });
 }
 
-function inside(c) {
-  const i = courses.indexOf(c),
-    cover = covers[i];
-  return (
-    '<div class="folders shortcuts">' +
-    [
-      [c.files, "Assignments", "Study files"],
-      [c.archive, "Archive", "Original files"],
-      [null, "Assessments", "Exams & projects"],
-    ]
-      .map(([path, title, label], j) => {
-        const images = [
-          [cover, 9, 2],
-          [3, cover, 1],
-          [5, 14, cover],
-        ][j];
-        const face = folder(title, label, images, [0, 2, 1][j]);
-        return path
-          ? previewLink(path, face, "tile")
-          : `<button class="tile" data-exams="${c.id}" aria-haspopup="dialog">${face}</button>`;
-      })
-      .join("") +
-    "</div>"
+// These folders are views of existing files. Keep the original paths for
+// downloads and deduplicate resources shared across several weeks.
+const collections = new Map();
+function courseFolders(c) {
+  const root = localPath(c.guide),
+    archive = localPath(c.archive);
+  function collect(key, label, topic, entries, targets, packages) {
+    const id = "@" + c.id + "/" + key;
+    const names = new Set(
+      entries.flatMap((entry) =>
+        entry.related.map((i) => archive + "/" + c.originals[i]),
+      ),
+    );
+    for (const url of targets) {
+      const path = localPath(url);
+      if (catalog.assets[path]) names.add(path);
+      else
+        for (const name of c.study) {
+          const full = root + "/" + name;
+          if (full.startsWith(path + "/")) names.add(full);
+        }
+    }
+    const item = {
+      id,
+      label,
+      topic,
+      course: c,
+      names: [...names],
+      packages: [...new Set(packages)],
+    };
+    collections.set(id, item);
+    return item;
+  }
+  const work = [
+    collect(
+      "assignments",
+      "Assignments",
+      "Coursework and related weekly files",
+      c.weeks,
+      [c.files],
+      c.weeks.flatMap((w) => w.packages),
+    ),
+    ...c.tests.map((t) =>
+      collect(termId(t.label), t.label, t.title, [t], [t.url], t.packages),
+    ),
+  ];
+  const weeks = c.weeks.map((w, i) =>
+    collect(
+      "week-" + i,
+      "Week " + i,
+      w.title,
+      [w],
+      [w.page, w.resource],
+      w.packages,
+    ),
   );
+  return { work, weeks };
+}
+function collectionLink(item, html, cls = "") {
+  return `<a class="${cls}" href="#preview" aria-haspopup="dialog" data-preview="${item.id}">${html}</a>`;
+}
+function inside(c) {
+  const { work, weeks } = courseFolders(c);
+  const cover = covers[courses.indexOf(c)];
+  function tile(item, i, weekly = false) {
+    const seed = (cover + i * 5 + (weekly ? 3 : 0)) % 16;
+    const face = folder(
+      item.label,
+      countGroup(item.names.length, "file"),
+      [seed, (seed + 7) % 16, (seed + 11) % 16],
+      weekly ? Math.floor(i / 2) + 1 : [0, 2, 1, 3, 4][i],
+    );
+    return collectionLink(
+      item,
+      face + (weekly ? `<span class="topic">${esc(item.topic)}</span>` : ""),
+      "tile",
+    );
+  }
+  return `<div class="course-folders">
+ <div class="folders shortcuts" aria-label="Assignments and assessments" style="--cols:${work.length}">${work.map((item, i) => tile(item, i)).join("")}</div>
+ <div class="week-head"><h2>Weekly folders</h2><button data-jump="study-guide">Study guide ↓</button></div>
+ <div class="folders week-grid" aria-label="Weekly materials">
+ ${weeks.map((item, i) => tile(item, i, true)).join("")}
+ ${previewLink(c.archive, folder("Archive", countGroup(c.originals.length, "file"), [3, cover, 1], 0) + '<span class="topic">All original files</span>', "tile")}
+ </div></div>`;
 }
 function detail(c) {
   main.innerHTML = `<a class="back" href="${term !== "All quarters" ? "#quarter/" + termId(term) : "#" + page}">← Back to ${page === "saved" ? "saved courses" : term !== "All quarters" ? term : "catalog"}</a>
@@ -381,7 +442,7 @@ function detail(c) {
  <div class="links"><button data-jump="library">Browse all files (${c.study.length + c.originals.length}) ↓</button>
  <button data-jump="assessments">Assessments &amp; projects ↓</button>
  ${previewLink(c.guide + "/README.md", "Setup and lab")}<a href="#downloads">Downloads</a></div>
- ${inside(c)}<div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
+ ${inside(c)}<div class="detail"><section class="panel" id="study-guide" tabindex="-1"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
  ${c.weeks
    .map(
      (
@@ -437,15 +498,6 @@ workspace.addEventListener("click", (e) => {
   const b = e.target.closest("button,a");
   if (!b) return;
   const { go, view: v, save, term: t } = b.dataset;
-  if (b.dataset.exams) {
-    const course = courses.find((c) => c.id === b.dataset.exams);
-    peek.querySelector("h2").textContent =
-      course.code + " · Assessments & projects";
-    peek.querySelector("#peek-list").innerHTML = examLinks(course);
-    peek.showModal();
-    settle();
-    return;
-  }
   if (go) {
     history.go(Number(go));
     return;
@@ -597,11 +649,6 @@ peek.addEventListener("click", (e) => {
   if (e.target.closest("a")) peek.close();
 });
 window.addEventListener("hashchange", () => peek.close());
-function examLinks(course) {
-  return course.tests
-    .map((t) => previewLink(t.url, esc(t.label + " · " + t.title)))
-    .join("");
-}
 function quickLook(link) {
   const [type, id] = link.hash.slice(1).split("/");
   const course = courses.find((c) => c.id === id);
@@ -620,9 +667,12 @@ function quickLook(link) {
       .join("");
   } else {
     contents.innerHTML =
-      previewLink(course.files, "Assignments") +
+      courseFolders(course)
+        .work.map((item) =>
+          collectionLink(item, esc(item.label + " · " + item.topic)),
+        )
+        .join("") +
       previewLink(course.archive, "Archive") +
-      examLinks(course) +
       `<a href="${link.hash}">Open course →</a>`;
   }
   peek.showModal();

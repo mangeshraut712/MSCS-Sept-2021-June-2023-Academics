@@ -1451,3 +1451,53 @@ nav a.drop-target {
 #peek .thumb {
   flex: none;
 }
+.course-folders {
+  container-type: inline-size;
+}
+.course-folders .folders {
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 22px 2.6%;
+  align-items: start;
+  margin: 22px 0 32px;
+}
+.course-folders .pocket strong {
+  font-size: clamp(14px, 8.8cqw, 21px);
+}
+.course-folders .topic {
+  display: block;
+  margin: 10px 3px 0;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.week-head button {
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 550;
+}
+@container (max-width:730px) {
+  .course-folders .folders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:530px) {
+  .course-folders .folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-folders .topic {
+    font-size: 13px;
+  }
+  .week-head h2 {
+    font-size: 18px;
+  }
+}
