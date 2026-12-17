@@ -78,10 +78,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('lab', nargs='?', choices=list(LABS))
     parser.add_argument('--list', action='store_true')
+    parser.add_argument('--coursework', action='store_true', help='run the extended course checks')
     args = parser.parse_args()
     selected = [args.lab] if args.lab else list(LABS)
     if args.list:
         print(*selected, sep='\n')
+        return
+    if args.coursework:
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+        env.pop('PYTHONOPTIMIZE', None)
+        passed = 0
+        for name in selected:
+            print('Checking', name, flush=True)
+            folder = ROOT / name / 'coursework'
+            flags = ['--full'] if '/dsci521-' in name else []
+            try:
+                subprocess.run([sys.executable, '-B', 'verify.py', *flags], cwd=folder,
+                               env=env, check=True, timeout=300)
+            except (OSError, subprocess.SubprocessError) as error:
+                print('FAIL', name, error, file=sys.stderr)
+            else:
+                passed += 1
+                print('PASS', name, flush=True)
+        print(f'{passed}/{len(selected)} coursework suites passed')
+        if passed != len(selected):
+            raise SystemExit(1)
         return
     failures = []
     for name in selected:

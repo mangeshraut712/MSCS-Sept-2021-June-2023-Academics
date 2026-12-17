@@ -17,3 +17,8 @@ From the repository root, run each line separately.
 python3 check.py 04-summer-2022/cs521-algorithms
 python3 check.py 04-summer-2022/dsci521-data-analysis
 ```
+
+## Coursework by course
+
+- [CS 521 · Data Structures and Algorithms I](cs521-algorithms/README.md#weekly-guide) · [Coursework](cs521-algorithms/coursework/) · [Assessments and projects](cs521-algorithms/README.md#assessments-and-projects)
+- [DSCI 521 · Data Analysis and Interpretation](dsci521-data-analysis/README.md#weekly-guide) · [Coursework](dsci521-data-analysis/coursework/) · [Assessments and projects](dsci521-data-analysis/README.md#assessments-and-projects)

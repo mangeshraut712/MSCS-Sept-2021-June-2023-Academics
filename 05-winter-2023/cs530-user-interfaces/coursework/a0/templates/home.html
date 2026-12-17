@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ message }}</h1>
+<p role="status" id="test-menu-item">Script pending</p>
+<script>
+    document.querySelector('#test-menu-item').textContent = 'Script loaded';
+</script>
+{% endblock %}

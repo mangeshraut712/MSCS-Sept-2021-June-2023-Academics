@@ -1,0 +1,29 @@
+--- a/emu/port/devprog.c
++++ b/emu/port/devprog.c
+@@ -6,0 +7 @@
++#include	"quantum.h"
+@@ -56 +57,2 @@
+-	CMprivate
++	CMprivate,
++	CMquantum
+@@ -65,0 +68 @@
++	CMquantum, "quantum", 2,
+@@ -1023,0 +1027 @@
++	ulong new_quanta;
+@@ -1075,0 +1080,7 @@
++		case CMquantum:
++			new_quanta = strtoul(cb->f[1], &b, 10);
++			if(*b != 0 || cb->f[1][0] == '-' ||
++			   new_quanta < MIN_QUANTUM || new_quanta > MAX_QUANTUM)
++				error(Ebadctl);
++			p->quanta = new_quanta;
++			break;
+@@ -1399,0 +1411,3 @@
++
++
++
+@@ -1468,0 +1483 @@
++
+@@ -1486,0 +1502,2 @@
++
++

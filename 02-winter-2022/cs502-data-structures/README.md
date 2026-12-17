@@ -2,6 +2,44 @@
 
 # CS 502 · Data Structures and Algorithms
 
+[Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
+
+## Weekly guide
+
+HW3–10 follow the local numbering. Weeks 0–2 are preparation. The questions and worked checks are independent study material.
+
+| Week and exercise | Related resource |
+| --- | --- |
+| [0 · Representation](weeks/week-00.md) | [README.md](coursework/README.md) |
+| [1 · Boundary inputs](weeks/week-01.md) | [practice](coursework/practice) |
+| [2 · Tracing loops](weeks/week-02.md) | [practice](coursework/practice) |
+| [3 · HW3 arithmetic](weeks/week-03.md) | [hw3](coursework/improved/hw3) |
+| [4 · HW4 bit operations](weeks/week-04.md) | [hw4](coursework/improved/hw4) |
+| [5 · HW5 powers](weeks/week-05.md) | [hw5](coursework/improved/hw5) |
+| [6 · HW6 search](weeks/week-06.md) | [hw6](coursework/improved/hw6) |
+| [7 · HW7 sorting](weeks/week-07.md) | [hw7](coursework/improved/hw7) |
+| [8 · HW8 queues](weeks/week-08.md) | [hw8](coursework/improved/hw8) |
+| [9 · HW9 tree deletion](weeks/week-09.md) | [hw9](coursework/improved/hw9) |
+| [10 · HW10 heaps](weeks/week-10.md) | [hw10](coursework/improved/hw10) |
+
+## Assessments and projects
+
+| Milestone | Available material |
+| --- | --- |
+| Midterm | [Practice on powers and search](coursework/practice) |
+| Final | [Tree, queue and heap practice](coursework/practice) |
+| Project | [Sorting and Josephus comparison. No standalone project located.](coursework/improved/hw7) |
+
+Instructor starter code, papers and spreadsheet metadata stay local. HW1–2 and exam papers were absent.
+
+Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
+
+```sh
+python3 -B check.py --coursework 02-winter-2022/cs502-data-structures
+```
+
+## Introductory lab
+
 ## Who survives a circular elimination?
 
 Number the players from zero. Pass the first step minus one players to the back of a queue, then remove the front player. For a very large step, reduce the rotations modulo the current queue size.

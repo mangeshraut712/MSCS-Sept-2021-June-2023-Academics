@@ -2,6 +2,44 @@
 
 # DSCI 501 · Quantitative Foundations of Data Science
 
+[Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
+
+## Weekly guide
+
+The available syllabus says Winter 2021. Use its topics as a study plan for the Winter 2022 files. The questions and worked checks are independent study material.
+
+| Week and exercise | Related resource |
+| --- | --- |
+| [0 · Reproducible notebooks](weeks/week-00.md) | [README.md](coursework/README.md) |
+| [1 · Vectors and bases](weeks/week-01.md) | [HW1.ipynb](coursework/HW1.ipynb) |
+| [2 · Programming HW1](weeks/week-02.md) | [HW1.ipynb](coursework/HW1.ipynb) |
+| [3 · Programming HW2](weeks/week-03.md) | [HW2.ipynb](coursework/HW2.ipynb) |
+| [4 · Calculus](weeks/week-04.md) | [HW2.ipynb](coursework/HW2.ipynb) |
+| [5 · Programming HW3](weeks/week-05.md) | [HW3.ipynb](coursework/HW3.ipynb) |
+| [6 · Exam practice](weeks/week-06.md) | [PRACTICE.md](coursework/PRACTICE.md) |
+| [7 · Probability](weeks/week-07.md) | [HW3.ipynb](coursework/HW3.ipynb) |
+| [8 · Programming HW4](weeks/week-08.md) | [HW4.ipynb](coursework/HW4.ipynb) |
+| [9 · Inference](weeks/week-09.md) | [HW4.ipynb](coursework/HW4.ipynb) |
+| [10 · Final practice](weeks/week-10.md) | [PRACTICE.md](coursework/PRACTICE.md) |
+
+## Assessments and projects
+
+| Milestone | Available material |
+| --- | --- |
+| Midterm | [Exam 1 practice](coursework/PRACTICE.md) |
+| Final | [Statistics practice](coursework/PRACTICE.md) |
+| Project | [HW4 classifier. No separate course project identified.](coursework/HW4.ipynb) |
+
+Instructor notebook cells, historical outputs, source CSVs and syllabus stay local. The public notebooks contain answer excerpts.
+
+Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
+
+```sh
+python3 -B check.py --coursework 02-winter-2022/dsci501-quantitative-foundations
+```
+
+## Introductory lab
+
 ## How close is a derivative to the change you actually observe?
 
 Use centered differences to approximate each column of a Jacobian. The function maps (x, y) to (xy, x² + y²). Its first output mixes the two inputs, so changing both coordinates tests the cross term.

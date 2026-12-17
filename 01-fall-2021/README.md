@@ -21,3 +21,10 @@ python3 check.py 01-fall-2021/coop500-career-development
 python3 check.py 01-fall-2021/cs521-recursion
 python3 check.py 01-fall-2021/se575-software-design
 ```
+
+## Coursework by course
+
+- [CS 510 · Introduction to Artificial Intelligence](cs510-artificial-intelligence/README.md#weekly-guide) · [Coursework](cs510-artificial-intelligence/coursework/) · [Assessments and projects](cs510-artificial-intelligence/README.md#assessments-and-projects)
+- [COOP 500 · Career Management and Professional Development for Master's Degree Students](coop500-career-development/README.md#weekly-guide) · [Coursework](coop500-career-development/coursework/) · [Assessments and projects](coop500-career-development/README.md#assessments-and-projects)
+- [CS 521 · Data Structures and Algorithms I](cs521-recursion/README.md#weekly-guide) · [Coursework](cs521-recursion/coursework/) · [Assessments and projects](cs521-recursion/README.md#assessments-and-projects)
+- [SE 575 · Software Design](se575-software-design/README.md#weekly-guide) · [Coursework](se575-software-design/coursework/) · [Assessments and projects](se575-software-design/README.md#assessments-and-projects)

@@ -8,6 +8,16 @@ I put these labs together to share what I learned during my MSCS. Each one start
 
 This independent study collection covers **six quarters, 16 distinct courses and 17 labs**. CS 521 appears twice because I worked on different topics in Fall 2021 and Summer 2022. The examples combine adapted coursework and new teaching examples. Some use smaller, fictional inputs so you can reproduce the idea without university accounts, private records or large downloads.
 
+## [Browse all assignments, weekly exercises and projects](COURSES.md)
+
+The coursework folders contain **512 files**, including **350 exact local copies**. Each of the 17 course folders has a **Week 0–10 guide** with worked checks, a **coursework** folder and a file inventory. Start with a saved solution, compare a revision, then run the checks. The 187 weekly exercises are study prompts. Where the archive is incomplete, the guide marks suggested timing, missing assessments and later practice.
+
+- Compare [original and revised SQL](05-winter-2023/cs500-databases/coursework/) against the same shop records.
+- Follow [Java from Week 0 to the final](03-spring-2022/cs501-programming/) or inspect the [Inferno assignments](05-winter-2023/cs543-operating-systems/coursework/).
+- Explore eight companion notebooks in [Quantitative Foundations](02-winter-2022/dsci501-quantitative-foundations/coursework/) and [Data Analysis](04-summer-2022/dsci521-data-analysis/coursework/).
+
+[Checksums](resources.sha256) identify files that match the local archive byte for byte. Some had already been corrected. Other public files include extracts, anonymized versions and new exercises. Each guide describes what remains local.
+
 ## Start in five minutes
 
 With Python 3.10 or newer, run this from the repository root. No packages are needed for this first lab.
@@ -82,6 +92,20 @@ python3 check.py
 
 A complete run ends with `17/17 labs passed`. Missing dependencies cause a visible failure. The runner looks for `octave-cli`, then `octave`, then `matlab`. Set `OCTAVE` to an executable path if it is installed elsewhere. You can also run `testHW4` directly in the [CS 583 directory](06-spring-2023/cs583-computer-vision/) from MATLAB.
 
+## Run the coursework
+
+With the environment above active, install the extended Python dependencies. The first example checks one course. The second runs all 17 coursework suites.
+
+```sh
+python3 -m pip install -r requirements-coursework.txt
+python3 -B check.py --coursework 02-winter-2022/cs504-design-patterns
+python3 -B check.py --coursework
+```
+
+For a full run use macOS or Linux with the tools above, GNU Octave with graphics support and PostgreSQL server tools (`initdb`, `pg_ctl`, `psql`) on PATH. Run as a regular user. CS 500 starts an isolated temporary database. Some exercises need local loopback connections. The course guides describe the checks, including where they use generated inputs or saved transcripts. For interactive notebooks, install `jupyterlab` in the same environment and run `jupyter lab`.
+
+To compare the exact copies with the published hashes, run `shasum -a 256 -c resources.sha256` from the repository root.
+
 ## Choose a study path
 
 - **First programs** · Start with [records and validation](03-spring-2022/cs501-programming/), then [queues](02-winter-2022/cs502-data-structures/) and [observer events](01-fall-2021/se575-software-design/).
@@ -93,6 +117,6 @@ A complete run ends with `17/17 labs passed`. Missing dependencies cause a visib
 
 This is a personal learning resource. Drexel University does not maintain this repository. The course names are reference points for the topics I studied. Consult the [Drexel University Catalog](https://catalog.drexel.edu/) for university course descriptions.
 
-Instructor handouts, exam papers, grades, submission archives, résumés, private recordings and third-party datasets stay out of the public edition. If you are taking a related course, follow its collaboration rules and write your own solutions.
+Instructor handouts, exam papers, grades, submission archives, résumés, private recordings and restricted datasets stay out of the public edition. If you are taking a related course, follow its collaboration rules and write your own solutions.
 
-Code and notes are free to use, adapt and share under the [MIT License](LICENSE). Contributions are welcome. See [how to contribute](CONTRIBUTING.md).
+My code and notes are free to use, adapt and share under the [MIT License](LICENSE). Contributions are welcome. See [how to contribute](CONTRIBUTING.md).

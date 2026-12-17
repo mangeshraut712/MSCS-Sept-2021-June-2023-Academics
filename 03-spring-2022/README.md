@@ -19,3 +19,9 @@ python3 check.py 03-spring-2022/cs501-programming
 python3 check.py 03-spring-2022/cs503-systems-basics
 python3 check.py 03-spring-2022/info648-healthcare-informatics
 ```
+
+## Coursework by course
+
+- [CS 501 · Introduction to Programming](cs501-programming/README.md#weekly-guide) · [Coursework](cs501-programming/coursework/) · [Assessments and projects](cs501-programming/README.md#assessments-and-projects)
+- [CS 503 · Systems Basics](cs503-systems-basics/README.md#weekly-guide) · [Coursework](cs503-systems-basics/coursework/) · [Assessments and projects](cs503-systems-basics/README.md#assessments-and-projects)
+- [INFO 648 · Healthcare Informatics](info648-healthcare-informatics/README.md#weekly-guide) · [Coursework](info648-healthcare-informatics/coursework/) · [Assessments and projects](info648-healthcare-informatics/README.md#assessments-and-projects)

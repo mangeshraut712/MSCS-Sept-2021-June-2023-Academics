@@ -2,6 +2,44 @@
 
 # CS 583 · Introduction to Computer Vision
 
+[Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
+
+## Weekly guide
+
+Study sequence for five homework sets and the page rectification project. The questions and worked checks are independent study material.
+
+| Week and exercise | Related resource |
+| --- | --- |
+| [0 · Image conventions](weeks/week-00.md) | [README.md](coursework/README.md) |
+| [1 · HW1 intensity](weeks/week-01.md) | [HW1](coursework/HW1) |
+| [2 · HW1 color](weeks/week-02.md) | [HW1](coursework/HW1) |
+| [3 · HW2 smoothing](weeks/week-03.md) | [HW2](coursework/HW2) |
+| [4 · HW2 edges](weeks/week-04.md) | [HW2](coursework/HW2) |
+| [5 · HW3 voting](weeks/week-05.md) | [HW3](coursework/HW3) |
+| [6 · HW4 dynamic programming](weeks/week-06.md) | [HW4](coursework/HW4) |
+| [7 · HW4 video](weeks/week-07.md) | [HW4](coursework/HW4) |
+| [8 · HW5 classification](weeks/week-08.md) | [HW5](coursework/HW5) |
+| [9 · HW5 clustering](weeks/week-09.md) | [HW5](coursework/HW5) |
+| [10 · Final project](weeks/week-10.md) | [Final Project CV583](coursework/Final%20Project%20CV583) |
+
+## Assessments and projects
+
+| Milestone | Available material |
+| --- | --- |
+| Midterm | [Detection practice](coursework/Guides/ASSESSMENTS.md) |
+| Final | [Final project. No separate written exam located](coursework/Final%20Project%20CV583) |
+| Project | [Two-page rectification and border-selection experiments](coursework/Final%20Project%20CV583) |
+
+Private photographs, dataset archives, instructor materials and full-size video exports stay local.
+
+Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
+
+```sh
+python3 -B check.py --coursework 06-spring-2023/cs583-computer-vision
+```
+
+## Introductory lab
+
 ## Can removing a path of pixels preserve a subject better than scaling?
 
 Generate two small RGB inputs with [sampleImage.m](sampleImage.m). [HW4.m](HW4.m) smooths the image and uses Sobel gradients to estimate energy. A vertical seam chooses one pixel per row and moves at most one column between rows.

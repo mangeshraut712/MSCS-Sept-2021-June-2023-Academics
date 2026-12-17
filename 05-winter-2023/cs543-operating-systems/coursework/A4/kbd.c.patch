@@ -1,0 +1,73 @@
+--- a/os/pc/kbd.c
++++ b/os/pc/kbd.c
+@@ -115,0 +116,40 @@
++Rune kbtabdvorak[] =
++{
++[0x00]	No, 0x1b, '1', '2', '3', '4', '5', '6',
++[0x08]	'7', '8', '9', '0', '[', ']', '\b', '\t',
++[0x10]	'\'', ',', '.', 'p', 'y', 'f', 'g', 'c',
++[0x18]	'r', 'l', '/', '=', '\n', Ctrl, 'a', 'o',
++[0x20]	'e', 'u', 'i', 'd', 'h', 't', 'n', 's',
++[0x28]	'-', '`', Shift, '\\', ';', 'q', 'j', 'k',
++[0x30]	'x', 'b', 'm', 'w', 'v', 'z', Shift, '*',
++[0x38]	Latin,	' ',	Ctrl,	KF|1,	KF|2,	KF|3,	KF|4,	KF|5,
++[0x40]	KF|6,	KF|7,	KF|8,	KF|9,	KF|10,	Num,	Scroll,	'7',
++[0x48]	'8',	'9',	'-',	'4',	'5',	'6',	'+',	'1',
++[0x50]	'2',	'3',	'0',	'.',	No,	No,	No,	KF|11,
++[0x58]	KF|12,	No,	No,	No,	No,	No,	No,	No,
++[0x60]	No,	No,	No,	No,	No,	No,	No,	No,
++[0x68]	No,	No,	No,	No,	No,	No,	No,	No,
++[0x70]	No,	No,	No,	No,	No,	No,	No,	No,
++[0x78]	No,	View,	No,	Up,	No,	No,	No,	No,
++};
++
++Rune kbtabdvorakshift[] =
++{
++[0x00]	No, 0x1b, '!', '@', '#', '$', '%', '^',
++[0x08]	'&', '*', '(', ')', '{', '}', '\b', '\t',
++[0x10]	'"', '<', '>', 'P', 'Y', 'F', 'G', 'C',
++[0x18]	'R', 'L', '?', '+', '\n', Ctrl, 'A', 'O',
++[0x20]	'E', 'U', 'I', 'D', 'H', 'T', 'N', 'S',
++[0x28]	'_', '~', Shift, '|', ':', 'Q', 'J', 'K',
++[0x30]	'X', 'B', 'M', 'W', 'V', 'Z', Shift, '*',
++[0x38] Latin, ' ', Ctrl, KF|1, KF|2, KF|3, KF|4, KF|5,
++[0x40] KF|6, KF|7, KF|8, KF|9, KF|10, Num, Scroll, '7',
++[0x48] '8', '9', '-', '4', '5', '6', '+', '1',
++[0x50] '2', '3', '0', '.', No, No, No, KF|11,
++[0x58] KF|12, No, No, No, No, No, No, No,
++[0x60] No, No, No, No, No, No, No, No,
++[0x68] No, No, No, No, No, No, No, No,
++[0x70] No, No, No, No, No, No, No, No,
++[0x78] No, View, No, Up, No, No, No, No,
++};
++
+@@ -261,0 +302,3 @@
++	static Rune *kbtabptr = kbtab;
++	static Rune *kbtabshiftptr = kbtabshift;
++
+@@ -300 +343 @@
+-	if(c > sizeof kbtab){
++	if(c >= nelem(kbtab)){
+@@ -314 +357 @@
+-		c = kbtabshift[c];
++		c = kbtabshiftptr[c];
+@@ -316 +359 @@
+-		c = kbtab[c];
++		c = kbtabptr[c];
+@@ -345 +388 @@
+-			if(alt && c == Del)
++			if(alt && c == Del){
+@@ -346,0 +390,13 @@
++			}
++			if(alt && c == '\\'){
++				if(kbtabptr == kbtab) {
++					// Switch to the alternative mapping
++					kbtabptr = kbtabdvorak;
++					kbtabshiftptr = kbtabdvorakshift;
++				} else {
++					// Use the default mapping
++					kbtabptr = kbtab;
++					kbtabshiftptr = kbtabshift;
++				}
++				return;
++			}

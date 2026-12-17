@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INFO 648 · Reviewing Pfizer vaccine allocations</title>
+<style>
+body{max-width:40rem;margin:2rem auto;padding:0 1rem;color:#172d3e;font:17px/2 Georgia,serif}
+h1,h2,small{font-family:system-ui,sans-serif;line-height:1.25}
+h1{font-size:1.65em}h2{font-size:1.1em;color:#105953}
+a{color:#105953;overflow-wrap:anywhere}
+@page{size:letter;margin:1in}
+@media print{body{margin:0;padding:0;max-width:none;font-size:12pt}section{break-before:page}}
+</style>
+<main>
+<small>INFO 648 · Independent review of the archived extract</small>
+<h1>How did Pfizer vaccine allocations change over 28 weeks?</h1>
+<h2>What each record measures</h2>
+<p>The CDC table records how many Pfizer doses a jurisdiction was allocated for a given week. Each row gives the jurisdiction, the Monday of the allocation week and separate counts for first and second doses. The local copy contains 1,764 rows covering 63 jurisdictions from December 14, 2020 through June 21, 2021. Every jurisdiction appears exactly once in each of the 28 weeks. All four fields are populated.</p>
+<h2>Access and source</h2>
+<p>This review uses the <a href="allocations.csv">saved CSV</a> retrieved on December 17, 2026 from the public CDC data portal. The archived paper describes open access without a login. The export request allowed up to 5,000 rows, enough for this table. The original 2022 download is unavailable for comparison.</p>
+<p><a href="https://data.cdc.gov/resource/saz5-9hgg.csv?%24limit=5000">https://data.cdc.gov/resource/saz5-9hgg.csv?%24limit=5000</a></p>
+<section>
+<h2>Privacy and confidentiality</h2>
+<p>The published table reports totals at the jurisdiction and week level. It omits patient identifiers, individual appointments and vaccination histories. A reader cannot pair a first dose with a particular person’s second dose. Aggregation limits the detail disclosed to the public. The export provides no evidence about how the owner protects any underlying individual records.</p>
+<h2>Planning uses and limits</h2>
+<p>Across the listed jurisdictions, weekly first-dose allocations rose from 2,980,575 to 5,079,870. That endpoint comparison hides a peak of 5,761,080 on March 29 followed by a drop of 1,095,120 the next week. A planner estimating storage needs from the final week alone would miss the scale of that earlier peak. Local planning would also require delivery dates, shipment sizes and inventory on hand.</p>
+<p>The full period accounts for 109,476,720 first doses and 109,232,970 second doses allocated. The difference of 243,750 cannot tell us how many people missed a second appointment. Allocations measure planned supply. To study completion, an analyst would need administration records with a way to follow recipients over time and enough follow-up after the last first dose.</p>
+<p>For comparisons across jurisdictions, first check whether reporting areas overlap. Then match each area to an eligible population estimate for the same period. Raw counts alone give larger populations more weight.</p>
+<p>Calculations use the <a href="weekly.csv">weekly totals</a> checked by <a href="check_allocations.py">check_allocations.py</a>.</p>
+</section></main></html>

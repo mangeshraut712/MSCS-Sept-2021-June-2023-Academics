@@ -1,0 +1,22 @@
+; Sum inward from both endpoints for x <= y.
+JMP start
+x: DB 10
+y: DB 17
+z: DB 0
+start:
+    MOV A, [x]
+    MOV B, [y]
+    MOV C, 0
+loop:
+    ADD C, A
+    CMP A, B
+    JZ finish
+    ADD C, B
+    INC A
+    CMP A, B
+    JZ finish
+    DEC B
+    JMP loop
+finish:
+    MOV [z], C
+    HLT

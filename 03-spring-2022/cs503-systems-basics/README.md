@@ -2,6 +2,44 @@
 
 # CS 503 · Systems Basics
 
+[Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
+
+## Weekly guide
+
+Weeks 2–9 follow the local folders. The remaining pages are preparation and review. The questions and worked checks are independent study material.
+
+| Week and exercise | Related resource |
+| --- | --- |
+| [0 · Build environment](weeks/week-00.md) | [README.md](coursework/README.md) |
+| [1 · Representation warm-up](weeks/week-01.md) | [practice](coursework/practice) |
+| [2 · MIPS](weeks/week-02.md) | [Week2](coursework/Week2) |
+| [3 · Three-digit numbers](weeks/week-03.md) | [Week3](coursework/Week3) |
+| [4 · Series approximation](weeks/week-04.md) | [Week4](coursework/Week4) |
+| [5 · Binary files](weeks/week-05.md) | [Week5](coursework/Week5) |
+| [6 · Process communication](weeks/week-06.md) | [Week6](coursework/Week6) |
+| [7 · Pipelines](weeks/week-07.md) | [Week7](coursework/Week7) |
+| [8 · Background work](weeks/week-08.md) | [Week8](coursework/Week8) |
+| [9 · Threads](weeks/week-09.md) | [Week9](coursework/Week9) |
+| [10 · Final review](weeks/week-10.md) | [Final](coursework/Final) |
+
+## Assessments and projects
+
+| Milestone | Available material |
+| --- | --- |
+| Midterm | [Supplemental midterm exercises](coursework/practice) |
+| Final | [Threaded summation and final review](coursework/Final) |
+| Project | [Named pipes, shells, local chat and threaded file counting](coursework/Week9) |
+
+Reference implementations, original marked documents, personal paths and external simulators stay local.
+
+Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
+
+```sh
+python3 -B check.py --coursework 03-spring-2022/cs503-systems-basics
+```
+
+## Introductory lab
+
 ## How do you count bytes in parallel without sharing a counter?
 
 One thread opens each file in binary mode and records a private subtotal. The parent joins both threads before adding the totals. The repository runner creates temporary inputs and checks the missing-file case.

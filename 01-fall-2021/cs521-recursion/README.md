@@ -2,6 +2,44 @@
 
 # CS 521 · Data Structures and Algorithms I
 
+[Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
+
+## Weekly guide
+
+Only Week 2 is grounded in a recovered recitation. Other weeks are a study sequence. The questions and worked checks are independent study material.
+
+| Week and exercise | Related resource |
+| --- | --- |
+| [0 · Set representation](weeks/week-00.md) | [notes.md](coursework/notes.md) |
+| [1 · Communication rules](weeks/week-01.md) | [notes.md](coursework/notes.md) |
+| [2 · Recitation](weeks/week-02.md) | [notes.md](coursework/notes.md) |
+| [3 · Induction](weeks/week-03.md) | [notes.md](coursework/notes.md) |
+| [4 · Call counts](weeks/week-04.md) | [notes.md](coursework/notes.md) |
+| [5 · Recurrence review](weeks/week-05.md) | [practice.md](coursework/practice.md) |
+| [6 · Uneven growth](weeks/week-06.md) | [notes.md](coursework/notes.md) |
+| [7 · Parallel rounds](weeks/week-07.md) | [notes.md](coursework/notes.md) |
+| [8 · Exact search](weeks/week-08.md) | [practice.md](coursework/practice.md) |
+| [9 · Overlapping knowledge](weeks/week-09.md) | [practice.md](coursework/practice.md) |
+| [10 · Project comparison](weeks/week-10.md) | [practice.md](coursework/practice.md) |
+
+## Assessments and projects
+
+| Milestone | Available material |
+| --- | --- |
+| Midterm | [Recurrence practice](coursework/practice.md) |
+| Final | [Proof and complexity practice](coursework/practice.md) |
+| Project | [Server exchange simulation created for study](coursework/../practice_project.py) |
+
+The instructor slide deck stays local. No other original assignments or exams were located.
+
+Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
+
+```sh
+python3 -B check.py --coursework 01-fall-2021/cs521-recursion
+```
+
+## Introductory lab
+
 ## Is the schedule with fewer calls always faster?
 
 Each server starts with one distinct fact. When two talk, both leave with the union of their knowledge. A server can join only one call per round. Compare a recursive schedule with one that doubles the size of the informed groups.

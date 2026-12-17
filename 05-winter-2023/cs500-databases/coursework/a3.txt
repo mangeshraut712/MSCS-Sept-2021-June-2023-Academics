@@ -1,0 +1,64 @@
+Transaction analysis · A3
+Transaction schedules
+
+Positions follow the worksheet, starting at zero. A(1,2) means operations
+1 and 2 conflict on A. R denotes a read and W denotes a write.
+Read-write-read triples use the worksheet's unrepeatable read convention.
+Commit times and values are unspecified, so conflict pairs alone cannot
+establish that a transaction read uncommitted data or lost an update.
+
+Q1
+RW pairs: none
+WR pairs: B(0,2) A(3,4) A(5,6)
+WW pairs: B(0,1) A(3,5)
+Read-write-read patterns: none
+Conflict serializable? No
+
+Q2
+RW pairs: A(1,2) A(1,5)
+WR pairs: none
+WW pairs: B(0,3) B(0,4) A(2,6) A(5,6)
+Read-write-read patterns: none
+Conflict serializable? No
+
+Q3
+RW pairs: A(1,5)
+WR pairs: A(0,6)
+WW pairs: A(0,5)
+Read-write-read patterns: none
+Conflict serializable? Yes, T1 → T2
+
+Q4
+RW pairs: A(1,4) A(1,6) A(2,4) A(2,6) A(3,4) A(3,6)
+WR pairs: none
+WW pairs: none
+Read-write-read patterns: none
+Conflict serializable? Yes, T1 → T2
+
+Q5
+RW pairs: A(1,2)
+WR pairs: A(2,3)
+WW pairs: none
+Read-write-read patterns: A(1,2,3)
+Conflict serializable? No
+
+Q6
+RW pairs: A(0,1)
+WR pairs: A(1,3) A(2,6)
+WW pairs: A(1,2) B(4,5)
+Read-write-read patterns: A(0,1,3)
+Conflict serializable? No
+
+Q7
+RW pairs: none
+WR pairs: A(0,4) A(2,4)
+WW pairs: A(0,3) A(0,5) A(2,3) A(2,5)
+Read-write-read patterns: none
+Conflict serializable? Yes, T1 → T2
+
+Q8
+RW pairs: B(1,2) B(1,3)
+WR pairs: B(2,6) B(3,6)
+WW pairs: A(4,5) A(5,7)
+Read-write-read patterns: B(1,2,6) B(1,3,6)
+Conflict serializable? No
