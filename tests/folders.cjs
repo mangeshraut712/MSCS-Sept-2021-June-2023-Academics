@@ -132,6 +132,19 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
       await check();
       await touch.locator(".shortcuts a").first().tap();
       await touch.waitForSelector("#viewer[open]");
+      await touch.locator('#viewer .tile[title="Cube"]').tap();
+      await touch.waitForSelector('#viewer .tile[title="Archive · Part 1"]');
+      assert.equal(
+        await touch.locator('#viewer .tile[title="Study · Part 1"]').count(),
+        1,
+      );
+      await touch.locator('#viewer .tile[title="Archive · Part 1"]').tap();
+      await touch.waitForSelector("#viewer .file-row");
+      assert(
+        await touch
+          .locator("#file-content")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
       await touch.close();
     }
     assert.deepEqual(errors, []);

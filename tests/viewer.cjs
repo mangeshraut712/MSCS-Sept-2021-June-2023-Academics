@@ -16,28 +16,47 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     });
     await p.goto(base + "#course/cs543-operating-systems");
     await p.locator(".shortcuts .tile").first().click();
+    const unzip = require("../docs/vendor/fflate.js").unzipSync;
+    async function checkZip(paths, base = "", filename) {
+      const event = p.waitForEvent("download");
+      await p.click("#get-file");
+      const download = await event;
+      if (filename) assert.equal(download.suggestedFilename(), filename);
+      const files = unzip(readFileSync(await download.path()));
+      assert.deepEqual(Object.keys(files).sort(), paths.slice().sort());
+      for (const path of paths)
+        assert(readFileSync(base + path).equals(files[path]), path);
+    }
+    const back = p.getByRole("button", { name: "← Back" });
+    const assignment = p.locator('#viewer .tile[title="Assignment 1"]');
+    await assignment.hover();
+    await p.waitForSelector("#viewer .tile.lift");
+    await assignment.press("Space");
+    await p.waitForSelector("#viewer .file-row");
+    const files = await p
+      .locator("#viewer .open-file")
+      .evaluateAll((links) => links.map((a) => a.dataset.preview));
+    assert(files.includes("archive/Winter 2023/CS543/A1/dis.c"));
+    assert(
+      files.includes(
+        "05-winter-2023/cs543-operating-systems/coursework/A1/dis.c.patch",
+      ),
+    );
+    await checkZip(files);
+    await back.click();
     await p.fill("#viewer .folder-search", "no-such-file-123");
     assert.equal(await p.locator("#viewer .file-row:visible").count(), 0);
     await p.fill("#viewer .folder-search", "build");
     assert((await p.locator("#viewer .file-row:visible").count()) > 0);
+    await p.locator("#viewer .open-file").first().click();
+    await back.click();
+    assert.equal(await p.inputValue(".folder-search"), "build");
     await p.click("#close-file");
     await p.locator(".shortcuts .tile").filter({ hasText: "Midterm" }).click();
     const midtermPaths = await p
       .locator("#viewer .open-file")
       .evaluateAll((links) => links.map((link) => link.dataset.preview));
-    const zipEvent = p.waitForEvent("download");
-    await p.click("#get-file");
-    const zip = await zipEvent;
-    assert.equal(
-      zip.suggestedFilename(),
-      "cs543-operating-systems-midterm.zip",
-    );
-    const entries = require("../docs/vendor/fflate.js").unzipSync(
-      readFileSync(await zip.path()),
-    );
-    assert.deepEqual(Object.keys(entries).sort(), midtermPaths.sort());
-    for (const path of midtermPaths)
-      assert(readFileSync(path).equals(entries[path]), path);
+    await checkZip(midtermPaths, "", "cs543-operating-systems-midterm.zip");
     await p
       .locator('#viewer .file-row[data-source="Archive"] .preview')
       .first()
@@ -72,6 +91,29 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     await p.locator("#viewer .open-file").first().click();
     await p.click("#viewer-tools button");
     await p.waitForSelector("#viewer .file-row");
+    await p.click("#close-file");
+    await p.goto(base + "#course/cs510-artificial-intelligence");
+    await p.locator(".week-grid a").last().click();
+    await p.locator('#viewer .tile[title="AI Rubix Cube"]').click();
+    await p.locator('#viewer .tile[title="Part 1"]').click();
+    const cube = "archive/Fall 2021/AI/AI Rubix Cube/Part 1/";
+    await checkZip(["RubiksCube.py", "run.sh"], cube);
+    await p
+      .locator("#viewer .open-file")
+      .filter({ hasText: "RubiksCube.py" })
+      .click();
+    await p.waitForSelector("#viewer pre");
+    const raw = p.waitForEvent("download");
+    await p.click("#get-file");
+    assert(
+      readFileSync(await (await raw).path()).equals(
+        readFileSync(cube + "RubiksCube.py"),
+      ),
+    );
+    for (const label of ["Part 1", "AI Rubix Cube", "Archive"]) {
+      await back.click();
+      assert.equal(await p.innerText("#file-name"), label);
+    }
     await p.click("#close-file");
     // A previous close must not cancel a newly opened async preview.
     await p.evaluate(async () => {
@@ -145,7 +187,50 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
         );
     }
     await p.click("#close-file");
+    if (all) {
+      const courseList = await p.evaluate(() =>
+        catalog.courses.map((c) => ({
+          id: c.id,
+          term: c.term,
+          originals: c.originals,
+          archive: localPath(c.archive),
+        })),
+      );
+      let zipCount = 0;
+      for (const c of courseList) {
+        await p.goto(base + "#course/" + c.id);
+        await p.waitForFunction(
+          (id) =>
+            document.querySelector(".shortcuts a")?.dataset.preview ===
+            "@" + id + "/assignments",
+          c.id,
+        );
+        await p.locator(".week-grid a").last().click();
+        await checkZip(c.originals, c.archive + "/");
+        await p.click("#close-file");
+        await p.locator(".shortcuts a").first().click();
+        const groups = await p
+          .locator("#viewer .directory .tile")
+          .evaluateAll((links) =>
+            links.map((link) => collections.get(link.dataset.preview).names),
+          );
+        assert(groups.length > 1);
+        for (const [i, names] of groups.entries()) {
+          await p.locator("#viewer .directory .tile").nth(i).click();
+          await checkZip(names);
+          await back.click();
+        }
+        await p.click("#close-file");
+        zipCount += groups.length + 1;
+        console.log(c.term, c.id, groups.length + 1, "ZIPs verified");
+      }
+      console.log(
+        zipCount,
+        "assignment, supporting and archive ZIPs matched local files",
+      );
+    }
     await p.goto(base + "#downloads");
+    await p.getByRole("heading", { name: "Downloads", exact: true }).waitFor();
     const packs = p.locator(".bundle .preview");
     await packs.first().waitFor();
     assert.equal(await packs.count(), 8);

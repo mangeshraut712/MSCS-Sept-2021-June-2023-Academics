@@ -408,6 +408,137 @@ function courseFolders(c) {
   );
   return { work, weeks };
 }
+// Match the archive and study edition by their course-specific naming conventions.
+// Unmatched files stay available under supporting materials.
+function assignmentLabel(course, name) {
+  const path = name.startsWith("archive/")
+    ? name.slice(localPath(course.archive).length + 1)
+    : name.slice(localPath(course.files).length + 1);
+  const numbered = (pattern, label) => {
+    const match = path.match(pattern);
+    return match && label + " " + Number(match[1]);
+  };
+  const named = (rules) => rules.find(([pattern]) => pattern.test(path))?.[1];
+  switch (course.id.split("-")[0]) {
+    case "cs510":
+      return named([
+        [/^(Assignment 1\/|watson)/i, "Assignment 1"],
+        [/^(AI Rubix Cube|cube)\//, "Cube"],
+        [/^othello\//i, "Othello"],
+        [/^(reviews|SentimentAnalysis)\//, "Sentiment"],
+      ]);
+    case "coop500":
+      return named([
+        [/resume/i, "Résumé"],
+        [/^application/, "Application"],
+        [/^profile/, "Profile"],
+        [/^interview/, "Interview"],
+        [/^introduction/, "Introduction"],
+      ]);
+    case "cs521":
+      if (course.id === "cs521-recursion")
+        return named([
+          [/pptx$|^notes/, "Induction"],
+          [/^practice/i, "Practice"],
+        ]);
+      return numbered(/(?:^|_)hw(\d+)/i, "Homework");
+    case "cs502":
+      return (
+        numbered(
+          /^(?:student_homework|(?:originals|improved)\/hw)(\d+)\//i,
+          "Homework",
+        ) || named([[/^practice/i, "Practice"]])
+      );
+    case "cs504":
+      return numbered(
+        /^(?:(?:baseline\/)?A|UML\/)(\d+)(?:-|\/)/i,
+        "Assignment",
+      );
+    case "dsci501":
+      return numbered(
+        /^(?:Homework |(?:corrected\/|original\/)?hw)(\d+)/i,
+        "Homework",
+      );
+    case "info608":
+      return (
+        numbered(/^Individual work\/doet-(\d+)/i, "DOET") ||
+        named([
+          [/^Individual work|^individual/, "Personas"],
+          [/Survey/i, "Survey"],
+          [/Interview/i, "Interview"],
+          [/Heuristic/i, "Heuristics"],
+          [/Competitive/i, "Comparison"],
+          [/^Group study|^study/, "Group study"],
+          [/^design-notes/, "Design notes"],
+        ])
+      );
+    case "cs501":
+    case "cs503":
+      return (
+        numbered(/^Week(\d+)\//, "Week") || named([[/^practice\//, "Practice"]])
+      );
+    case "info648":
+      return named([
+        [/Briefing/, "Briefing paper"],
+        [/CPT/, "Standards"],
+        [/Reflect/i, "Reflection"],
+        [/^Data review|^DATASET|allocations|weekly.csv/, "Data review"],
+        [/DB#?3/i, "Discussion 3"],
+        [/DB4/i, "Discussion 4"],
+        [/db-5/i, "Discussion 5"],
+        [/discuss/i, "Discussions"],
+        [/^Team work|^project/, "Team project"],
+        [/bibliography/i, "Bibliography"],
+      ]);
+    case "dsci521":
+      return numbered(/^(?:Assignment ?|a)(\d+)/i, "Assignment");
+    case "cs500":
+      return (
+        numbered(/^(?:Assignments\/)?(?:set_)?a(\d+)/i, "Assignment") ||
+        named([[/university|^model/, "University"]])
+      );
+    case "cs583":
+      return numbered(/^(?:build\/)?hw(\d+)/i, "Homework");
+    case "cs543":
+      return (
+        numbered(/^Written work\/(?:Problem Set |p)(\d+)/i, "Problem set") ||
+        numbered(/^A(\d+)\//, "Assignment") ||
+        named([[/^integration\//, "Integration"]])
+      );
+    case "cs530":
+    case "se575":
+      return numbered(/^A(\d+)[\/-]/i, "Assignment");
+  }
+}
+function assignmentGroups(group) {
+  const buckets = new Map();
+  for (const name of group.names) {
+    const label = assignmentLabel(group.course, name) || "Supporting files";
+    if (!buckets.has(label)) buckets.set(label, []);
+    buckets.get(label).push(name);
+  }
+  const items = [];
+  for (const [label, names] of buckets) {
+    const id = group.id + "/" + termId(label);
+    const child = {
+      id,
+      label,
+      names,
+      course: group.course,
+      packages: [],
+      assignment: true,
+    };
+    collections.set(id, child);
+    items.push(child);
+  }
+  return items.sort(
+    (a, b) =>
+      Number(a.label === "Supporting files") -
+        Number(b.label === "Supporting files") ||
+      a.label.localeCompare(b.label, "en", { numeric: true }),
+  );
+}
+
 function collectionLink(item, html, cls = "") {
   return `<a class="${cls}" href="#preview" aria-haspopup="dialog" data-preview="${item.id}">${html}</a>`;
 }
@@ -595,7 +726,7 @@ function settle() {
   hovered.style.removeProperty("--my");
   hovered = null;
 }
-main.addEventListener("pointermove", (e) => {
+document.addEventListener("pointermove", (e) => {
   if (e.pointerType === "touch") return;
   const tile = e.target.closest(".tile");
   if (tile !== hovered) settle();
@@ -613,6 +744,9 @@ main.addEventListener("pointermove", (e) => {
   tile.classList.add("lift");
 });
 main.addEventListener("pointerleave", settle);
+document
+  .querySelector("#file-content")
+  .addEventListener("pointerleave", settle);
 scroller.addEventListener("scroll", settle, { passive: true });
 main.addEventListener("click", (e) => {
   const tile = e.target.closest("a.tile");
@@ -689,7 +823,8 @@ document.addEventListener("keydown", (e) => {
     e.metaKey ||
     e.altKey ||
     e.ctrlKey ||
-    document.querySelector("#viewer").open
+    (document.querySelector("#viewer").open &&
+      !e.target.closest("#viewer .tile"))
   )
     return;
   const link = e.target.closest(".tile,.course-row>a,a[data-preview]");

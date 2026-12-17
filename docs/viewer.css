@@ -297,3 +297,48 @@ body:has(#viewer[open]) {
   max-width: 100%;
   width: 180px;
 }
+#file-content {
+  container-type: inline-size;
+}
+.directory {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 2.8%;
+  margin: 20px 0 26px;
+  align-items: start;
+}
+.directory .tile {
+  line-height: 1.25;
+  min-width: 0;
+}
+.directory .pocket strong {
+  font-size: clamp(13px, 7.8cqw, 20px);
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  max-width: 94%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.directory-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+#file-content .directory a:hover {
+  text-decoration: none;
+}
+@container (max-width:770px) {
+  .directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:540px) {
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 4%;
+  }
+  .directory .pocket strong {
+    font-size: clamp(12px, 8.3cqw, 16px);
+  }
+}

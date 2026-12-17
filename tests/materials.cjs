@@ -49,6 +49,9 @@ async function checkCourseFolders(p) {
     const root = source(c.archive) + "/";
     const original = c.originals.map((n) => root + n);
     const study = c.study.map((n) => source(c.guide) + "/" + n);
+    let nested = 0,
+      assignments = 0,
+      archives = 0;
     function check(tile, label, entries, resources) {
       const error = (msg) => {
         throw Error(c.id + " " + label + " " + msg);
@@ -73,21 +76,63 @@ async function checkCourseFolders(p) {
         viewer.querySelector("#get-file").textContent !== "Download ZIP"
       )
         error("no ZIP");
-      const rows = [...viewer.querySelectorAll(".file-row")];
-      if (!rows.length || rows.length !== expected.size)
-        error(rows.length + " rows for " + expected.size + " files");
-      for (const row of rows) {
-        const path = row.querySelector(".open-file").dataset.preview;
-        const download = row.querySelector("a.raw");
-        if (
-          !expected.delete(path) ||
-          row.querySelector(".preview").dataset.preview !== path ||
-          download.download !== path.split("/").pop() ||
-          download.getAttribute("href") !==
-            "assets/" + catalog.assets[path].key + ".bin"
-        )
-          error(path);
+      function walk(directory, depth = 0) {
+        if (depth > 30) error("directory loop");
+        const rows = [...viewer.querySelectorAll(".file-row")];
+        const children = () => [...viewer.querySelectorAll(".directory .tile")];
+        const ids = children().map((a) => a.dataset.preview);
+        if (!rows.length && !ids.length) error("empty folder " + directory);
+        if (label === "Assignments" && !depth) {
+          if (rows.length || ids.length < 2)
+            error("missing assignment folders");
+          assignments += ids.length;
+        }
+        if (label === "Archive") {
+          const dirs = new Set(
+            original
+              .filter((n) => n.startsWith(directory + "/"))
+              .map((n) => n.slice(directory.length + 1).split("/"))
+              .filter((parts) => parts.length > 1)
+              .map((parts) => directory + "/" + parts[0]),
+          );
+          if (ids.length !== dirs.size || ids.some((id) => !dirs.has(id)))
+            error("wrong child directories " + directory);
+          archives += ids.length;
+        }
+        for (const row of rows) {
+          const path = row.querySelector(".open-file").dataset.preview;
+          const download = row.querySelector("a.raw");
+          if (
+            label === "Archive" &&
+            path.slice(0, path.lastIndexOf("/")) !== directory
+          )
+            error("misplaced " + path);
+          if (
+            !expected.delete(path) ||
+            row.querySelector(".preview").dataset.preview !== path ||
+            download.download !== path.split("/").pop() ||
+            download.getAttribute("href") !==
+              "assets/" + catalog.assets[path].key + ".bin"
+          )
+            error(path);
+        }
+        for (const id of ids) {
+          nested++;
+          const link = children().find((a) => a.dataset.preview === id);
+          const count = parseInt(
+            link.querySelector(".caption").textContent.replaceAll(",", ""),
+          );
+          const before = expected.size;
+          link.click();
+          if (viewer.querySelector("#get-file").getAttribute("href") !== "#zip")
+            error("missing ZIP " + id);
+          walk(id, depth + 1);
+          if (before - expected.size !== count) error("wrong file count " + id);
+          viewer.querySelector("#viewer-tools button").click();
+        }
       }
+      walk(tile.dataset.preview);
+      if (expected.size) error("unreachable " + [...expected][0]);
       for (const name of entries.flatMap((e) => e.packages)) {
         if (
           ![...viewer.querySelectorAll("[data-bundle]")].some(
@@ -104,7 +149,12 @@ async function checkCourseFolders(p) {
       check(weeks[i], "Week " + i, [w], [w.resource, w.page]),
     );
     check(archive, "Archive", [], [c.archive]);
-    return weeks.length + work.length + 2;
+    return {
+      roots: weeks.length + work.length + 2,
+      nested,
+      assignments,
+      archives,
+    };
   });
 }
 
@@ -122,6 +172,9 @@ async function checkCourseFolders(p) {
     const terms = await p.locator("[data-term]").allTextContents();
     assert.equal(terms.length, 7);
     let folders = 0,
+      nested = 0,
+      assignments = 0,
+      archives = 0,
       weeks = 0,
       tests = 0;
     for (const term of terms.slice(1)) {
@@ -136,7 +189,11 @@ async function checkCourseFolders(p) {
         await p.goto(base + id);
         await p.waitForSelector("#library");
         assert((await p.locator("main>p.tag").innerText()).includes(term));
-        folders += await checkCourseFolders(p);
+        const counts = await checkCourseFolders(p);
+        folders += counts.roots;
+        nested += counts.nested;
+        archives += counts.archives;
+        assignments += counts.assignments;
         const details = await p.evaluate(() => {
           const summary = [];
           for (const [i, week] of [
@@ -223,6 +280,9 @@ async function checkCourseFolders(p) {
     assert.equal(folders, 273);
     console.log({
       folders,
+      nested,
+      assignments,
+      archives,
       weeks,
       tests,
       files: found.size,
