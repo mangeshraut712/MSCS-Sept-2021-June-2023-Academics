@@ -43,6 +43,8 @@ function reset() {
   getFile.removeAttribute("download");
 }
 viewer.addEventListener("close", () => {
+  // A queued close event may arrive after the next preview has started.
+  if (viewer.open) return;
   reset();
   historyStack = [];
 });
@@ -52,6 +54,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   e.preventDefault();
   const path = b.dataset.preview || b.dataset.bundle;
+  if (!viewer.open) historyStack = [];
   historyStack.push(path);
   openPreview(path);
 });

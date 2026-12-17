@@ -46,6 +46,18 @@ const base = process.argv[2] || "http://127.0.0.1:8000/";
     await p.click("#viewer-tools button");
     await p.waitForSelector("#viewer .file-row");
     await p.click("#close-file");
+    // A previous close must not cancel a newly opened async preview.
+    await p.evaluate(async () => {
+      const path = Object.keys(catalog.assets).find((n) =>
+        n.endsWith(".ipynb"),
+      );
+      const loading = openPreview(path);
+      viewer.dispatchEvent(new Event("close"));
+      await loading;
+      if (!getFile.download || !content.querySelector("pre"))
+        throw Error("Reopened preview was cleared");
+      viewer.close();
+    });
     const all = process.argv.includes("--all");
     if (all)
       assert(["localhost", "127.0.0.1"].includes(new URL(base).hostname));
