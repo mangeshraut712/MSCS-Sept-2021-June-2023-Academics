@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Spring%202022/INFO%20648/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Weeks 1–10 follow the course schedule. Week 0 is a new orientation. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Weeks 1–10 follow the course schedule. Week 0 is a new orientation. The questi
 | Final | [Project review and reflection. No separate exam listed](coursework/reflection.md) |
 | Project | [Team presentation study and weekly allocation analysis](coursework/project.md) |
 
-Team recordings, identifiable reflections, peer records, instructor files and third-party papers stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

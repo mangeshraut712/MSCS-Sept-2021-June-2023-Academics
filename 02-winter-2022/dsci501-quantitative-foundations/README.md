@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202022/DSCI%20501/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 The available syllabus says Winter 2021. Use its topics as a study plan for the Winter 2022 files. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ The available syllabus says Winter 2021. Use its topics as a study plan for the 
 | Final | [Statistics practice](coursework/PRACTICE.md) |
 | Project | [HW4 classifier. No separate course project identified.](coursework/HW4.ipynb) |
 
-Instructor notebook cells, historical outputs, source CSVs and syllabus stay local. The public notebooks contain answer excerpts.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

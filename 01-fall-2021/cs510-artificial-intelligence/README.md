@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Fall%202021/AI/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence. The scan covers only part of A1. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence. The scan covers only part of A1. The questions and worked checks
 | Final | [Practice review of model evaluation](coursework/practice.md) |
 | Project | [Cube search, board evaluation and sentiment programs. No distinct final project identified.](coursework/project.md) |
 
-The partial scan, instructor frameworks, ratings corpus and model caches stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

@@ -1,5 +1,9 @@
 # Software design coursework
 
+[Original course folder](../../../archive/Fall%202021/SD/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 The 68 Java files in A1–A8, final and practice and five class diagrams match the local archive byte for byte. Folder names omit personal identifiers. The archive includes later fixes and review exercises, so these copies may differ from the original submissions.
 
 ## Run the checks

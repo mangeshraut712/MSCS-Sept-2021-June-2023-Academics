@@ -1,5 +1,9 @@
 # INFO 608 · From product search to a usability study
 
+[Original course folder](../../../archive/Winter%202022/INFO%20608/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course lab](../README.md)
 
 Can a shopper explain why a list changed after returning from a product page? Use the same question throughout these exercises. Start with the action the shopper intended and end with a test that could disprove your explanation.

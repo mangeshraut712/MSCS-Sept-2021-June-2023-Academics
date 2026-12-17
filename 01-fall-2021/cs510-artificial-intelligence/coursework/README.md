@@ -1,5 +1,9 @@
 # CS 510 · Coursework
 
+[Original course folder](../../../archive/Fall%202021/AI/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course lab](../README.md) · [Midterm and final practice](practice.md) · [Project study](project.md)
 
 From this directory, run `python3 -B verify.py` with Python 3.10 or newer. An absolute path to the verifier works from any directory. The 19 tests use the standard library, synthetic reviews and a console board.

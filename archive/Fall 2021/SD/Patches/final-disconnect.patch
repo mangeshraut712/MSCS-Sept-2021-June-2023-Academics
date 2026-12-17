@@ -1,0 +1,13 @@
+--- a/final-assignment-student-mangesh-raut/Client/Client.java
++++ b/final-assignment-student-mangesh-raut/Client/Client.java
+@@ -31,7 +31,9 @@
+                 while ((serverResponse = in.readLine()) != null && !serverResponse.isEmpty()) {
+                     System.out.println(serverResponse);
+                 }
+-                if (serverResponse == null) break;
++                if (serverResponse == null) {
++                    throw new EOFException("Server disconnected before completing the response");
++                }
+             }
+         }
+     }

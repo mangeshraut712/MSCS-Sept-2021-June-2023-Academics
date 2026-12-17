@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202023/CS530/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence based on a0, a1, a2 and the evaluation exercise. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence based on a0, a1, a2 and the evaluation exercise. The questions an
 | Final | [Rental flow review](coursework/a2) |
 | Project | [Reconstructed evaluation and rental application](coursework/evaluation.md) |
 
-The blank form from another course, third-party assets and local database stay out. No original exams or participant feedback were available.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

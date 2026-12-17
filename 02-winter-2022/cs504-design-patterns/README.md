@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202022/CS%20504/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence based on A1–A8 and the UML exercises. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence based on A1–A8 and the UML exercises. The questions and worked 
 | Final | [Reconstructed vending exercise](coursework/UML/Final) |
 | Project | [Vending implementation and payment tests](coursework/UML/Final) |
 
-Identifying information and unrelated backup contents stay local. No separate project prompt was found.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

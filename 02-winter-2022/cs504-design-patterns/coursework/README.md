@@ -1,5 +1,9 @@
 # CS 504 · Winter 2022
 
+[Original course folder](../../../archive/Winter%202022/CS%20504/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course overview](../README.md) · [Assignments, assessments and diagrams](COURSEWORK.md)
 
 Run `python3 -B verify.py` here with Python 3.9+ and JDK 17+.

@@ -1,5 +1,9 @@
 # CS 543 · Operating systems coursework
 
+[Original course folder](../../../archive/Winter%202023/CS543/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course overview](../README.md) · [Problem set 1](written.md#problem-set-1) · [Problem set 2](written.md#problem-set-2) · [Midterm](written.md#midterm) · [Final](written.md#final) · [Project notes](#project-notes)
 
 These five Winter 2023 assignments change the Inferno interpreter, allocator and PC kernel. The published versions include later fixes and tests. The [worked solutions](written.md) revisit the calculations and show where simple implementations fail.

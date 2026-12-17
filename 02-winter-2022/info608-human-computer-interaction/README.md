@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202022/INFO%20608/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence from the design exercises and group study. The available syllabus is for a different term. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence from the design exercises and group study. The available syllabus
 | Final | [Reconstructed presentation and reflection](coursework/final.md) |
 | Project | [Usability evaluation using fictional observations](coursework/study.md) |
 
-Participant recordings, responses, team documents, instructor materials and private assessments stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

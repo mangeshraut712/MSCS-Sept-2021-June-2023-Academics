@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Spring%202023/CS583/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence for five homework sets and the page rectification project. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence for five homework sets and the page rectification project. The qu
 | Final | [Final project. No separate written exam located](coursework/Final%20Project%20CV583) |
 | Project | [Two-page rectification and border-selection experiments](coursework/Final%20Project%20CV583) |
 
-Private photographs, dataset archives, instructor materials and full-size video exports stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

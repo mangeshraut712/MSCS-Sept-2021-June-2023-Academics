@@ -1,5 +1,9 @@
 # INFO 648 · Healthcare Informatics coursework
 
+[Original course folder](../../../archive/Spring%202022/INFO%20648/README.md) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 The [course lab](../README.md) starts with two fictional regions. The [dataset review](ALLOCATIONS.md) applies the same completeness check to all 1,764 public records. First-dose allocations fell by 1,095,120 in the week after March 29, 2021. All 63 jurisdictions reported in both weeks, so an absent jurisdiction cannot explain the drop.
 
 ## Reading guide

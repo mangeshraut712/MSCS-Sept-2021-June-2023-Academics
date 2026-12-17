@@ -1,0 +1,93 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t devtmpfs devtmpfs /dev
+mount -t sysfs sysfs /sys
+mkdir /dev/pts
+mount -t devpts devpts /dev/pts
+echo root:x:0:0:root:/root:/bin/sh >/etc/passwd
+echo root:x:0: >/etc/group
+export HOME=/root USER=root ROOT=/usr/inferno
+mkdir -p /root $ROOT/Linux/386/lib $ROOT/Inferno/386/lib $ROOT/Inferno/386/bin
+export PATH=$ROOT/Linux/386/bin:/usr/bin:/bin
+export NPROC=3
+cd $ROOT
+sed -i 's/^SYSHOST=.*/SYSHOST=Linux/;s/^OBJTYPE=.*/OBJTYPE=386/' mkconfig
+sed -i 's/^[ \t]*-O\\/ -O0 -fcommon -fno-pie\\/;s/^LDFLAGS=.*/LDFLAGS= -no-pie/' mkfiles/mkfile-Linux-386
+echo 'int main(){return 0;}' > /tmp/test.c
+cc /tmp/test.c -o /tmp/test && /tmp/test && echo 'GCC OK'
+sed -i 's/p ar crvs/p \/usr\/bin\/i686-linux-gnu-ar crvs/;s/gcc -c/gcc -fcommon -c/' makemk.sh
+sed -i 's|^AR=.*|AR= /usr/bin/i686-linux-gnu-ar|' mkfiles/mkfile-Linux-386
+finish() {
+    echo "INFERNO-CHECK $1"
+    poweroff -f
+}
+fail() {
+    tail -30 /build
+    finish FAIL
+}
+build() {
+    echo "Building $1"
+    shift
+    "$@" >/build 2>&1 || fail
+}
+rebuild() {
+    cd "$ROOT/emu/Linux"
+    build "$1" mk install
+    cd "$ROOT"
+}
+runcheck() {
+    # The Linux port stops its own process group with SIGKILL on normal exit.
+    # Require the workload's completion marker and check for diagnostic failures.
+    timeout -s KILL 60 emu -v -c0 /dis/check.dis >/result 2>&1
+    cat /result
+    grep -qx 'workers total=1494264' /result || fail
+    [ "$(grep -c '^quantum ' /result)" = 9 ] || fail
+    if grep -E 'FAIL|Broken|panic' /result; then fail; fi
+}
+sed -i '/freetype/d' emu/Linux/emu mkfile
+cp /work/A1/dis.c emu/port/dis.c || fail
+build bootstrap sh makemk.sh
+for dir in lib9 libbio libmp libsec libmath utils/iyacc limbo libinterp libkeyring libdraw libprefab libtk libmemdraw libmemlayer libdynld utils/data2c utils/ndate utils/mkext emu/Linux; do
+    cd "$ROOT/$dir"
+    build "$dir" mk install
+done
+cd "$ROOT"
+build counter limbo -I module -o dis/test1.dis /work/A2/test1.b
+build workers limbo -I module -o dis/check.dis /work/integration/check.b
+timeout -s KILL 30 emu -v -c0 /dis/echo.dis A1_OK >/result 2>&1
+cat /result
+grep -qx A1_OK /result || fail
+grep -qx 'Host owner: "root"' /result || fail
+awk '
+    /^Kernel built on: [0-9]+$/ { t=$4; epoch=1 }
+    /^Build time in hours, minutes and seconds: / {
+        expected=sprintf("%02d:%02d:%02d", int(t/3600)%24, int(t/60)%60, t%60)
+        if(epoch && $NF == expected) ok=1
+    }
+    END { exit !ok }
+' /result || fail
+cp /work/A2/dis.c /work/A2/devprog.c /work/A2/quantum.h emu/port/ || fail
+rebuild A2
+runcheck
+cp /work/A3/alloc.c emu/port/ || fail
+rebuild A3
+runcheck
+# test1.b loops forever. Stop once the first counter value has been printed.
+emu -v -c0 /dis/test1.dis >/counter 2>&1 &
+pid=$!
+for i in $(seq 1 180); do
+    if grep -qx 1 /counter; then break; fi
+    sleep 1
+done
+kill -KILL "$pid" 2>/dev/null
+cat /counter
+grep -qx 1 /counter || fail
+if grep -qw native=1 /proc/cmdline; then
+    build native sh /work/integration/native.sh
+    echo BEGIN-KERNEL
+    base64 /tmp/ipcdisk.gz
+    echo END-KERNEL
+    sha256sum /tmp/ipcdisk.gz
+fi
+finish PASS

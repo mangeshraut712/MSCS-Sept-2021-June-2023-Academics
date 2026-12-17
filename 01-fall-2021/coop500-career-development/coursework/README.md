@@ -1,5 +1,9 @@
 # COOP 500 · Search engineering practice
 
+[Original course folder](../../../archive/Fall%202021/CO-OP/README.md) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course lab](../README.md) · Fall 2021
 
 Use one technical example across a résumé, a letter, a conversation and a profile. A reader should be able to follow the same claim through all four formats and reproduce it during an interview.

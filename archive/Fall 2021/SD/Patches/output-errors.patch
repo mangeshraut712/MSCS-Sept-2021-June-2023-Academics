@@ -1,0 +1,64 @@
+--- a/A3-student-mangesh-raut/Output.java
++++ b/A3-student-mangesh-raut/Output.java
+@@ -3,15 +3,14 @@
+ 
+ public class Output implements Observer {
+ 
+-	PrintWriter printWriter;
++	private final PrintWriter printWriter;
+ 
+ 	public Output() {
+ 		try {
+ 			printWriter = new PrintWriter("kwic_output.txt");
+-		} catch (FileNotFoundException exception) {
+-
++		} catch (FileNotFoundException e) {
++			throw new java.io.UncheckedIOException(e);
+ 		}
+-
+ 	}
+ 
+ 	@Override
+--- a/A5-student-mangesh-raut/Output.java
++++ b/A5-student-mangesh-raut/Output.java
+@@ -2,15 +2,11 @@
+ import java.io.PrintWriter;
+ 
+ public class Output extends Filter {
+-	PrintWriter printWriter;
++	private final PrintWriter printWriter;
+ 
+-	public Output(Pipe inPipe, Pipe outPipe) {
++	public Output(Pipe inPipe, Pipe outPipe) throws FileNotFoundException {
+ 		super(inPipe, outPipe);
+-		try {
+-			printWriter = new PrintWriter("kwic_output.txt");
+-		} catch (FileNotFoundException e) {
+-			e.printStackTrace();
+-		}
++		printWriter = new PrintWriter("kwic_output.txt");
+ 	}
+ 
+ 	@Override
+--- a/A6-student-mangesh-raut/Output.java
++++ b/A6-student-mangesh-raut/Output.java
+@@ -2,15 +2,11 @@
+ import java.io.PrintWriter;
+ 
+ public class Output extends Filter {
+-	PrintWriter printWriter;
++	private final PrintWriter printWriter;
+ 
+-	public Output(Pipe inPipe, Pipe outPipe) {
++	public Output(Pipe inPipe, Pipe outPipe) throws FileNotFoundException {
+ 		super(inPipe, outPipe);
+-		try {
+-			printWriter = new PrintWriter("kwic_output.txt");
+-		} catch (FileNotFoundException e) {
+-			e.printStackTrace();
+-		}
++		printWriter = new PrintWriter("kwic_output.txt");
+ 	}
+ 
+ 	@Override
+

@@ -1,5 +1,9 @@
 # CS 501 programming coursework
 
+[Original course folder](../../../archive/Spring%202022/CS%20501/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 The labs progress from arithmetic to linked structures. Try [Week 6](Week6/lab/) to see how a simulation can be checked even when its output changes on every run. The program rolls two dice 100 times. Each roll adds one star to the row for its sum. The verifier counts each sum independently and checks every row.
 
 ## Run the collection

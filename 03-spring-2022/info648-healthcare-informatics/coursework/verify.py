@@ -1,6 +1,7 @@
 """Verify the public INFO 648 edition offline from any working directory."""
 from pathlib import Path
 import re
+from urllib.parse import unquote
 import subprocess
 import sys
 
@@ -27,7 +28,7 @@ for page in [*root.glob("*.md"), *root.glob("*.html")]:
         if link.startswith("https://"):
             continue
         path, _, anchor = link.partition("#")
-        target = root / path
+        target = root / unquote(path)
         assert target.is_file(), (page.name, link)
         if anchor:
             assert f'id="{anchor}"' in target.read_text(encoding="utf-8"), link

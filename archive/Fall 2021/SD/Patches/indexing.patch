@@ -1,0 +1,176 @@
+--- a/A3-student-mangesh-raut/CircularShifter.java
++++ b/A3-student-mangesh-raut/CircularShifter.java
+@@ -2,7 +2,8 @@
+ 
+ 	public void shiftLines(String lines) {
+ 
+-		String[] line = lines.split(" ");
++		if (lines.isBlank()) return;
++		String[] line = lines.strip().split("\\p{javaWhitespace}+");
+ 		int word = 0;
+ 		while (word < line.length) {
+ 			String lastWord = line[line.length - 1];
+--- a/A5-student-mangesh-raut/CircularShifter.java
++++ b/A5-student-mangesh-raut/CircularShifter.java
+@@ -11,7 +11,8 @@
+ 
+ 	public List<String> shiftLines(String lines) {
+ 		List<String> rotateLine = new ArrayList<String>();
+-		String[] line = lines.split(" ");
++		if (lines.isBlank()) return rotateLine;
++		String[] line = lines.strip().split("\\p{javaWhitespace}+");
+ 		int word = 0;
+ 		while (word < line.length) {
+ 			String lastWord = line[line.length - 1];
+--- a/A6-student-mangesh-raut/CircularShifter.java
++++ b/A6-student-mangesh-raut/CircularShifter.java
+@@ -10,7 +10,8 @@
+ 
+ 	public List<String> shiftLines(String lines) {
+ 		List<String> rotateLine = new ArrayList<String>();
+-		String[] line = lines.split(" ");
++		if (lines.isBlank()) return rotateLine;
++		String[] line = lines.strip().split("\\p{javaWhitespace}+");
+ 		int word = 0;
+ 		while (word < line.length) {
+ 			String lastWord = line[line.length - 1];
+--- a/A4-student-mangesh-raut/CircularShifter.java
++++ b/A4-student-mangesh-raut/CircularShifter.java
+@@ -5,7 +5,8 @@
+ 	}
+ 
+ 	public void shiftLine(String string) {
+-		String[] line = string.split(" ");
++		if (string.isBlank()) return;
++		String[] line = string.strip().split("\\p{javaWhitespace}+");
+ 		int word = 0;
+ 		while (word < line.length) {
+ 			String lastWord = line[line.length - 1];
+--- a/A2-student-mangesh-raut/CircularShifter.java
++++ b/A2-student-mangesh-raut/CircularShifter.java
+@@ -2,7 +2,8 @@
+ 
+ 	public void shiftLines(String lines) {
+ 
+-		String[] line = lines.split(" ");
++		if (lines.isBlank()) return;
++		String[] line = lines.strip().split("\\p{javaWhitespace}+");
+ 		int word = 0;
+ 		while (word < line.length) {
+ 			String lastWord = line[line.length - 1];
+--- a/A1-student-mangesh-raut/CircularShifter.java
++++ b/A1-student-mangesh-raut/CircularShifter.java
+@@ -7,7 +7,8 @@
+ 		List<String> rotateLine = new ArrayList<String>();
+ 
+ 		for (String string : lines) {
+-			String[] line = string.split(" ");
++			if (string.isBlank()) continue;
++			String[] line = string.strip().split("\\p{javaWhitespace}+");
+ 			this.lengthShift(line, rotateLine);
+ 
+ 		}
+--- a/A3-student-mangesh-raut/Subject.java
++++ b/A3-student-mangesh-raut/Subject.java
+@@ -14,7 +14,7 @@
+ 	}
+ 
+ 	public void notifyAllObservers(Message message) {
+-		for (Observer observer : observers) {
++		for (Observer observer : new ArrayList<>(observers)) {
+ 			observer.update(message);
+ 		}
+ 	}
+--- a/A2-student-mangesh-raut/Subject.java
++++ b/A2-student-mangesh-raut/Subject.java
+@@ -14,7 +14,7 @@
+ 	}
+ 
+ 	public void notifyAllObservers(String string) {
+-		for (Observer observer : observers) {
++		for (Observer observer : new ArrayList<>(observers)) {
+ 			observer.update(string);
+ 		}
+ 	}
+--- a/final-assignment-student-mangesh-raut/Server/CircularShifter.java
++++ b/final-assignment-student-mangesh-raut/Server/CircularShifter.java
+@@ -1,61 +1,22 @@
+-import java.util.ArrayList;
+ import java.util.Arrays;
+-import java.util.LinkedList;
++import java.util.Collections;
+ import java.util.List;
+ 
+ public class CircularShifter extends Subject implements Observer {
+-	List<String> rotateLine = new ArrayList<>();
++    public void shiftLine(String line) {
++        if (line.isBlank()) return;
++        List<String> words = Arrays.asList(line.strip().split("\\p{javaWhitespace}+"));
++        String original = String.join(" ", words);
++        String current = original;
++        do {
++            notifyAllObservers(current);
++            Collections.rotate(words, 1);
++            current = String.join(" ", words);
++        } while (!current.equals(original));
++    }
+ 
+-	public void shiftLine(String line) {
+-
+-		rotateLine.add(line);
+-		List<String> lineToList = new LinkedList<>(Arrays.asList(line.split(" ")));
+-		List<String> lineToShift = new ArrayList<>(lineToList);
+-		List<String> lineShifted = this.shiftLine(lineToList);
+-		this.shiftingLines(rotateLine, lineToShift, lineShifted);
+-
+-	}
+-
+-	private void shiftingLines(List<String> lines, List<String> lineToShift, List<String> lineShifted) {
+-
+-		this.notifyAllObservers(listToString(lineToShift));
+-		while (!this.shiftingChecker(lineToShift, lineShifted)) {
+-			lines.add(this.listToString(lineShifted));
+-			this.notifyAllObservers(listToString(lineShifted));
+-			rotateLine = this.shiftLine(lineShifted);
+-		}
+-	}
+-
+-	private boolean shiftingChecker(List<String> lineToShift, List<String> lineShifted) {
+-		if (lineToShift.equals(lineShifted))
+-			return true;
+-		return false;
+-
+-	}
+-
+-	private List<String> shiftLine(List<String> lineToShift) {
+-		String last = lineToShift.get(lineToShift.size() - 1);
+-		lineToShift.add(0, last);
+-		lineToShift.remove(lineToShift.size() - 1);
+-		return lineToShift;
+-	}
+-
+-	private String listToString(List<String> lineShifted) {
+-		StringBuffer stringBuffer = new StringBuffer();
+-		for (int i = 0; i < lineShifted.size(); i++) {
+-			if (i != lineShifted.size() - 1) {
+-				stringBuffer.append(lineShifted.get(i));
+-				stringBuffer.append(" ");
+-			} else
+-				stringBuffer.append(lineShifted.get(i));
+-		}
+-		return stringBuffer.toString();
+-	}
+-
+-	@Override
+-	public void update(String string) {
+-		shiftLine(string);
+-
+-	}
+-
+-}
+\ No newline at end of file
++    @Override
++    public void update(String string) {
++        shiftLine(string);
++    }
++}

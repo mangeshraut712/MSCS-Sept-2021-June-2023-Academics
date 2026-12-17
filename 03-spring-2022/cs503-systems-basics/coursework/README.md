@@ -1,5 +1,9 @@
 # Systems Basics coursework
 
+[Original course folder](../../../archive/Spring%202022/CS%20503/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 Run `python3 -B verify.py` here or pass the full path to [verify.py](verify.py) from another directory. Use Python 3.9+, a POSIX system with `cc`, pthreads, named pipes and IPv4 loopback. The runner creates temporary files, builds fresh programs and uses a local server on an automatically assigned port. The Week 6 chat can execute commands from standard input. Use trusted input only. The test supplies fixed echo commands.
 
 ## From the reviewed Spring 2022 archive

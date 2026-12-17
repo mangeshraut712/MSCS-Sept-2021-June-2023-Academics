@@ -1,5 +1,9 @@
 # CS 530 · From greeting to bike rental
 
+[Original course folder](../../../archive/Winter%202023/CS530/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 These are runnable adaptations of the archived Winter 2023 exercises. They retain the Flask routes, catalog loop, responsive layout, SQLite methods and rental tests, including later revisions to handle competing requests. The public examples use sample names, plain browser JavaScript and a new temporary database. The original photos, vendor bundles, identifying headers and saved inventory are omitted.
 
 From this directory, install Flask in a virtual environment and start one exercise at a time.

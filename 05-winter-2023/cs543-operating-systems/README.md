@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202023/CS543/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Suggested order for the five Inferno assignments, two problem sets and assessment notes. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Suggested order for the five Inferno assignments, two problem sets and assessmen
 | Final | [Controller model and worked final topics](coursework/../exam_controller.c) |
 | Project | [A5 mirrored storage. No distinct capstone located.](coursework/A5) |
 
-Exam documents, feedback screenshots, original disk images, recording and vendor source trees stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

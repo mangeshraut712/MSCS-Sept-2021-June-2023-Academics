@@ -1,5 +1,9 @@
 # DSCI 501 · Programming work and worked practice
 
+[Original course folder](../../../archive/Winter%202022/DSCI%20501/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 These paired Python modules extract selected answer functions from four Winter 2022 notebook pairs. The [original excerpts](original/) preserve mistakes for comparison. The [corrected excerpts](corrected/) follow the later completed copies. Formatting was normalized, scalar and vector functions were given separate names, and small supporting functions were written for standalone use. Course prompts, supplied examples, notebook metadata, outputs and the message dataset are omitted.
 
 ## Run all nine checks

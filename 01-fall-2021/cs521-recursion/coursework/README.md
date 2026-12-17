@@ -1,5 +1,9 @@
 # CS 521 · Induction and recurrence equations
 
+[Original course folder](../../../archive/Fall%202021/DS/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Return to the lab](../README.md)
 
 The available Fall 2021 material covers one recitation. These worked notes and practice problems were written for independent study. No original assignments, exams or submitted project were available to verify.

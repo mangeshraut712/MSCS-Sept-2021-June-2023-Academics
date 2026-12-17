@@ -1,6 +1,6 @@
 # Course directory
 
-[Start here](README.md) · [Check exact copies](resources.sha256)
+[Original folders](archive/) · [Downloads](archive/DOWNLOADS.md) · [Comparison](archive/COMPARISON.md) · [Start here](README.md) · [Check exact copies](resources.sha256)
 
 Each weekly page has a question, a worked check and a related resource. Assessment links distinguish saved student work from later practice. The counts cover files inside each coursework folder. An exact copy matches the local version at publication, which may include earlier fixes.
 

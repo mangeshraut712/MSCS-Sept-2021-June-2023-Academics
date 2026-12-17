@@ -1,0 +1,74 @@
+GCC OK
+Building bootstrap
+Building lib9
+Building libbio
+Building libmp
+Building libsec
+Building libmath
+Building utils/iyacc
+Building limbo
+Building libinterp
+Building libkeyring
+Building libdraw
+Building libprefab
+Building libtk
+Building libmemdraw
+Building libmemlayer
+Building libdynld
+Building utils/data2c
+Building utils/ndate
+Building utils/mkext
+Building emu/Linux
+Building counter
+Building workers
+Inferno Fourth Edition (20151010) main (pid=3015) interp
+Initial Dis: "/dis/emuinit.dis"
+Host owner: "root"
+Kernel built on: 1797501810
+Build time in hours, minutes and seconds: 10:03:30
+A1_OK
+Killed
+Building A2
+Inferno Fourth Edition (20151010) main (pid=3332) interp
+Initial Dis: "/dis/emuinit.dis"
+Host owner: "root"
+Kernel built on: 1797501830
+Build time in hours, minutes and seconds: 10:03:50
+quantum 1 accepted=1
+quantum 9000 accepted=1
+quantum 0 accepted=0
+quantum -1 accepted=0
+quantum 9001 accepted=0
+quantum 3x accepted=0
+quantum 8999 accepted=1
+quantum 4294967297 accepted=0
+quantum 100 accepted=1
+workers total=1494264
+Killed
+Building A3
+Inferno Fourth Edition (20151010) main (pid=3645) interp
+Initial Dis: "/dis/emuinit.dis"
+Host owner: "root"
+Kernel built on: 1797501834
+Build time in hours, minutes and seconds: 10:03:54
+quantum 1 accepted=1
+quantum 9000 accepted=1
+quantum 0 accepted=0
+quantum -1 accepted=0
+quantum 9001 accepted=0
+quantum 3x accepted=0
+quantum 8999 accepted=1
+quantum 4294967297 accepted=0
+quantum 100 accepted=1
+workers total=1494264
+Killed
+Inferno Fourth Edition (20151010) main (pid=3655) interp
+Initial Dis: "/dis/emuinit.dis"
+Host owner: "root"
+Kernel built on: 1797501834
+Build time in hours, minutes and seconds: 10:03:54
+1
+Building native
+747ee55b65ba1ef8a51b196c8145973b50b2fcafe2e8eea45e66278756d74ea1  /tmp/ipcdisk.gz
+INFERNO-CHECK PASS
+[  263.429037] reboot: Power down

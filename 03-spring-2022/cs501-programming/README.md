@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Spring%202022/CS%20501/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Weeks 0–9 follow the archive folders. Week 1 is incomplete. Week 10 is synthesis. The questions and worked checks are independent study material.
@@ -31,7 +33,7 @@ Weeks 0–9 follow the archive folders. Week 1 is incomplete. Week 10 is synthes
 | Project | [Powers, hotel booking and carwash workflows](coursework/project1) |
 | Project 2 | [Carwash service](coursework/project2/) |
 
-Original identifying examples, instructor worksheets, office lock files and unverified service implementations stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

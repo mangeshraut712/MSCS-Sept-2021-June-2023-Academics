@@ -4,19 +4,25 @@
 
 Master of Science in Computer Science · [Mangesh Raut](https://github.com/mangeshraut712)
 
+## [Browse the original academic folders](archive/)
+
+[Course-by-course comparison](archive/COMPARISON.md) · [Download datasets, video and emulator images](archive/DOWNLOADS.md)
+
+The archive follows the six local quarters and 17 course folders. It includes historical assignments, handouts, notebooks, exam documents and course projects. Download the companion ZIPs to restore the large inputs. Start with the study guides below for corrected examples and tests.
+
 I put these labs together to share what I learned during my MSCS. Each one starts with a question you can test. Why can four extra calls save 22 rounds of communication? Why can a dashboard show a decline when a region simply missed a report? How can two different reviews give a model exactly the same input?
 
 This independent study collection covers **six quarters, 16 distinct courses and 17 labs**. CS 521 appears twice because I worked on different topics in Fall 2021 and Summer 2022. The examples combine adapted coursework and new teaching examples. Some use smaller, fictional inputs so you can reproduce the idea without university accounts, private records or large downloads.
 
 ## [Browse all assignments, weekly exercises and projects](COURSES.md)
 
-The coursework folders contain **512 files**, including **350 exact local copies**. Each of the 17 course folders has a **Week 0–10 guide** with worked checks, a **coursework** folder and a file inventory. Start with a saved solution, compare a revision, then run the checks. The 187 weekly exercises are study prompts. Where the archive is incomplete, the guide marks suggested timing, missing assessments and later practice.
+The study edition’s coursework folders contain **512 files**, including **350 exact local copies**. Each of the 17 course folders has a **Week 0–10 guide** with worked checks, a **coursework** folder and a file inventory. Start with a saved solution, compare a revision, then run the checks. The 187 weekly exercises are study prompts. Where the archive is incomplete, the guide marks suggested timing, missing assessments and later practice.
 
 - Compare [original and revised SQL](05-winter-2023/cs500-databases/coursework/) against the same shop records.
 - Follow [Java from Week 0 to the final](03-spring-2022/cs501-programming/) or inspect the [Inferno assignments](05-winter-2023/cs543-operating-systems/coursework/).
 - Explore eight companion notebooks in [Quantitative Foundations](02-winter-2022/dsci501-quantitative-foundations/coursework/) and [Data Analysis](04-summer-2022/dsci521-data-analysis/coursework/).
 
-[Checksums](resources.sha256) identify files that match the local archive byte for byte. Some had already been corrected. Other public files include extracts, anonymized versions and new exercises. Each guide describes what remains local.
+[Checksums](resources.sha256) identify files that match the local archive byte for byte. Some had already been corrected. Other public files include extracts, anonymized versions and new exercises. Each course links to its archive.
 
 ## Start in five minutes
 
@@ -117,6 +123,6 @@ To compare the exact copies with the published hashes, run `shasum -a 256 -c res
 
 This is a personal learning resource. Drexel University does not maintain this repository. The course names are reference points for the topics I studied. Consult the [Drexel University Catalog](https://catalog.drexel.edu/) for university course descriptions.
 
-Instructor handouts, exam papers, grades, submission archives, résumés, private recordings and restricted datasets stay out of the public edition. If you are taking a related course, follow its collaboration rules and write your own solutions.
+The archive includes materials from other contributors. Retain their notices and respect their terms. If you are taking a related course, follow its collaboration rules and write your own solutions.
 
 My code and notes are free to use, adapt and share under the [MIT License](LICENSE). Contributions are welcome. See [how to contribute](CONTRIBUTING.md).

@@ -1,0 +1,49 @@
+<!-- Mangesh Raut, student@example.org
+CS530: DUI, Assignment [2] -->
+
+{% extends 'base.html' %}
+{% set active = "RentBikes" %}
+
+{% block header %}
+<script src="/static/js/rentView.js"></script>
+{% endblock %}
+
+{% block title %}
+Rent a Bike
+{% endblock %}
+
+{% block content %}
+
+<h1>Rent a Bike</h1>
+
+<p>
+    Choose Rent or Return to change the available count by one.
+</p>
+<table class="table">
+    <thead><tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr></thead>
+
+<tbody id="table" class="tables">
+    </tbody>
+</table>
+<section aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Demo controls</h2>
+    <p>Resetting restores three units of every model.</p>
+    <button type="button" class="btn btn-danger" id="Reset">Reset all demo bikes</button>
+</section>
+
+<!-- Script to load table body -->
+<script>
+
+    $(() => {
+        const rentViewer = new rentView();
+        rentViewer.load();
+    });
+
+</script>
+
+{% endblock %}

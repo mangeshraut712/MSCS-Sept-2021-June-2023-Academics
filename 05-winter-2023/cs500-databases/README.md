@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202023/CS500/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence based on the three local assignments. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence based on the three local assignments. The questions and worked ch
 | Final | [Transaction schedule review](coursework/practice.md) |
 | Project | [University database extension for practice](coursework/university_example.sql) |
 
-Instructor keys, prompts, third-party fixture data and identifying records stay local. No separate original exams or project were located.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INFO 648 · Critical brief and standards review</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1f3;color:#122c38;font:17px/1.55 Georgia,serif;margin:0}article{background:white;margin:1rem auto;padding:clamp(1rem,5vw,3rem);max-width:44rem}small,h1,h2{font-family:system-ui,sans-serif}small{color:#17685c;font-weight:bold}h1{font-size:1.75em;line-height:1.15}h2{font-size:1.05em;color:#17685c}a{color:#075a79}aside{background:#eff8f6;padding:1em;border-left:3px solid #17685c}
+@page{size:letter;margin:0.9in}
+@media print{body{background:white;font-size:12pt;line-height:1.55}article{max-width:none;padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
+</style>
+<article>
+<small>INFO 648 · Reconstructed briefing paper · 1 of 2</small>
+<h1>What does a patient record measure?</h1>
+<p>Boland, Elhadad and Pratt’s <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8757304/">2022 JAMIA article on sex and gender in health informatics</a> introduces a collection of research on how investigators define problems, choose methods and design tools. Its practical value lies in the question it raises before an analyst opens a dataset. What did the person who entered each field understand it to mean?</p>
+<h2>Why the question matters</h2>
+<p>Imagine two hospitals pooling records for a study of access to care. One registration form asks for a value copied from insurance records. The other asks how patients describe themselves. Both systems export a column called “gender.” A data warehouse can combine the columns without a single technical error. The resulting comparison still mixes two different measurements. A difference between sites might reflect registration practices.</p>
+<p>The article’s discussion of maternal health gives this concern a wider context. The authors describe studies examining race and social determinants alongside maternal outcomes. A demographic field alone cannot tell us whether transportation, referral practices or access to follow-up differed across groups. Those possibilities require their own evidence.</p>
+<aside><strong>Decision for the analyst.</strong> Before pooling records, obtain each question as displayed to patients, identify who supplied the answer and document how each system represents a skipped question.</aside>
+</article>
+<article>
+<small>INFO 648 · Reconstructed briefing paper · 2 of 2</small>
+<h1>Test the comparison before trusting it</h1>
+<h2>Strength and limitation</h2>
+<p>The editorial connects decisions made by researchers with those made by software designers. That is useful because the range of answers permitted by a form constrains later analysis. Its breadth also limits what a reader can conclude. The examples summarize different studies, populations and outcomes. They cannot establish how much a redesigned form would change access to care in a particular hospital.</p>
+<h2>A proposed audit</h2>
+<p>For the two hypothetical hospitals, retain each source field and create a dictionary of its meaning and effective dates. Separate a declined answer from a question that was never shown. Ask registration staff and patient representatives to review the dictionary. If the fields measure different concepts, publish separate site summaries and explain why a pooled estimate would be ambiguous.</p>
+<p>Suppose 80 of 100 eligible patients completed follow-up, and only 60 patients answered a demographic question. A comparison restricted to those 60 excludes 40 people. Without an additional cross-tabulation, anywhere from 40 to 60 respondents could have completed follow-up. That leaves the respondent completion rate between 67% and 100%. The overall rate of 80% does little to resolve this uncertainty.</p>
+<p>I would request that cross-tabulation before recommending changes to the referral workflow. The first deliverable should be a defensible description of who the analysis covers.</p>
+<p><strong>Source.</strong> Boland MR, Elhadad N, Pratt W. <a href="https://pubmed.ncbi.nlm.nih.gov/35024858/">Informatics for sex- and gender-related health</a>. JAMIA. 2022, 29(2), 225–229. The hospital example and numbers are hypothetical.</p>
+</article>
+<article>
+<small>INFO 648 · Reconstructed standards report · 1 of 1</small>
+<h1>What CPT carries between systems</h1>
+<p>Current Procedural Terminology (CPT) gives clinicians, coders, payers and analysts a shared vocabulary for describing services and procedures. The American Medical Association publishes the code set. Its CPT Editorial Panel reviews proposals to add, revise and retire entries. The <a href="https://www.ama-assn.org/practice-management/cpt/cpt-code-set-basics-and-resources">AMA overview</a> describes how updates are evaluated.</p>
+<h2>Example workflow</h2>
+<aside>Clinician documents a service → coder checks the applicable description → billing system sends the code and service date → recipient checks the version and processes the record.</aside>
+<p>Consider two clinics that call a visit “review.” One uses that word for an office visit and the other for an internal chart check. Mapping every occurrence to one code would erase the distinction. A coder needs the documented service and the full description. A shared label alone cannot establish that two visits were equivalent.</p>
+<h2>Where exchange can fail</h2>
+<p>Structured codes make grouping easier than searching local free text. The cost is maintaining mappings as descriptions change. I would retain the original code, service date and applicable release in each imported record. At each update, a small test file should contain an unchanged entry, a retired entry on either side of its retirement date and an unknown value. The system should preserve historical meaning and route unresolved cases to review.</p>
+<p>To evaluate the exchange, reconcile the number of records sent and received, then audit a sample against the underlying documentation. Report unmatched codes separately from codes that arrived intact but described the wrong service. Each failure requires a different correction.</p>
+<p><small>Archive review supplement. The linked AMA resource is a current reference. The example is fictional and gives no billing instruction.</small></p>
+</article></html>

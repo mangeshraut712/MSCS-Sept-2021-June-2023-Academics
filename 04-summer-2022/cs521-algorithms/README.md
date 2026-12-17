@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Summer%202022/CS521/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Study sequence based on four homework sets and the final. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Study sequence based on four homework sets and the final. The questions and work
 | Final | [Final topic review and student work](coursework/final.md) |
 | Project | [Implementation exercises. No separate project identified.](coursework/review.md) |
 
-Handouts with instructor questions and third-party listings stay local. The first two homework solutions are later study notes.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

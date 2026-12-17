@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Winter%202022/CS%20502/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 HW3–10 follow the local numbering. Weeks 0–2 are preparation. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ HW3–10 follow the local numbering. Weeks 0–2 are preparation. The questions 
 | Final | [Tree, queue and heap practice](coursework/practice) |
 | Project | [Sorting and Josephus comparison. No standalone project located.](coursework/improved/hw7) |
 
-Instructor starter code, papers and spreadsheet metadata stay local. HW1–2 and exam papers were absent.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

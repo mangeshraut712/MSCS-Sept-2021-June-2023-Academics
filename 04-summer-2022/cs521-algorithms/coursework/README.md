@@ -1,5 +1,9 @@
 # CS 521 · Summer 2022 coursework
 
+[Original course folder](../../../archive/Summer%202022/CS521/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course guide](../README.md) · [Worked review](review.md) · [Verification code](verify.py)
 
 A preorder walk visits each node once. Reconstructing a tree from that walk can take quadratic time if each recursive call searches for the next split. Start with the [original argument](hw3.md), then follow the [linear reconstruction](review.md#homework-3) on a decreasing sequence.

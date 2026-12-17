@@ -1,5 +1,9 @@
 # DSCI 521 · Worked code and interpretation
 
+[Original course folder](../../../archive/Summer%202022/DSCI521/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course overview](../README.md) · [Runnable examples](verify.py) · [Exam practice](practice.py) · [Emotion project](emotion.py)
 
 These excerpts come from the Summer 2022 assignment notebooks and their later corrected working copies. Each module identifies its zero-based source cells. Modules 1A and 1B use the assignment copies, 4B uses the training-only vocabulary revision, and the others use the completed copies. Formatting and function boundaries have changed. The examples supply small in-memory inputs and omit the course prompts, original records and team deliverables.

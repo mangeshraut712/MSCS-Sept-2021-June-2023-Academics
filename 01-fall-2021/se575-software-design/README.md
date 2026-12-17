@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Fall%202021/SD/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Suggested order using the eight numbered assignments. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Suggested order using the eight numbered assignments. The questions and worked c
 | Final | [Final client and server assignment](coursework/final) |
 | Project | [Photo handling study alongside the indexing and calculator programs](coursework/project) |
 
-Separate project checkouts, private database rows, images and third-party binaries stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

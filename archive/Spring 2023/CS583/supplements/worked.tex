@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,graphicx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[2]{\small\textnormal{CS 583 \quad / \quad #1 \hfill Independent reconstruction}\par
+\hrule\vspace{10pt}{\Large\bfseries #2}\par\normalsize}
+\newcommand{\sample}[3]{\includegraphics[width=.46\linewidth,height=1.62in,keepaspectratio]{sample#1-#2-#3.png}}
+\newcommand{\examples}[1]{
+\newpage\heading{Homework 4}{Sampling and seam removal on image #1}
+\begin{center}
+\includegraphics[height=1.65in]{original#1.png}\\
+Original image #1\par
+\begin{tabular}{cc}
+Nearest neighbor & Bilinear interpolation \\
+\sample{#1}{550}{0}&\sample{#1}{550}{1}\\
+\multicolumn{2}{c}{$550\times350$ pixels}\\[4pt]
+\sample{#1}{350}{0}&\sample{#1}{350}{1}\\
+\multicolumn{2}{c}{$350\times300$ pixels}\\[5pt]
+\includegraphics[width=.41\linewidth]{energy#1.png}&
+\includegraphics[width=.41\linewidth]{path#1.png}\\
+Energy magnitude & Minimum seam in red
+\end{tabular}
+\end{center}}
+\begin{document}
+\heading{Homework 4}{Retargeting a color image}
+These worked answers supplement the Spring 2023 prompts. The examples on the next two pages use the original inputs and the assignment's one-based coordinates.
+\subsection*{Sampling}
+At $(2.7,3.1)$ the nearest sample is $I(3,3)=5$. Across the upper row, the interpolated value is $0.3(3)+0.7(5)=4.4$. Across the lower row both values are 4. Bilinear interpolation therefore gives $0.9(4.4)+0.1(4)=4.36$.
+For the Octave color examples, map each output position to $(x'w/w',y'h/h')$, clamp coordinates below one and sample each channel separately.
+\subsection*{Minimum vertical seam}
+Add the smallest cumulative cost directly above or one column to either side to each current energy, omitting neighbors outside the image. Backtracking from the bottom minimum yields
+\[
+C=\begin{bmatrix}
+2&3&4&5&1\\3&2&5&3&2\\6&5&7&3&4\\9&9&7&7&9\\13&12&9&7&9\\14&12&10&7&10
+\end{bmatrix},\qquad
+\mathrm{columns}= (5,5,4,3,4,4),\quad C_{6,4}=7.
+\]
+\subsection*{One-pixel Poisson blend}
+In left, right, up, down order, the source center is 3 and its neighbors are $(4,5,0,4)$. Add the center-minus-neighbor differences to the target neighbors $(1,5,5,3)$ to obtain the desired center values.
+\[
+A=(1,1,1,1)^T,\quad t=[u],\quad b=(0,3,8,2)^T.
+\]
+The horizontal terms are $u^2+(u-3)^2$ and the vertical terms are $(u-8)^2+(u-2)^2$. Their sum is $\|At-b\|^2$. The normal equation gives $4u=13$, so the pixel value is $3.25$.
+\subsection*{Results on both photographs}
+Smooth Pillow grayscale values with a separable five-tap Gaussian ($\sigma=1$), then compute Sobel magnitude with zero padding. Square-root scaling and a five-pixel red stroke improve visibility in the figures. Each removal uses one pixel per row.
+\begin{center}
+\begin{tabular}{lrrrr}
+Image & Original size & First to last column & Seam cost & Video frames\\\hline
+1 & $1600\times900$ & $1036\to1104$ & 6546.74 & 1599\\
+2 & $926\times617$ & $44\to32$ & 12947.28 & 925
+\end{tabular}
+\end{center}
+The separate Octave exports show each seam before removal until one column remains.
+\examples{1}
+\examples{2}
+\newpage
+\heading{Homework 5}{Clustering and car classification}
+\subsection*{Two intensity clusters}
+Starting with centers $(1,2)$, the first nearest-center assignment is
+$\left[\begin{smallmatrix}1&2&1\\1&1&2\end{smallmatrix}\right]$.
+The means become $(0.5,2.5)$. The second pass leaves both the assignments and means unchanged.
+\subsection*{Graph partition}
+Number pixels down columns. For distinct pixels set $W_{ij}=e^{-k_{ij}}$, where $k$ sums squared differences in position and intensity. Set $W_{ii}=0$ and reflect the upper triangle by symmetry.
+\[
+k=\begin{bmatrix}
+-&2&2&2&5&9\\&-&6&2&5&13\\&&-&2&5&3\\&&&-&3&5\\&&&&-&10\\&&&&&-
+\end{bmatrix},\quad
+D=\mathrm{diag}\begin{pmatrix}0.412867\\0.279890\\0.329674\\0.462531\\0.070046\\0.056696\end{pmatrix}.
+\]
+The second eigenvalue of $D-W$ is $0.055785$. Its unit eigenvector, up to sign, is
+\[
+(-0.09663,-0.14447,0.03195,-0.11792,-0.50780,0.83487)^T.
+\]
+Splitting by sign groups $\{3,6\}$ against $\{1,2,4,5\}$. Enumerating all 31 nontrivial cuts up to complementation gives a smaller cut isolating pixel 6 with weight $0.056696$.
+\subsection*{Five-neighbor classification}
+Shuffle the sorted crops with NumPy's default generator seeded at zero. Train on 700 and validate on the same remaining 350 for both methods. Each descriptor counts 4000 pixels, so ranking by increasing $L_1$ distance is equivalent to decreasing histogram intersection. The gradient descriptor uses eight orientation bins for each of ten cells.
+\begin{center}
+\newcommand{\crop}[2]{\includegraphics[width=1.30in]{crop#1-#2.png}}
+\begin{tabular}{cccc}
+Correct car & Missed car & False alarm & Correct non-car\\\hline
+\multicolumn{4}{c}{\textbf{Grayscale histogram} \quad 201/350 correct (57.43\%)}\\[4pt]
+\crop{0}{1}&\crop{0}{2}&\crop{0}{3}&\crop{0}{4}\\
+133&56&93&68\\[10pt]
+\multicolumn{4}{c}{\textbf{Gradient histograms} \quad 323/350 correct (92.29\%)}\\[4pt]
+\crop{1}{1}&\crop{1}{2}&\crop{1}{3}&\crop{1}{4}\\
+188&1&26&135
+\end{tabular}
+\end{center}
+Each image is the first example in its category. Counts cover the entire validation set. MATLAB and Octave can choose different holdouts for the same seed.
+\end{document}

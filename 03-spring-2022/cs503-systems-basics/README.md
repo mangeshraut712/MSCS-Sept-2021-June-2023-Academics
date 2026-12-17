@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Spring%202022/CS%20503/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Weeks 2–9 follow the local folders. The remaining pages are preparation and review. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Weeks 2–9 follow the local folders. The remaining pages are preparation and re
 | Final | [Threaded summation and final review](coursework/Final) |
 | Project | [Named pipes, shells, local chat and threaded file counting](coursework/Week9) |
 
-Reference implementations, original marked documents, personal paths and external simulators stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

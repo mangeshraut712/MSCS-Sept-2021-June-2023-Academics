@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Fall%202021/CO-OP/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Sequence based on the Fall schedule. Week 0 is preparation. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Sequence based on the Fall schedule. Week 0 is preparation. The questions and wo
 | Final | [Professional profile review. No scheduled final](coursework/profile.md) |
 | Project | [Application portfolio with a letter, introduction and interview practice](coursework/application.md) |
 
-Personal résumé, contact information, private profile draft and syllabus stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

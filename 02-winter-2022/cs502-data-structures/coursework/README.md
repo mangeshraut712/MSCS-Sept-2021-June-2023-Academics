@@ -1,5 +1,9 @@
 # CS 502 · Winter 2022 coursework
 
+[Original course folder](../../../archive/Winter%202022/CS%20502/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course overview](../README.md) · [Worked practice](practice/README.md) · [Test runner](verify.py)
 
 Run `python3 -B verify.py` here with Python 3 and JDK 17 or later. You can also pass the full path to the script from anywhere. Java classes build in a temporary directory. Keep the overview's separate Josephus demo out of this compilation. Both programs use the same class name.

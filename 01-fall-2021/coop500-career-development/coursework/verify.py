@@ -1,6 +1,7 @@
 """Check the public practice materials offline using only the standard library."""
 from pathlib import Path
 import re
+from urllib.parse import unquote
 import subprocess
 import sys
 
@@ -21,7 +22,7 @@ def main():
                  "interview.md", "profile.md"):
         contents = (HERE / name).read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)]+)\)", contents):
-            if not (HERE / target).is_file():
+            if not (HERE / unquote(target)).is_file():
                 raise ValueError(f"Broken link in {name}: {target}")
 
     rows = (HERE / "interview.md").read_text(encoding="utf-8").splitlines()

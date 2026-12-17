@@ -1,5 +1,9 @@
 # CS 500 · Winter 2023
 
+[Original course folder](../../../archive/Winter%202023/CS500/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 ## Run the checks
 
 Run `python3 -B verify.py` here or pass its full path from any directory. Use a non-root account on macOS or Linux with Python 3 and PostgreSQL server tools (`initdb`, `pg_ctl`, `psql`) on PATH. The script starts a private socket-only cluster in a temporary directory and removes it afterwards. Run `python3 -B check_schedules.py` for A3 alone with just Python.

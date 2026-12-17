@@ -4,6 +4,8 @@
 
 [Coursework and setup](coursework/README.md) · [File inventory](FILES.md) · [All courses](../../COURSES.md)
 
+[Original course folder](../../archive/Summer%202022/DSCI521/) · [Datasets and recordings](../../archive/DOWNLOADS.md) · [Comparison](../../archive/COMPARISON.md)
+
 ## Weekly guide
 
 Suggested sequence using the eleven assignment modules. The questions and worked checks are independent study material.
@@ -30,7 +32,7 @@ Suggested sequence using the eleven assignment modules. The questions and worked
 | Final | [Feature evaluation practice](coursework/practice.py) |
 | Project | [Emotion classification and grouped holdout study](coursework/emotion.py) |
 
-Original instructor cells, team artifacts, full text corpora, datasets and another team’s example stay local.
+The table describes the study edition. See the original course folder above for archived documents and additional files.
 
 Run the extended checks from the repository root after [setup](../../README.md#run-the-coursework).
 

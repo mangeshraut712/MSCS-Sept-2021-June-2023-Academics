@@ -1,5 +1,9 @@
 # CS 583 · Computer vision coursework
 
+[Original course folder](../../../archive/Spring%202023/CS583/) · [Large files](../../../archive/DOWNLOADS.md)
+
+Scope notes below refer to this study edition. The separate archive adds original files and downloads.
+
 [Course overview](../README.md) · [Six worked practice problems](Guides/ASSESSMENTS.md) · [Public test runner](verify.py)
 
 The assignment folders preserve the MATLAB source from the working archive, including later corrections. The Python checks and follow-up experiments are separate from the original submissions. The public runner generates every image locally.
