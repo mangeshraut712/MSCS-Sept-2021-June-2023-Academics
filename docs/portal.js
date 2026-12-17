@@ -1,6 +1,11 @@
 const { courses, downloads, repo } = catalog;
 const main = document.querySelector("main");
 const icons = {
+  sort: "M4 5H20M4 12H15M4 19H10",
+  down: "M6 9L12 15L18 9",
+  left: "M15 5L8 12L15 19",
+  right: "M9 5L16 12L9 19",
+  sidebar: "M3 4H21V20H3ZM10 4V20M6 8H7M6 12H7",
   courses: "M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21",
   saved: "M6 3H18V21L12 17L6 21Z",
   downloads: "M12 3V15M7 10L12 15L17 10M3 15V21H21V15",
@@ -51,110 +56,73 @@ function matchesWeek(w) {
 let page = "courses",
   term = "All quarters",
   query = "";
-const colors = [
-  "123864 1365a7",
-  "095356 12857c",
-  "412e77 7756ae",
-  "863e24 c36537",
-  "184576 3478a7",
-  "175550 138276",
-  "5d305e a34d80",
-  "2e405d 5e799c",
+const terms = [...new Set(courses.map((c) => c.term))];
+const byTerm = (t) => courses.filter((c) => c.term === t);
+const covers = [0, 3, 2, 1, 4, 5, 7, 6, 9, 8, 10, 11, 7, 12, 13, 14, 15];
+const palettes = [
+  "39 149 255",
+  "156 104 246",
+  "253 148 43",
+  "23 184 148",
+  "249 96 137",
+  "69 112 245",
 ];
-const path = (d) => `<path d="${d}"/>`;
-const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
-const node = (x, y, r = 5) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--base)" stroke-width="1.6"/>`;
-function diagram(id) {
-  const tree =
-    path("M65 18L33 53 14 93M33 53L51 93M65 18L99 53 81 93M99 53L118 93") +
-    [
-      [65, 18],
-      [33, 53],
-      [99, 53],
-      [14, 93],
-      [51, 93],
-      [81, 93],
-      [118, 93],
-    ]
-      .map(([x, y]) => node(x, y, 9))
-      .join("");
-  const network = [
-    [14, 31],
-    [14, 80],
-    [66, 12],
-    [66, 42],
-    [66, 72],
-    [66, 102],
-    [119, 30],
-    [119, 82],
-  ];
-  const art = [
-    network
-      .slice(2, 6)
-      .map(([x, y]) => path(`M14 31L66 ${y}L119 30M14 80L66 ${y}L119 82`))
-      .join("") + network.map(([x, y]) => node(x, y, 6)).join(""),
-    path(
-      "M16 36H116V96H16ZM49 36V24Q49 19 54 19H78Q83 19 83 24V36M16 37V57L57 66M116 37V57L75 66M57 60H75V73H57ZM23 90H109M23 43H109",
-    ),
-    tree,
-    repeat(3, (i) => path(`M66 ${10 + i * 24}l52 23-52 23-52-23z`)),
-    path("M28 34H103V80H28ZM47 26V88M66 26V88M85 26V88M19 49H112M19 65H112") +
-      node(28, 34) +
-      node(103, 80),
-    path(
-      "M40 12H92V39H40ZM66 39V58M27 69V58H105V69M4 69H50V97H4ZM82 69H128V97H82ZM40 23H92M4 80H50M82 80H128",
-    ),
-    path("M20 12V97H122M20 91C58 91 67 11 119 11M20 17L116 89M66 92V51H20") +
-      node(66, 51),
-    path(
-      "M14 19H119V85H14ZM14 35H119M26 48H52V72H26ZM65 47H104M65 56H93M76 66L84 106L94 94L111 92Z",
-    ),
-    path("M44 29L12 56L44 84M89 29L121 56L89 84M78 15L54 99"),
-    path("M32 22H101V91H32ZM44 34H89V79H44Z") +
-      repeat(6, (i) =>
-        path(`M${40 + 10 * i} 11v11m0 69v11M20 ${32 + i * 10}h12m69 0h12`),
-      ),
-    path("M8 61H38L49 38L64 87L81 20L94 61H125M16 97H117M16 14H55"),
-    tree,
-    repeat(5, (i) =>
-      path(`M${16 + 21 * i} 96v-${[30, 50, 38, 65, 78][i]}h12V96Z`),
-    ) + path("M8 96H126"),
-    '<ellipse cx="66" cy="25" rx="45" ry="15"/>' +
-      path(
-        "M21 25V86C21 106 111 106 111 86V25M21 45C21 65 111 65 111 45M21 65C21 85 111 85 111 65",
-      ),
-    path(
-      "M12 16H120V94H12ZM12 32H120M42 32V94M52 45H108V66H52ZM52 76H92M52 84H80",
-    ) +
-      node(21, 24, 2) +
-      node(30, 24, 2),
-    path("M14 19H119V94H14ZM14 35H119M29 49L45 62L29 75M53 76H76"),
-    path(
-      "M9 42V16H35M96 16H122V42M122 71V97H96M35 97H9V71M12 56Q65 -6 119 56Q65 118 12 56Z",
-    ) +
-      node(65, 56, 19) +
-      node(65, 56, 7),
-  ];
-  return art[id];
+const album = [
+  [0, 2, 1],
+  [4, 7, 5],
+  [11, 10, 9],
+  [2, 11, 7],
+  [12, 14, 13],
+  [15, 1, 4],
+];
+const scroller = document.querySelector("#scroll");
+const workspace = document.querySelector("#window");
+const restore = document.querySelector("#restore");
+let order = "chronological";
+const termId = (t) => t.toLowerCase().replace(" ", "-");
+const color = (i) => "--tone:" + palettes[i % 6];
+const art = (i) =>
+  `--x:${((i % 4) * 100) / 3}%;--y:${(Math.floor(i / 4) * 100) / 3}%`;
+const total = (c) => c.study.length + c.originals.length;
+const countGroup = (n, unit) =>
+  n.toLocaleString("en-US") + " " + unit + (n === 1 ? "" : "s");
+function folder(title, caption, images, i) {
+  return `<span class="folio" style="${color(i)}">
+ <span class="case" aria-hidden="true">
+ <span class="sleeve"></span>
+ ${images.map((id, index) => `<span class="print cover p${index}" style="${art(id)}"></span>`).join("")}
+ </span>
+ <span class="pocket"><strong>${esc(title)}</strong><span class="caption">${esc(caption)}</span><span aria-hidden="true" class="reveal">Open folder ${icon("arrow", 14)}</span></span></span>`;
 }
-function banner(c) {
+function quarter(t) {
+  const group = byTerm(t),
+    i = terms.indexOf(t);
+  return `<a class="tile quarter" href="#quarter/${termId(t)}" aria-label="Open ${t}, ${countGroup(group.length, "course")}">${folder(
+    t,
+    countGroup(group.length, "course") +
+      " · " +
+      countGroup(
+        group.reduce((sum, c) => sum + total(c), 0),
+        "file",
+      ),
+    album[i],
+    i,
+  )}</a>`;
+}
+function courseRow(c, tiles) {
   const i = courses.indexOf(c),
-    [base, glow] = colors[i % colors.length].split(" ");
-  return `<div class="banner" style="--base:#${base};--glow:#${glow}">
- <svg aria-hidden="true" class="art" viewBox="0 0 360 126" preserveAspectRatio="xMaxYMid meet">
- <defs><pattern id="dots${i}" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="white" opacity=".26"/></pattern></defs>
- <rect x="150" width="230" height="126" fill="url(#dots${i})"/>
- <g fill="none" stroke="white" opacity=".14" stroke-width=".7">${repeat(12, (j) => path(`M${80 + 8 * j} 136Q${220 + j * 4} ${63 - j * 4} 370 ${108 - j * 3}`))}</g>
- <g transform="translate(194 9) scale(.96)" stroke="white" opacity=".89" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${diagram(i)}</g></svg>
- <b>${c.code}</b><span>${c.term}</span></div>`;
+    count = completion(c),
+    cover = covers[i];
+  const button = `<button class="save" data-save="${c.id}" title="${saved.has(c.id) ? "Remove bookmark" : "Save course"}" aria-label="Save ${c.code}, ${c.term}" aria-pressed="${saved.has(c.id)}">${icon("saved", 17)}</button>`;
+  const progress = count ? count + " / 11 weeks" : countGroup(total(c), "file");
+  const peers = album[terms.indexOf(c.term)].filter((x) => x !== cover);
+  if (tiles)
+    return `<article class="card course-tile"><a class="tile" href="#course/${c.id}">${folder(c.code, progress, [cover, ...peers.slice(0, 2)], i)}
+ <span class="course-name">${esc(c.title)}<small>${c.term}</small></span></a>${button}</article>`;
+  return `<article class="card course-row"><a href="#course/${c.id}"><span class="cover thumb" style="${art(cover)}"></span><span class="row-name">${esc(c.title)}<small>${c.code}</small></span><span class="term-label" style="${color(terms.indexOf(c.term))}">${c.term}</span><span class="qty">${progress}</span></a>${button}</article>`;
 }
-function card(c) {
-  const marked = saved.has(c.id),
-    count = completion(c);
-  return `<article class="card"><a href="#course/${c.id}">${banner(c)}<div class="cardbody"><h2>${esc(c.title)}</h2>
- <div class="meta"><span class="tag">${icon("calendar", 16)} ${count ? count + " of " + c.weeks.length + " done" : "Weeks 0–10"}</span><span class="open">Open course ${icon("arrow", 16)}</span></div></div></a>
- <button class="save" data-save="${c.id}" aria-label="Save ${c.code}, ${c.term}" aria-pressed="${marked}">${icon("saved", 21)}</button></article>`;
+function switcher() {
+  return `<div class="switch">${["grid", "list"].map((v) => `<button data-view="${v}" aria-label="${v} view" title="${v === "grid" ? "Folder" : "List"} view">${icon(v, 17)}</button>`).join("")}</div>`;
 }
 function results() {
   const normalize = (s) => s.toLowerCase().replace(/\s/g, "");
@@ -165,30 +133,123 @@ function results() {
       (normalize(c.code + c.title + c.term).includes(normalize(query)) ||
         c.weeks.some(matchesWeek)),
   );
+  if (order === "recent") items.reverse();
+  if (order === "name") items.sort((a, b) => a.title.localeCompare(b.title));
+  if (order === "size") items.sort((a, b) => total(b) - total(a));
+  const overview =
+    page === "courses" &&
+    term === "All quarters" &&
+    !query.trim() &&
+    view === "grid";
   const grid = document.querySelector("#cards");
-  grid.className = view;
-  grid.innerHTML =
-    items.map(card).join("") ||
-    `<div class="panel"><h2>${page === "saved" && !saved.size ? "No saved courses yet" : "No matching courses"}</h2><p class="sub">${page === "saved" && !saved.size ? "Use the bookmark on a course to save it here." : "Try a different course name or quarter."}</p><div class="links"><a href="#courses" id="reset">Show all courses</a></div></div>`;
-  document
-    .querySelectorAll("[data-term]")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.term === term));
+  const tiles = !overview && view === "grid";
+  let groups = terms.slice();
+  if (order === "recent") groups.reverse();
+  if (order === "name") groups.sort();
+  if (order === "size")
+    groups.sort(
+      (a, b) =>
+        byTerm(b).reduce((s, c) => s + total(c), 0) -
+        byTerm(a).reduce((s, c) => s + total(c), 0),
+    );
+  document.querySelector("#albums").innerHTML = overview
+    ? `<div class="folders">${groups.map(quarter).join("")}</div><div class="head2"><h2>All courses</h2><span class="badge">${items.length}</span></div>`
+    : "";
+  const title =
+    page === "saved"
+      ? "Saved courses"
+      : query.trim()
+        ? "Search results"
+        : term === "All quarters"
+          ? overview
+            ? "All quarters"
+            : "All courses"
+          : term;
+  document.querySelector("h1").innerHTML =
+    esc(title) +
+    `<span class="badge">${overview ? terms.length : items.length}</span>`;
+  document.querySelector("#context").textContent =
+    page === "saved"
+      ? "Bookmarks saved on this device"
+      : overview
+        ? "17 courses  ·  MS in Computer Science  ·  2021–2023"
+        : query.trim()
+          ? term
+          : term === "All quarters"
+            ? "Drexel University · 2021–2023"
+            : countGroup(
+                items.reduce((s, c) => s + total(c), 0),
+                "file",
+              ) + " · Weeks 0–10";
+  grid.className = tiles ? "folders" : "rows";
+  grid.innerHTML = items.length
+    ? (tiles
+        ? ""
+        : '<div class="column-head"><span>Course name</span><span>Quarter</span><span>Contents</span></div>') +
+      items.map((c) => courseRow(c, tiles)).join("")
+    : `<div class="empty">${icon(page === "saved" ? "saved" : "search", 32)}<h2>${page === "saved" && !saved.size ? "No saved courses yet" : "No matching courses"}</h2><p>${page === "saved" && !saved.size ? "Select the bookmark beside a course to save it here." : "Try a different course name or quarter."}</p><a href="#courses" id="reset">Show all courses</a></div>`;
   document
     .querySelectorAll("[data-view]")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+  document.title = title + " · MSCS Learn";
 }
 function listing() {
-  main.innerHTML = `<div class="row"><div><h1>${page === "saved" ? "Saved courses" : "Course catalog"}</h1>
- <p class="sub">${page === "saved" ? "Bookmarks are stored in this browser." : "Drexel University · MS in Computer Science · 2021&NoBreak;–&NoBreak;2023"}</p></div>
- <div class="toolbar"><label class="search">${icon("search", 20)}<input type="search" placeholder="Search courses or topics" aria-label="Search courses or topics" value="${esc(query)}"></label>
- <div class="switch">${["grid", "list"].map((v) => `<button data-view="${v}" aria-label="${v} view">${icon(v)}</button>`).join("")}</div></div></div>
- <div class="filters">${["All quarters", ...new Set(courses.map((c) => c.term))].map((t) => `<button data-term="${t}">${t}</button>`).join("")}</div>
- <div id="cards" aria-live="polite"></div>`;
-  main.querySelector("input").oninput = (e) => {
-    query = e.target.value;
+  main.innerHTML = `<div class="heading"><div><h1></h1><p id="context" class="sub"></p></div>
+ <label class="sort">${icon("sort", 16)}<select aria-label="Sort folders and courses"><option value="chronological">Oldest first</option><option value="recent">Newest first</option><option value="name">Name</option><option value="size">Most files</option></select>${icon("down", 14)}</label></div>
+ <div id="albums"></div><div id="cards" aria-live="polite"></div>`;
+  const sort = main.querySelector("select");
+  sort.value = order;
+  sort.onchange = () => {
+    order = sort.value;
     results();
   };
   results();
+}
+function termLink(t, selected) {
+  const index = terms.indexOf(t);
+  return `<button data-term="${t}" aria-label="${t}" aria-pressed="${selected}" data-count="${byTerm(t).length}"><span class="mini" style="${color(index)}"></span>${t}</button>`;
+}
+const visits = [location.hash || "#courses"];
+history.replaceState({ index: 0 }, "");
+let cursor = 0;
+function chromeUI(c) {
+  const active = c?.term || term;
+  document.querySelector("nav").innerHTML =
+    `<div class="side-label">Library</div>
+ <div class="nav-links"><a data-term="All quarters" href="#courses" ${!c && page === "courses" && term === "All quarters" ? 'aria-current="page"' : ""}>${icon("grid", 18)}All quarters</a>
+ <a href="#saved" ${page === "saved" && !c ? 'aria-current="page"' : ""}>${icon("saved", 18)}Saved</a>
+ <a href="#downloads" ${page === "downloads" ? 'aria-current="page"' : ""}>${icon("downloads", 18)}Downloads</a></div>
+ <div class="side-label">Quarters</div><div class="terms">${terms.map((t) => termLink(t, active === t)).join("")}</div>`;
+  const scope = c
+    ? c.term
+    : page === "downloads"
+      ? "Downloads"
+      : page === "saved"
+        ? "Saved"
+        : term;
+  document.querySelector("#bar").innerHTML = `<div class="history">
+ <button id="side-toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="${!workspace.classList.contains("no-side")}">${icon("sidebar", 19)}</button>
+ <button data-go="-1" aria-label="Back" ${cursor === 0 ? "disabled" : ""}>${icon("left", 18)}</button>
+ <button data-go="1" aria-label="Forward" ${cursor === visits.length - 1 ? "disabled" : ""}>${icon("right", 18)}</button></div>
+ <div class="crumb"><a href="#courses">Library</a>${icon("right", 13)}<a href="${c ? "#quarter/" + termId(c.term) : location.hash === "#saved" ? "#saved" : page === "downloads" ? "#downloads" : term === "All quarters" ? "#courses" : "#quarter/" + termId(term)}">${scope}</a>${c ? icon("right", 13) + esc(c.code) : ""}</div>
+ <div class="toolbar">${!c && page !== "downloads" ? switcher() : ""}<label class="search global">${icon("search", 17)}<input type="search" placeholder="Search courses" aria-label="Search courses or topics" value="${esc(query)}"><kbd>⌘ K</kbd></label></div>`;
+  const search = document.querySelector("#bar input");
+  search.oninput = () => {
+    query = search.value;
+    if (c || page === "downloads") {
+      term = "All quarters";
+      page = "courses";
+      history.replaceState({ index: cursor }, "", "#courses");
+      visits[cursor] = "#courses";
+      render();
+      document.querySelector("#bar input").focus();
+    } else results();
+    scroller.scrollTop = 0;
+  };
+  document.querySelector("#side-toggle").onclick = (e) => {
+    const collapsed = workspace.classList.toggle("no-side");
+    e.currentTarget.setAttribute("aria-expanded", !collapsed);
+  };
 }
 function updateProgress(c) {
   const n = completion(c);
@@ -289,13 +350,38 @@ function setupLibrary() {
   });
 }
 
+function inside(c) {
+  const i = courses.indexOf(c),
+    cover = covers[i];
+  return (
+    '<div class="folders shortcuts">' +
+    [
+      [c.files, "Assignments", "Study files"],
+      [c.archive, "Archive", "Original files"],
+      [null, "Assessments", "Exams & projects"],
+    ]
+      .map(([path, title, label], j) => {
+        const images = [
+          [cover, 9, 2],
+          [3, cover, 1],
+          [5, 14, cover],
+        ][j];
+        const face = folder(title, label, images, [0, 2, 1][j]);
+        return path
+          ? previewLink(path, face, "tile")
+          : `<button class="tile" data-exams="${c.id}" aria-haspopup="dialog">${face}</button>`;
+      })
+      .join("") +
+    "</div>"
+  );
+}
 function detail(c) {
-  main.innerHTML = `<a class="back" href="#${page}">← Back to ${page === "saved" ? "saved courses" : "catalog"}</a>
+  main.innerHTML = `<a class="back" href="${term !== "All quarters" ? "#quarter/" + termId(term) : "#" + page}">← Back to ${page === "saved" ? "saved courses" : term !== "All quarters" ? term : "catalog"}</a>
  <p class="tag">${c.code} · ${c.term}</p><h1>${esc(c.title)}</h1>
  <div class="links"><button data-jump="library">Browse all files (${c.study.length + c.originals.length}) ↓</button>
  <button data-jump="assessments">Assessments &amp; projects ↓</button>
- ${previewLink(c.files, "Assignments")}${previewLink(c.archive, "Original folder")}${previewLink(c.guide + "/README.md", "Setup and lab")}<a href="#downloads">Downloads</a></div>
- <div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
+ ${previewLink(c.guide + "/README.md", "Setup and lab")}<a href="#downloads">Downloads</a></div>
+ ${inside(c)}<div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
  ${c.weeks
    .map(
      (
@@ -322,20 +408,20 @@ function detail(c) {
   });
 }
 function render() {
+  settle();
   const [route, id] = location.hash.slice(1).split("/");
   const c = route === "course" && courses.find((c) => c.id === id);
-  const next = ["downloads", "saved"].includes(route) ? route : "courses";
-  if (!c && next !== page) {
-    query = "";
-    term = "All quarters";
+  if (!c) {
+    const next = ["downloads", "saved"].includes(route) ? route : "courses";
+    const newTerm =
+      route === "quarter"
+        ? terms.find((t) => termId(t) === id) || "All quarters"
+        : "All quarters";
+    if (page !== next || newTerm !== term) query = "";
+    term = newTerm;
+    page = next;
   }
-  if (!c) page = next;
-  document.querySelector("nav").innerHTML = ["courses", "saved", "downloads"]
-    .map(
-      (k) =>
-        `<a href="#${k}" ${page === k ? 'aria-current="page"' : ""}>${icon(k)}${k[0].toUpperCase() + k.slice(1)}</a>`,
-    )
-    .join("");
+  chromeUI(c);
   if (c) detail(c);
   else if (page === "downloads") {
     main.innerHTML = `<h1>Downloads</h1><p class="sub">Extract the ZIPs inside the repository’s archive folder to restore the course inputs.</p>
@@ -343,37 +429,272 @@ function render() {
  <div class="panel">${downloads.map((d) => bundleRow(d, "item")).join("")}</div>
  <div class="panel"><h2>Quarter guides and shared tools</h2><ul class="file-list">${catalog.shared.map((path) => fileRow(repo + "/tree/main", path, "Archive")).join("")}</ul></div>`;
   } else listing();
-  document.title = main.querySelector("h1").textContent + " · MSCS Learn";
-  window.scrollTo(0, 0);
+  document.title =
+    main.querySelector("h1").firstChild.textContent + " · MSCS Learn";
+  scroller.scrollTo(0, 0);
 }
-main.onclick = (e) => {
-  const b = e.target.closest("[data-view], [data-term], [data-save]");
-  if (e.target.closest("#reset")) {
-    term = "All quarters";
-    query = "";
-    listing();
+workspace.addEventListener("click", (e) => {
+  const b = e.target.closest("button,a");
+  if (!b) return;
+  const { go, view: v, save, term: t } = b.dataset;
+  if (b.dataset.exams) {
+    const course = courses.find((c) => c.id === b.dataset.exams);
+    peek.querySelector("h2").textContent =
+      course.code + " · Assessments & projects";
+    peek.querySelector("#peek-list").innerHTML = examLinks(course);
+    peek.showModal();
+    settle();
     return;
   }
-  if (!b) return;
-  const { save, view: v, term: t } = b.dataset;
-  if (save) {
-    if (saved.has(save)) saved.delete(save);
-    else saved.add(save);
-    store("saved", [...saved]);
-    if (page !== "saved") {
-      b.setAttribute("aria-pressed", saved.has(save));
-      return;
-    }
+  if (go) {
+    history.go(Number(go));
+    return;
   }
   if (v) {
     view = v;
     store("view", v);
+    results();
+    scroller.scrollTop = 0;
   }
-  if (t) term = t;
-  results();
-};
-window.onhashchange = () => {
+  if (
+    b.matches("[data-preview],[data-bundle]") ||
+    e.defaultPrevented ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  if (t || b.getAttribute("href")?.startsWith("#")) {
+    e.preventDefault();
+    const target = t && t !== "All quarters" ? "#quarter/" + termId(t) : b.hash;
+    if (target === "#courses" && !b.classList.contains("back")) query = "";
+    navigate(target);
+    return;
+  }
+  if (save) {
+    if (saved.has(save)) saved.delete(save);
+    else saved.add(save);
+    store("saved", [...saved]);
+    if (page === "saved") results();
+    else {
+      b.setAttribute("aria-pressed", saved.has(save));
+      b.title = saved.has(save) ? "Remove bookmark" : "Save course";
+    }
+  }
+});
+function navigate(target) {
+  if (target !== (location.hash || "#courses")) {
+    visits.splice(cursor + 1, Infinity, target);
+    history.pushState({ index: ++cursor }, "", target);
+  }
   render();
-  main.focus();
+  main.focus({ preventScroll: true });
+}
+window.onhashchange = () => {
+  const target = location.hash || "#courses";
+  const index = history.state?.index;
+  if (visits[index] === target) cursor = index;
+  else {
+    visits.splice(cursor + 1, Infinity, target);
+    history.replaceState({ index: ++cursor }, "");
+  }
+  render();
+  main.focus({ preventScroll: true });
 };
+const showWorkspace = () => {
+  workspace.hidden = false;
+  restore.hidden = true;
+  main.focus({ preventScroll: true });
+};
+document.querySelector("#maximize").onclick = (e) => {
+  const full = workspace.classList.toggle("expanded");
+  e.currentTarget.setAttribute(
+    "aria-label",
+    full ? "Restore window size" : "Maximize library",
+  );
+  e.currentTarget.title = full ? "Restore window size" : "Maximize";
+};
+for (const mode of ["close", "minimize"])
+  document.getElementById(mode).onclick = () => {
+    if (mode === "close") {
+      query = "";
+      navigate("#courses");
+    }
+    restore.hidden = false;
+    restore.classList.toggle("dock", mode === "minimize");
+    workspace.hidden = true;
+    restore.focus();
+  };
+restore.onclick = showWorkspace;
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector("dialog[open]")) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    showWorkspace();
+    document.querySelector("#bar input").select();
+  }
+});
+let hovered;
+function settle() {
+  if (!hovered) return;
+  hovered.classList.remove("lift");
+  hovered.style.removeProperty("--mx");
+  hovered.style.removeProperty("--my");
+  hovered = null;
+}
+main.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch") return;
+  const tile = e.target.closest(".tile");
+  if (tile !== hovered) settle();
+  if (!tile) return;
+  hovered = tile;
+  const rect = tile.getBoundingClientRect();
+  tile.style.setProperty(
+    "--mx",
+    ((e.clientX - rect.left) / rect.width - 0.5).toFixed(2),
+  );
+  tile.style.setProperty(
+    "--my",
+    ((e.clientY - rect.top) / rect.height - 0.5).toFixed(2),
+  );
+  tile.classList.add("lift");
+});
+main.addEventListener("pointerleave", settle);
+scroller.addEventListener("scroll", settle, { passive: true });
+main.addEventListener("click", (e) => {
+  const tile = e.target.closest("a.tile");
+  if (
+    !tile ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey ||
+    e.defaultPrevented ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  if (tile.dataset.preview) {
+    settle();
+    return;
+  }
+  e.preventDefault();
+  const url = tile.hash;
+  tile.classList.add("opening");
+  setTimeout(
+    () => {
+      if (tile.isConnected) navigate(url);
+    },
+    matchMedia("(hover: none)").matches ? 320 : 190,
+  );
+});
 render();
+
+// Quick Look keeps the current folder and scroll position intact.
+const peek = document.querySelector("#peek");
+peek.querySelector("button").onclick = () => peek.close();
+peek.addEventListener("click", (e) => {
+  if (e.target.closest("a")) peek.close();
+});
+window.addEventListener("hashchange", () => peek.close());
+function examLinks(course) {
+  return course.tests
+    .map((t) => previewLink(t.url, esc(t.label + " · " + t.title)))
+    .join("");
+}
+function quickLook(link) {
+  const [type, id] = link.hash.slice(1).split("/");
+  const course = courses.find((c) => c.id === id);
+  const quarter = terms.find((t) => termId(t) === id);
+  if (!course && !quarter) return;
+  peek.querySelector("h2").textContent = course
+    ? course.code + " · " + course.title
+    : quarter;
+  const contents = peek.querySelector("#peek-list");
+  if (type === "quarter") {
+    contents.innerHTML = byTerm(quarter)
+      .map(
+        (c) =>
+          `<a href="#course/${c.id}"><span class="cover thumb" style="${art(covers[courses.indexOf(c)])}"></span><span>${esc(c.title)}<small>${c.code} · ${total(c)} files</small></span>${icon("right", 16)}</a>`,
+      )
+      .join("");
+  } else {
+    contents.innerHTML =
+      previewLink(course.files, "Assignments") +
+      previewLink(course.archive, "Archive") +
+      examLinks(course) +
+      `<a href="${link.hash}">Open course →</a>`;
+  }
+  peek.showModal();
+}
+document.addEventListener("keydown", (e) => {
+  if (peek.open) {
+    if (e.key === " " && !e.repeat) {
+      e.preventDefault();
+      peek.close();
+    }
+    return;
+  }
+  if (
+    e.metaKey ||
+    e.altKey ||
+    e.ctrlKey ||
+    document.querySelector("#viewer").open
+  )
+    return;
+  const link = e.target.closest(".tile,.course-row>a,a[data-preview]");
+  if (!link || (link.matches("button") && e.key === " ")) return;
+  if (e.key === " ") {
+    e.preventDefault();
+    if (!e.repeat)
+      link.hasAttribute("data-preview") ? link.click() : quickLook(link);
+    return;
+  }
+  const grid = link.closest(".folders");
+  if (!grid) return;
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  const step = {
+    ArrowLeft: -1,
+    ArrowRight: 1,
+    ArrowDown: cols,
+    ArrowUp: -cols,
+  }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const tiles = [...grid.querySelectorAll(".tile")];
+  tiles[tiles.indexOf(link) + step]?.focus();
+});
+
+// Only accept courses being dragged from this library.
+let dragged;
+const nav = document.querySelector("nav");
+function clearDrag() {
+  dragged = null;
+  nav.querySelector('[href="#saved"]').classList.remove("drop-target");
+}
+main.addEventListener("dragstart", (e) => {
+  const link = e.target.closest(".card>a");
+  if (!link) return;
+  dragged = link.parentElement.querySelector("[data-save]");
+  e.dataTransfer.effectAllowed = "copy";
+  nav.querySelector('[href="#saved"]').classList.add("drop-target");
+});
+document.addEventListener("dragend", clearDrag);
+nav.addEventListener("dragover", (e) => {
+  if (!dragged || !e.target.closest('[href="#saved"]')) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "copy";
+});
+nav.addEventListener("drop", (e) => {
+  if (!dragged || !e.target.closest('[href="#saved"]')) return;
+  e.preventDefault();
+  if (!saved.has(dragged.dataset.save)) dragged.click();
+  clearDrag();
+});
+document.querySelector("#bar").ondblclick = (e) => {
+  if (
+    !e.target.closest("a,button,label") &&
+    matchMedia("(min-width:761px)").matches
+  )
+    document.querySelector("#maximize").click();
+};

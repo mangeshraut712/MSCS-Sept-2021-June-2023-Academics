@@ -7,8 +7,8 @@
       name="description"
       content="Independent MSCS learning archive from Drexel University. Browse six quarters of coursework, weekly exercises, assessments and projects."
     />
-    <link rel="icon" href="data:," />
-    <title>MSCS Learn · Course catalog</title>
+    <link rel="icon" href="app.svg" />
+    <title>MSCS Learn · Academic library</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="catalog.js"></script>
     <script defer src="vendor/marked.min.js"></script>
@@ -19,36 +19,84 @@
     <link rel="stylesheet" href="viewer.css" />
   </head>
   <body>
-    <header>
-      <div class="wrap bar">
-        <a href="#courses" class="brand"
-          ><svg viewBox="0 0 40 36" width="40" height="36" aria-hidden="true">
-            <path
-              fill="#ffcc45"
-              d="M0 12 20 2l20 10-20 10zM7 18l13 6 13-6v8q-13 10-26 0zM36 16l3-1v13h-3z"
-            /></svg
-          >MSCS <span>Learn</span></a
+    <button id="restore" hidden>
+      <img alt="" src="app.svg" />Open MSCS Learn
+    </button>
+    <div id="window">
+      <div class="sidebar" id="sidebar">
+        <div class="lights">
+          <button aria-label="Close library" title="Close library" id="close">
+            <span>×</span>
+          </button>
+          <button aria-label="Minimize library" title="Minimize" id="minimize">
+            <span>−</span>
+          </button>
+          <button aria-label="Maximize library" title="Maximize" id="maximize">
+            <span>+</span>
+          </button>
+        </div>
+        <a class="brand" href="#courses"
+          ><img alt="" src="app.svg" /><span
+            >MSCS Learn<small>Drexel University</small></span
+          ></a
         >
-        <nav aria-label="Main"></nav>
-        <a
-          class="github"
-          href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics"
-          >GitHub <span aria-hidden="true">↗</span></a
-        >
+        <nav aria-label="Library"></nav>
+        <div class="sidebottom">
+          <a
+            href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics"
+            class="repo"
+            >GitHub repository ↗</a
+          >
+          <div class="author">
+            <span>MR</span>
+            <div>Mangesh Raut<small>Independent archive</small></div>
+          </div>
+        </div>
       </div>
-    </header>
-    <p class="wrap" role="status" id="storage-notice" hidden>
-      Browser storage is unavailable. Changes will last only until you reload.
-    </p>
-    <main class="wrap" id="main" tabindex="-1">
-      <noscript
-        >Enable JavaScript or
-        <a
-          href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/COURSES.md"
-          >browse the course directory on GitHub</a
-        >.</noscript
-      >
-    </main>
+      <div id="workspace">
+        <header id="bar"></header>
+        <div id="scroll">
+          <p class="wrap" role="status" id="storage-notice" hidden>
+            Browser storage is unavailable. Changes will last only until you
+            reload.
+          </p>
+          <main class="wrap" id="main" tabindex="-1">
+            <noscript
+              >Enable JavaScript or
+              <a
+                href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/COURSES.md"
+                >browse the course directory on GitHub</a
+              >.</noscript
+            >
+          </main>
+          <footer class="wrap">
+            <div class="links">
+              <a
+                href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/CONTRIBUTING.md"
+                >Contribute ↗</a
+              >
+              <a
+                href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/issues/new/choose"
+                >Report a correction ↗</a
+              >
+              <a
+                href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/REUSE.md"
+                >Reuse materials ↗</a
+              >
+            </div>
+            Independent study archive by Mangesh Raut · Philadelphia, PA<br />Unaffiliated
+            with Drexel University’s official learning platform.
+          </footer>
+        </div>
+      </div>
+    </div>
+    <dialog id="peek" aria-labelledby="peek-name">
+      <header>
+        <h2 id="peek-name"></h2>
+        <button aria-label="Close Quick Look" autofocus>×</button>
+      </header>
+      <div id="peek-list"></div>
+    </dialog>
     <dialog id="viewer" aria-labelledby="file-name">
       <div class="viewer-head">
         <div class="identity">
@@ -61,23 +109,5 @@
       <div id="viewer-tools"></div>
       <div id="file-content" tabindex="0"></div>
     </dialog>
-    <footer class="wrap">
-      <div class="links">
-        <a
-          href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/CONTRIBUTING.md"
-          >Contribute ↗</a
-        >
-        <a
-          href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/issues/new/choose"
-          >Report a correction ↗</a
-        >
-        <a
-          href="https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/REUSE.md"
-          >Reuse materials ↗</a
-        >
-      </div>
-      Independent study archive by Mangesh Raut · Philadelphia, PA<br />Unaffiliated
-      with Drexel University’s official learning platform.
-    </footer>
   </body>
 </html>

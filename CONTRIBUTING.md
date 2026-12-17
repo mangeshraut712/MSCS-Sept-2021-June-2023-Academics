@@ -65,7 +65,10 @@ The materials check visits every quarter, expands the weeks and assessment panel
 For the complete preview test, start the [local HTTP server](README.md#preview-or-update-the-website) in another terminal. In the shell with the temporary driver, run the following.
 
 ```sh
+NODE_PATH="$driver/node_modules" node tests/folders.cjs http://127.0.0.1:8000/
 NODE_PATH="$driver/node_modules" node tests/viewer.cjs http://127.0.0.1:8000/ --all
 ```
+
+The folder check covers pointer motion, Quick Look, drag to save, history, keyboard controls and emulated touch. Append `--webkit` to the folder command to run it with Playwright WebKit if installed.
 
 Omit `--all` for a smaller cross-format sample. The test checks the viewer, downloads, folder navigation and the eight package inventories.

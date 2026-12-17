@@ -6,7 +6,11 @@
 
 I’m [Mangesh Raut](https://github.com/mangeshraut712). I built this independent study archive to share the code, questions and corrections from my six quarters at Drexel. You can start with a single exercise in your browser. No account or installation is required.
 
-Search by course number, name or topic. Try **Hough**, open the computer vision course and work through the matching exercise before revealing its answer. Bookmark courses and mark weeks complete to resume later in the same browser. Clearing site data removes that progress. Each course also links to its assignments, midterm, final and project materials where available.
+[![Animated tour of the six quarter folders in MSCS Learn](media/folders.gif)](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/)
+
+Hover over a folder to fan out the cards. Click or tap to open it. Move between folders with the arrow keys and press **Space** for Quick Look. Drag a course to **Saved** or select its bookmark.
+
+Press **⌘ K** or **Ctrl K** to search by course number, name or topic. Try **Hough**, open the computer vision course and work through the matching exercise before revealing its answer. Bookmark courses and mark weeks complete to resume later in the same browser. Clearing site data removes that progress. Each course also links to its assignments, midterm, final and project materials where available.
 
 ### Find a handout, assignment or project
 
@@ -56,6 +60,8 @@ Compare the scores for “warm story” and “not warm”. Both are +1.099. The
 Prefer a browser? Download the repository, open [the rental desk](05-winter-2023/cs530-user-interfaces/index.html) locally and try to rent a fourth bike. Use Tab and Enter to see what happens to focus.
 
 ## Study by quarter
+
+[Fall 2021](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/fall-2021) · [Winter 2022](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/winter-2022) · [Spring 2022](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/spring-2022) · [Summer 2022](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/summer-2022) · [Winter 2023](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/winter-2023) · [Spring 2023](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#quarter/spring-2023)
 
 Use the directory name after `--quarter`. Add `--list` to preview the selection or `--coursework` to run its extended checks after [setup](#setup).
 
@@ -148,6 +154,8 @@ To compare the exact copies with the published hashes, run `shasum -a 256 -c res
 - **Human-centered software** · Review [usability ratings](02-winter-2022/info608-human-computer-interaction/), design a [database query](05-winter-2023/cs500-databases/) and try [keyboard interaction](05-winter-2023/cs530-user-interfaces/).
 
 ## Preview or update the website
+
+The animated folders draw inspiration from [this folder interaction by @jacobsJ_T](https://x.com/jacobsJ_T/status/1996150623251636607). The artwork and animation were created for this library.
 
 From a full clone, serve the site over HTTP so the browser can load preview files and the PDF renderer.
 

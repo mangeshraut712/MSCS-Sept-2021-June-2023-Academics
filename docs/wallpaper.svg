@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="1600" height="1000">
+<defs>
+<linearGradient id="sky" x1=".1" y1="0" x2=".94" y2=".6"><stop stop-color="#6198f8"/><stop offset=".32" stop-color="#aabafa"/><stop offset=".64" stop-color="#fdbfc8"/><stop offset=".86" stop-color="#ff9c85"/><stop offset="1" stop-color="#ed739c"/></linearGradient>
+<linearGradient id="sky2" x2=".7" y2=".8"><stop stop-color="#f3e2ff"/><stop offset="1" stop-color="#ac70fb"/></linearGradient>
+<linearGradient id="wave" x1="0" x2="1" y2=".5"><stop stop-color="#4d90fa"/><stop offset=".36" stop-color="#6672f9"/><stop offset=".77" stop-color="#a361fa"/><stop offset="1" stop-color="#fd77ab"/></linearGradient>
+<linearGradient id="sea" x1="0" x2=".95" y2=".5"><stop stop-color="#1142c8"/><stop offset=".4" stop-color="#392df5"/><stop offset=".8" stop-color="#673ef5"/><stop offset="1" stop-color="#ae4cfb"/></linearGradient>
+<linearGradient id="sun" x1=".15" x2=".8" y2=".9"><stop stop-color="#ffa481"/><stop offset=".4" stop-color="#fe7192"/><stop offset="1" stop-color="#c934c0"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V1000H0z"/>
+<g filter="url(#soft)"><path fill="url(#sky2)" d="M-30 160Q160 370 600 140T1310 -25H1660V1010H-50Z"/>
+<path fill="url(#sun)" d="M605 910 Q1100 540 1260 177T1640 -100V1090Z"/>
+<path fill="url(#wave)" d="M-50 225C360 520 710 860 1660 186V1080H-50Z"/>
+<path fill="url(#sea)" d="M-80 397C255 631 639 1111 1630 541V1090H-80Z"/></g>
+<path fill="#1839c2" opacity=".4" d="M0 667Q630 1120 1130 1000H0Z"/>
+<path fill="#6137f2" opacity=".42" d="M1600 735Q1450 927 947 1000H1600Z"/>
+</svg>
