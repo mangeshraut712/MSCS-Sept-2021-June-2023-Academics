@@ -1,28 +1,27 @@
-# MSCS Academics · September 2021 – June 2023
+# MSCS Learn · Drexel University
 
-**Drexel University · Philadelphia, PA**
+**Master of Science in Computer Science** · Philadelphia, PA · September 2021 – June 2023
 
-Master of Science in Computer Science · [Mangesh Raut](https://github.com/mangeshraut712)
+## [Open the course portal ↗](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/)
 
-## [Browse the original academic folders](archive/)
+I’m [Mangesh Raut](https://github.com/mangeshraut712). I built this independent study archive to share the code, questions and corrections from my six quarters at Drexel. You can start with a single exercise in your browser. No account or installation is required.
 
-[Course-by-course comparison](archive/COMPARISON.md) · [Download datasets, video and emulator images](archive/DOWNLOADS.md)
+Search by course name or number, filter by quarter and bookmark courses in your browser. Open a week, try the question and expand the worked answer. Each course also links to its assignments, midterm, final and project materials where available.
 
-The archive follows the six local quarters and 17 course folders. It includes historical assignments, handouts, notebooks, exam documents and course projects. Download the companion ZIPs to restore the large inputs. Start with the study guides below for corrected examples and tests.
+| Start here | What you’ll find |
+| --- | --- |
+| [Course directory](COURSES.md) | 17 course folders with 187 weekly exercises, file inventories and runnable examples |
+| [Original academic folders](archive/) | Historical handouts, assignments, notebooks, assessments and course projects organized by quarter |
+| [Downloads](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#downloads) | Eight ZIPs with datasets, recordings, images and emulator files. Follow the [extraction guide](archive/DOWNLOADS.md) to restore their paths |
+| [Archive comparison](archive/COMPARISON.md) | Which files match the working archive, which were edited and which came from ZIPs |
 
-I put these labs together to share what I learned during my MSCS. Each one starts with a question you can test. Why can four extra calls save 22 rounds of communication? Why can a dashboard show a decline when a region simply missed a report? How can two different reviews give a model exactly the same input?
+There are 16 distinct courses. CS 521 appears in Fall 2021 and Summer 2022 with different topics. The weekly study sequence includes new exercises and worked answers. The guides identify practice material where original assessments were missing.
 
-This independent study collection covers **six quarters, 16 distinct courses and 17 labs**. CS 521 appears twice because I worked on different topics in Fall 2021 and Summer 2022. The examples combine adapted coursework and new teaching examples. Some use smaller, fictional inputs so you can reproduce the idea without university accounts, private records or large downloads.
+### Three places to begin
 
-## [Browse all assignments, weekly exercises and projects](COURSES.md)
-
-The study edition’s coursework folders contain **512 files**, including **350 exact local copies**. Each of the 17 course folders has a **Week 0–10 guide** with worked checks, a **coursework** folder and a file inventory. Start with a saved solution, compare a revision, then run the checks. The 187 weekly exercises are study prompts. Where the archive is incomplete, the guide marks suggested timing, missing assessments and later practice.
-
-- Compare [original and revised SQL](05-winter-2023/cs500-databases/coursework/) against the same shop records.
-- Follow [Java from Week 0 to the final](03-spring-2022/cs501-programming/) or inspect the [Inferno assignments](05-winter-2023/cs543-operating-systems/coursework/).
-- Explore eight companion notebooks in [Quantitative Foundations](02-winter-2022/dsci501-quantitative-foundations/coursework/) and [Data Analysis](04-summer-2022/dsci521-data-analysis/coursework/).
-
-[Checksums](resources.sha256) identify files that match the local archive byte for byte. Some had already been corrected. Other public files include extracts, anonymized versions and new exercises. Each course links to its archive.
+- [CS 510 · Artificial intelligence](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#course/cs510-artificial-intelligence) — Explore cube search, Othello and sentiment classification.
+- [DSCI 521 · Data analysis](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#course/dsci521-data-analysis) — Follow four companion notebooks from text analysis through model evaluation.
+- [CS 543 · Operating systems](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#course/cs543-operating-systems) — Study the Inferno assignments, scheduling and mirrored storage.
 
 ## Start in five minutes
 
@@ -118,6 +117,17 @@ To compare the exact copies with the published hashes, run `shasum -a 256 -c res
 - **Data analysis** · Work through [numerical checks](02-winter-2022/dsci501-quantitative-foundations/), [missing reports](03-spring-2022/info648-healthcare-informatics/) and [feature overlap](04-summer-2022/dsci521-data-analysis/).
 - **Systems** · Compare [communication schedules](01-fall-2021/cs521-recursion/), [threaded file reads](03-spring-2022/cs503-systems-basics/) and [device queues](05-winter-2023/cs543-operating-systems/).
 - **Human-centered software** · Review [usability ratings](02-winter-2022/info608-human-computer-interaction/), design a [database query](05-winter-2023/cs500-databases/) and try [keyboard interaction](05-winter-2023/cs530-user-interfaces/).
+
+## Preview or update the website
+
+Open [docs/index.html](docs/index.html) locally after cloning the repository, or serve it with the following commands from the repository root.
+
+```sh
+python3 -B build_portal.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Visit [localhost on port 8000](http://127.0.0.1:8000/). The generator reads the course guides, week pages and archive download list. After editing them, regenerate and commit [docs/catalog.js](docs/catalog.js) alongside the source changes. GitHub Pages serves the `docs` folder on `main`.
 
 ## About this collection
 
