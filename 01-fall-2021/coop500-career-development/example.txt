@@ -1,0 +1,1 @@
+I like finding the small decisions that make software easier to use. In a bike rental demo, I saw that a keyboard user could lose their place after returning a bike. I changed the focus behavior and repeated the rental using only the keyboard. I would like to work on accessible interfaces. How does your team check an interaction before it ships?
