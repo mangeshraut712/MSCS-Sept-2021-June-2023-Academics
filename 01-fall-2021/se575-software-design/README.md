@@ -30,7 +30,7 @@ Suggested order using the eight numbered assignments. The questions and worked c
 | --- | --- |
 | Midterm | [Observer practice](coursework/practice/MidtermPractice.java) |
 | Final | [Final client and server assignment](coursework/final) |
-| Project | [Photo handling study alongside the indexing and calculator programs](coursework/project) |
+| Project | [Swing and database project with a photo handling exercise](coursework/project) |
 
 The table describes the study edition. See the original course folder above for archived documents and additional files.
 

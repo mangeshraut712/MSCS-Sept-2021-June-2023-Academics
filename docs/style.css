@@ -629,3 +629,124 @@ progress {
 details {
   scroll-margin-top: 20px;
 }
+.links button,
+.tools select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--link);
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.links button:first-child {
+  background: #103859;
+  color: #fff;
+}
+.links button:hover,
+.raw:hover {
+  border-color: #517da3;
+}
+#assessments,
+.library {
+  scroll-margin-top: 16px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+.tools output {
+  font-size: 14px;
+  color: var(--muted);
+}
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 28rem;
+  overflow: auto;
+}
+.file-row:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.file-row:last-child {
+  border-bottom: none;
+}
+.open-file,
+.package {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  font-size: 15px;
+  font-weight: 550;
+}
+.open-file small,
+.package small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.open-file:hover,
+.package:hover {
+  text-decoration: underline;
+}
+.raw {
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+  background: white;
+}
+.related {
+  margin: 8px 0 16px;
+  padding: 0 11px;
+  border: 0;
+  background: #f2f7fb;
+  border-radius: 8px;
+}
+.related summary {
+  color: var(--link);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.related .file-list {
+  max-height: 19rem;
+}
+.related .open-file {
+  font-size: 14px;
+}
+.package {
+  display: block;
+  margin: 12px 0;
+}
+.library h3 {
+  margin-top: 22px;
+  font-size: 17px;
+}
+.detail .panel {
+  min-width: 0;
+}
+aside .related {
+  margin-top: 0;
+}
+aside .file-row:not([hidden]) {
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  .file-row:not([hidden]) {
+    flex-wrap: wrap;
+  }
+  .raw {
+    padding: 6px;
+  }
+}

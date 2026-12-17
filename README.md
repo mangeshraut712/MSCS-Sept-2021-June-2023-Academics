@@ -8,6 +8,14 @@ I’m [Mangesh Raut](https://github.com/mangeshraut712). I built this independen
 
 Search by course number, name or topic. Try **Hough**, open the computer vision course and work through the matching exercise before revealing its answer. Bookmark courses and mark weeks complete to resume later in the same browser. Clearing site data removes that progress. Each course also links to its assignments, midterm, final and project materials where available.
 
+### Find a handout, assignment or project
+
+1. Choose a quarter and open a course. Expand a week and select **Related files** to see its handouts, code or examples. The same control appears under each midterm, final and project.
+2. Choose **Browse all files** to search by filename or folder. Filter by **Archive** for the historical collection or **Study edition** for the guides, exercises and checks. Select a filename for GitHub’s viewer or **Raw** to open or download the file directly.
+3. Use the ZIP links beside relevant lessons for large inputs. [Downloads](https://mangeshraut712.github.io/MSCS-Sept-2021-June-2023-Academics/#downloads) also lists shared quarter guides and tools.
+
+A week can link to the same material as another week. Practice and reconstructed work describe the topic when an original assessment is unavailable. The archive includes earlier revisions and public adaptations.
+
 | Start here | What you’ll find |
 | --- | --- |
 | [Course directory](COURSES.md) | 17 course folders with 187 weekly exercises, file inventories and runnable examples |
@@ -146,7 +154,7 @@ python3 -B build_portal.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Visit [localhost on port 8000](http://127.0.0.1:8000/). The generator reads the course guides, week pages and archive download list. After editing them, regenerate and commit [docs/catalog.js](docs/catalog.js) alongside the source changes. GitHub Pages serves the `docs` folder on `main`.
+Visit [localhost on port 8000](http://127.0.0.1:8000/). The generator uses Git’s tracked file list, the course guides, week pages, [file mappings](course_materials.py) and archive download list. Stage new files by name before rebuilding. After editing them, regenerate and commit [docs/catalog.js](docs/catalog.js) alongside the source changes. GitHub Pages serves the `docs` folder on `main`.
 
 ## Help improve a course
 

@@ -1,11 +1,14 @@
 """Rebuild the static course catalog from the repository guides."""
 from pathlib import Path
 import argparse
+from fnmatch import fnmatchcase
+import subprocess
 import json
 import re
 from urllib.parse import quote, unquote
 
 from check import LABS
+from course_materials import MATERIALS, PACKAGES
 
 ROOT = Path(__file__).resolve().parent
 REPO = 'https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics'
@@ -17,7 +20,33 @@ def url(path):
     return f'{REPO}/{kind}/main/{quote(path.as_posix())}'
 
 
-def course(key):
+def paths_under(files, directory):
+    prefix = directory.relative_to(ROOT).as_posix() + '/'
+    return sorted(p.removeprefix(prefix) for p in files if p.startswith(prefix))
+
+
+def attach_materials(key, items, originals):
+    course_id = key.split('/')[1]
+    rules = MATERIALS.get(course_id, MATERIALS.get(course_id.split('-')[0]))
+    if not rules or len(items) != len(rules):
+        raise ValueError(f'Incomplete material mapping for {key}')
+    packages = {name: slots for name, slots in PACKAGES.items()
+                if name.startswith(key[:2] + '-' + course_id.split('-')[0] + '-')}
+    for i, (item, rule) in enumerate(zip(items, rules)):
+        selected = set()
+        for pattern in rule.split('|'):
+            if pattern.endswith('/'):
+                pattern += '*'
+            matches = {j for j, name in enumerate(originals) if fnmatchcase(name, pattern)}
+            if not matches:
+                raise ValueError(f'{key} missing {pattern}')
+            selected.update(matches)
+        item['related'] = sorted(selected)
+        item['packages'] = [name for name, slots in packages.items() if i in slots]
+    return list(packages)
+
+
+def course(key, files):
     folder = ROOT / key
     text = (folder / 'README.md').read_text()
     code, title = re.search(r'^# (.*?) · (.*)$', text, re.M).groups()
@@ -35,18 +64,28 @@ def course(key):
     tests = [dict(label=a, title=b, url=url(folder / unquote(c))) for a,b,c in
              re.findall(r'^\| (Midterm|Final|Project.*?) \| \[(.*?)\]\((.*?)\)', text, re.M)]
     assert len(weeks) == 11 and len(tests) >= 3, key
-    return dict(id=folder.name, term=folder.parent.name[3:].replace('-', ' ').title(),
+    original_folder = (folder/unquote(archive)).resolve(strict=True)
+    originals = paths_under(files, original_folder)
+    study = paths_under(files, folder)
+    packages = attach_materials(key, weeks + tests, originals)
+    return dict(originals=originals, study=study, packages=packages, id=folder.name, term=folder.parent.name[3:].replace('-', ' ').title(),
                 code=code, title=title, weeks=weeks, tests=tests, guide=url(folder),
                 files=url(folder/'coursework'), archive=url(folder/unquote(archive)))
 
 
 def render():
-    courses = [course(key) for key in LABS]
+    files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
+    courses = [course(key, files) for key in LABS]
+    roots = tuple(unquote(c['archive'].split('/main/')[1]) + '/' for c in courses)
+    shared = sorted(p for p in files if p.startswith('archive/') and not p.startswith(roots))
     downloads = [dict(name=n, url=u, count=c, title=t) for n,u,c,t in re.findall(
         r'^\| \[(.*?\.zip)\]\((https://github.com/.*?)\) \| ([\d,]+) \| (.*?) \|',
         (ROOT/'archive/DOWNLOADS.md').read_text(), re.M)]
     assert len(downloads) == 8 and len(set(c['id'] for c in courses)) == len(courses)
-    data = dict(repo=REPO, courses=courses, downloads=downloads)
+    if set(PACKAGES) != {d['name'] for d in downloads} or set(PACKAGES) != {
+            name for c in courses for name in c['packages']}:
+        raise ValueError('Missing or unassigned download')
+    data = dict(repo=REPO, courses=courses, downloads=downloads, shared=shared)
     return 'const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
 
 

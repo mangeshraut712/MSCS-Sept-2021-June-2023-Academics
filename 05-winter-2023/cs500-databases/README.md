@@ -29,7 +29,7 @@ Study sequence based on the three local assignments. The questions and worked ch
 | Milestone | Available material |
 | --- | --- |
 | Midterm | [Query practice](coursework/practice.md) |
-| Final | [Transaction schedule review](coursework/practice.md) |
+| Final | [Transaction schedule practice. No original exam located](coursework/practice.md) |
 | Project | [University database extension for practice](coursework/university_example.sql) |
 
 The table describes the study edition. See the original course folder above for archived documents and additional files.

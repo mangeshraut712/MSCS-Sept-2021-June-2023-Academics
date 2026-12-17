@@ -29,7 +29,7 @@ Study sequence based on a0, a1, a2 and the evaluation exercise. The questions an
 | Milestone | Available material |
 | --- | --- |
 | Midterm | [Interface practice](coursework/evaluation.md) |
-| Final | [Rental flow review](coursework/a2) |
+| Final | [Rental flow practice. No original exam located](coursework/a2) |
 | Project | [Reconstructed evaluation and rental application](coursework/evaluation.md) |
 
 The table describes the study edition. See the original course folder above for archived documents and additional files.

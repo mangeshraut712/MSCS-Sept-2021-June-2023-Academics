@@ -29,7 +29,9 @@ For runner changes, follow the [setup instructions](README.md#setup) and run bot
 
 ## Update the portal
 
-Edit the course README, the relevant `weeks/week-NN.md` or [download table](archive/DOWNLOADS.md). Keep the numbered heading, question, resource link and worked answer structure. Regenerate the site data with `python3 -B build_portal.py` and include [catalog.js](docs/catalog.js) in the same change. Run `python3 -B build_portal.py --check` to verify the result without rewriting it.
+Edit the course README, the relevant `weeks/week-NN.md` or [download table](archive/DOWNLOADS.md). Keep the numbered heading, question, resource link and worked answer structure. When adding or renaming course materials, stage them first and update [course_materials.py](course_materials.py). Each course lists related archive paths for Weeks 0–10 followed by its assessment rows in order. The generator rejects patterns with no matches. Use practice labels for substitute exercises.
+
+Regenerate the site data with `python3 -B build_portal.py` and include [catalog.js](docs/catalog.js) in the same change. Run `python3 -B build_portal.py --check` to verify the result without rewriting it.
 
 [Preview the site](README.md#preview-or-update-the-website) at phone and desktop widths. Check keyboard navigation, quarter selection, search, saved courses, week completion and the links you changed.
 
@@ -45,6 +47,9 @@ With Node.js, npm and Google Chrome installed, run this from the repository root
 driver=$(mktemp -d)
 npm install --prefix "$driver" playwright-core
 NODE_PATH="$driver/node_modules" node tests/portal.cjs
+NODE_PATH="$driver/node_modules" node tests/materials.cjs
 ```
 
-The check opens the local portal, tests five viewport widths, exercises all 17 course pages and verifies that the two CS 521 progress records stay independent.
+The first check opens the local portal, tests five viewport widths, exercises all 17 course pages and verifies that the two CS 521 progress records stay independent.
+
+The materials check visits every quarter, expands the weeks and assessment panels, tests filename filtering, and compares the rendered viewer and raw paths with the Git index. It checks URL construction offline. To check the deployed page against the same revision, append its URL as an argument to either browser command.

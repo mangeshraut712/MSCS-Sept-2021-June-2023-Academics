@@ -30,8 +30,8 @@ Weeks 0–9 follow the archive folders. Week 1 is incomplete. Week 10 is synthes
 | --- | --- |
 | Midterm | [Board game selection](coursework/midterm) |
 | Final | [Contact management](coursework/final) |
-| Project | [Powers, hotel booking and carwash workflows](coursework/project1) |
-| Project 2 | [Carwash service](coursework/project2/) |
+| Project 1 | [Powers and exponent timing](coursework/project1) |
+| Project 2 | [Hotel booking and carwash service](coursework/project2/) |
 
 The table describes the study edition. See the original course folder above for archived documents and additional files.
 

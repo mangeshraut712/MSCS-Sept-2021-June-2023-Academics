@@ -28,7 +28,7 @@ Study sequence from the design exercises and group study. The available syllabus
 
 | Milestone | Available material |
 | --- | --- |
-| Midterm | [Study design checkpoint](coursework/individual.md) |
+| Midterm | [Study design practice](coursework/individual.md) |
 | Final | [Reconstructed presentation and reflection](coursework/final.md) |
 | Project | [Usability evaluation using fictional observations](coursework/study.md) |
 

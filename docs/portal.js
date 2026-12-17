@@ -206,11 +206,87 @@ function updateProgress(c) {
     week.scrollIntoView({ block: "start" });
   };
 }
+// Keep the path intact even with spaces, non-ASCII names and literal # signs.
+function fileRow(root, path, source) {
+  const encoded = path.split("/").map(encodeURIComponent).join("/");
+  const blob = root.replace("/tree/main", "/blob/main") + "/" + encoded;
+  const raw =
+    root.replace("/tree/main", "/raw/refs/heads/main") + "/" + encoded;
+  const parts = path.split("/");
+  const name = parts.pop();
+  return `<li class="file-row" data-path="${esc(path)}" data-source="${source}">
+ <a class="open-file" href="${esc(blob)}" target="_blank" rel="noopener"><small>${source}${parts.length ? " · " + esc(parts.join(" / ")) : ""}</small>${esc(name)} ↗</a>
+ <a class="raw" href="${esc(raw)}" target="_blank" rel="noopener" aria-label="Open raw file ${esc(path)}" title="Open or download the raw file">${icon("downloads", 17)} Raw</a></li>`;
+}
+function packageLinks(names) {
+  return names
+    .map((name) => {
+      const d = downloads.find((d) => d.name === name);
+      return `<a class="package" href="${d.url}">${icon("downloads", 16)} ${esc(d.name)}<small>${esc(d.title)}</small></a>`;
+    })
+    .join("");
+}
+function related(c, entry) {
+  const target = entry.resource || entry.url;
+  const folder = target.startsWith(c.guide + "/")
+    ? decodeURIComponent(target.slice(c.guide.length + 1))
+    : null;
+  const study = folder
+    ? c.study.filter((path) => path.startsWith(folder + "/"))
+    : [];
+  return `<details class="related"><summary>Related files (${study.length + entry.related.length})</summary>
+ <ul class="file-list">${entry.related.map((index) => fileRow(c.archive, c.originals[index], "Archive")).join("")}
+ ${study.map((path) => fileRow(c.guide, path, "Study")).join("")}</ul>
+ </details>${packageLinks(entry.packages)}`;
+}
+function library(c) {
+  return `<div class="panel library" id="library" tabindex="-1"><h2>Course files</h2>
+ <p class="sub">Browse archived materials and the study edition, including assignments, practice, source code and tests. Open a filename on GitHub or choose Raw to view or download it.</p>
+ <div class="tools"><label class="search">${icon("search", 18)}<input type="search" placeholder="Find a file or folder" aria-label="Find a file or folder"></label>
+ <select aria-label="File collection"><option value="">All files</option><option value="Archive">Archive</option><option value="Study">Study edition</option></select>
+ <output aria-live="polite"></output></div>
+ <ul class="file-list">${c.originals.map((path) => fileRow(c.archive, path, "Archive")).join("")}${c.study.map((path) => fileRow(c.guide, path, "Study")).join("")}</ul>
+ ${c.packages.length ? "<h3>Companion downloads</h3>" + packageLinks(c.packages) : ""}</div>`;
+}
+function setupLibrary() {
+  const panel = main.querySelector("#library");
+  const search = panel.querySelector("input");
+  const select = panel.querySelector("select");
+  const rows = [...panel.querySelectorAll("li")];
+  function filter() {
+    let count = 0;
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    for (const row of rows) {
+      const name = row.dataset.path.toLowerCase();
+      row.hidden = Boolean(
+        (select.value && row.dataset.source !== select.value) ||
+        !terms.every((t) => name.includes(t)),
+      );
+      if (!row.hidden) count++;
+    }
+    panel.querySelector("output").textContent = count
+      ? count + " of " + rows.length + " files"
+      : "No matching files";
+    panel.querySelector("ul").scrollTop = 0;
+  }
+  search.oninput = select.onchange = filter;
+  filter();
+  main.querySelectorAll("[data-jump]").forEach((button) => {
+    button.onclick = () => {
+      const target = document.getElementById(button.dataset.jump);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    };
+  });
+}
+
 function detail(c) {
   main.innerHTML = `<a class="back" href="#${page}">← Back to ${page === "saved" ? "saved courses" : "catalog"}</a>
  <p class="tag">${c.code} · ${c.term}</p><h1>${esc(c.title)}</h1>
- <div class="links"><a href="${c.files}">Assignments ↗</a><a href="${c.archive}">Original folder ↗</a><a href="${c.guide}">Setup and lab ↗</a><a href="#downloads">Downloads</a></div>
- <div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. These exercises follow a suggested study sequence.</p><br>
+ <div class="links"><button data-jump="library">Browse all files (${c.study.length + c.originals.length}) ↓</button>
+ <button data-jump="assessments">Assessments &amp; projects ↓</button>
+ <a href="${c.files}">Assignments ↗</a><a href="${c.archive}">Original folder ↗</a><a href="${c.guide}">Setup and lab ↗</a><a href="#downloads">Downloads</a></div>
+ <div class="detail"><section class="panel"><h2>Weekly study guide</h2><p class="sub">Try each question before opening the worked answer. The order is suggested. Related archive files can include later practice and revisions.</p><br>
  ${c.weeks
    .map(
      (
@@ -218,12 +294,13 @@ function detail(c) {
        i,
      ) => `<details ${matchesWeek(w) ? "open" : ""}><summary><span>Week ${i}</span>${esc(w.title)}</summary><p>${esc(w.question)}</p>
  <details><summary>Worked answer</summary><p>${esc(w.answer)}</p></details><div class="links"><a href="${w.resource}">Course material ↗</a><a href="${w.page}">Week notes ↗</a></div>
- <label class="complete"><input type="checkbox" data-week="${i}" ${finished.has(c.id + "/" + i) ? "checked" : ""}> Mark Week ${i} complete</label></details>`,
+ ${related(c, w)}<label class="complete"><input type="checkbox" data-week="${i}" ${finished.has(c.id + "/" + i) ? "checked" : ""}> Mark Week ${i} complete</label></details>`,
    )
    .join("")}</section>
  <aside class="panel"><h2>My progress</h2>
  <p id="completed" aria-live="polite"></p><progress id="progress" aria-labelledby="completed" max="${c.weeks.length}"></progress>
- <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2>Assessments &amp; projects</h2>${c.tests.map((t) => `<a class="item" href="${t.url}"><small>${t.label}</small>${esc(t.title)} ↗</a>`).join("")}</aside></div>`;
+ <button id="resume"></button><p class="hint">Saved in this browser only.</p><h2 id="assessments" tabindex="-1">Assessments &amp; projects</h2>${c.tests.map((t) => `<a class="item" href="${t.url}"><small>${t.label}</small>${esc(t.title)} ↗</a>${related(c, t)}`).join("")}</aside></div>${library(c)}`;
+  setupLibrary();
   updateProgress(c);
   main.querySelectorAll("[data-week]").forEach((box) => {
     box.onchange = () => {
@@ -254,7 +331,8 @@ function render() {
   else if (page === "downloads") {
     main.innerHTML = `<h1>Downloads</h1><p class="sub">Extract the ZIPs inside the repository’s archive folder to restore the course inputs.</p>
  <div class="links"><a href="${repo}/blob/main/archive/DOWNLOADS.md">Setup instructions ↗</a><a href="${repo}/blob/main/archive/SHA256SUMS">SHA-256 checksums ↗</a></div>
- <div class="panel">${downloads.map((d) => `<a class="item" href="${d.url}"><small>${d.name} · ${d.count} ${d.count === "1" ? "file" : "files"}</small>${esc(d.title)} ↓</a>`).join("")}</div>`;
+ <div class="panel">${downloads.map((d) => `<a class="item" href="${d.url}"><small>${d.name} · ${d.count} ${d.count === "1" ? "file" : "files"}</small>${esc(d.title)} ↓</a>`).join("")}</div>
+ <div class="panel"><h2>Quarter guides and shared tools</h2><ul class="file-list">${catalog.shared.map((path) => fileRow(repo + "/tree/main", path, "Archive")).join("")}</ul></div>`;
   } else listing();
   document.title = main.querySelector("h1").textContent + " · MSCS Learn";
   window.scrollTo(0, 0);

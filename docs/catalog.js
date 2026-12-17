@@ -2,6 +2,86 @@ const catalog = {
   "repo": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics",
   "courses": [
     {
+      "originals": [
+        "AI Rubix Cube/Part 1/RubiksCube.py",
+        "AI Rubix Cube/Part 1/run.sh",
+        "AI Rubix Cube/Part 2/Cube.py",
+        "AI Rubix Cube/Part 2/RubiksCube.py",
+        "AI Rubix Cube/Part 2/Solutions.py",
+        "AI Rubix Cube/Part 2/run.sh",
+        "AI Rubix Cube/test_cube.py",
+        "ASSESSMENTS.md",
+        "Assignment 1/A1 jerin.jpg",
+        "Assignment 1/A1-review.md",
+        "COURSEWORK.md",
+        "Othello/Othello_Code/agent.py",
+        "Othello/Othello_Code/check_tk.py",
+        "Othello/Othello_Code/game.py",
+        "Othello/Othello_Code/main.py",
+        "Othello/Othello_Code/othello.py",
+        "Othello/Othello_Code/rules.py",
+        "Othello/Othello_Code/run.sh",
+        "Othello/Othello_Code/test_othello.py",
+        "README.md",
+        "SentimentAnalysis/bayes_template.py",
+        "SentimentAnalysis/best_classifier.py",
+        "SentimentAnalysis/check_corpus.py",
+        "SentimentAnalysis/check_holdout.py",
+        "SentimentAnalysis/evaluate.py",
+        "SentimentAnalysis/negative.p",
+        "SentimentAnalysis/negative_best.p",
+        "SentimentAnalysis/positive.p",
+        "SentimentAnalysis/positive_best.p",
+        "SentimentAnalysis/review_metrics.py",
+        "SentimentAnalysis/run.sh",
+        "SentimentAnalysis/test_models.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/README.md",
+        "coursework/cube/Part 1/RubiksCube.py",
+        "coursework/cube/Part 1/run.sh",
+        "coursework/cube/Part 2/Cube.py",
+        "coursework/cube/Part 2/RubiksCube.py",
+        "coursework/cube/Part 2/Solutions.py",
+        "coursework/cube/Part 2/run.sh",
+        "coursework/cube/test_cube.py",
+        "coursework/othello/agent.py",
+        "coursework/othello/game.py",
+        "coursework/othello/main.py",
+        "coursework/othello/rules.py",
+        "coursework/othello/run.sh",
+        "coursework/othello/test_othello.py",
+        "coursework/practice.md",
+        "coursework/project.md",
+        "coursework/reviews/bayes_template.py",
+        "coursework/reviews/best_classifier.py",
+        "coursework/reviews/check_corpus.py",
+        "coursework/reviews/check_holdout.py",
+        "coursework/reviews/demo.py",
+        "coursework/reviews/evaluate.py",
+        "coursework/reviews/review_metrics.py",
+        "coursework/reviews/run.sh",
+        "coursework/reviews/test_models.py",
+        "coursework/verify.py",
+        "coursework/watson.md",
+        "sentiment.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [
+        "01-cs510-corpus.zip"
+      ],
       "id": "cs510-artificial-intelligence",
       "term": "Fall 2021",
       "code": "CS 510",
@@ -12,94 +92,243 @@ const catalog = {
           "question": "Define a state, an action and a goal for a two-room cleaning agent.",
           "answer": "State needs both dirt flags and the agent location. A position alone cannot distinguish a finished room from a dirty one.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/watson.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-00.md",
+          "related": [
+            10
+          ],
+          "packages": []
         },
         {
           "title": "A1 reasoning",
           "question": "Decide whether a deterministic action makes a partially observed world fully observable.",
           "answer": "No. Two unseen dirt configurations can produce the same observation after the same move.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/watson.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-01.md",
+          "related": [
+            8,
+            9
+          ],
+          "packages": []
         },
         {
           "title": "Cube notation",
           "question": "Write a sequence that undoes R U F. Apply the moves on a copy of the starting state.",
           "answer": "Undo F, U and R in reverse order. Undoing in the original order generally changes the result.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/cube",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-02.md",
+          "related": [
+            0,
+            1
+          ],
+          "packages": []
         },
         {
           "title": "Move invariants",
           "question": "Test four repetitions of each face turn and count stickers by color after each move.",
           "answer": "Each fourth turn restores the initial state. Color counts are necessary invariants but do not establish reachability.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/cube",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-03.md",
+          "related": [
+            0,
+            1
+          ],
+          "packages": []
         },
         {
           "title": "Breadth-first search",
           "question": "Mark states when enqueuing. Compare the number of generated successors for R U F R with a search that revisits states.",
           "answer": "The reviewed run fell from 46,655 to 5,440 generated successors. Compare path length too, because less work alone does not prove correctness.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/cube",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-04.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Search review",
           "question": "Compare a shortest solution with the inverse of the scramble R R′ U.",
           "answer": "A single inverse U suffices. Reversing the full scramble works but wastes two moves.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-05.md",
+          "related": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "packages": []
         },
         {
           "title": "Legal moves",
           "question": "Sketch a row with a friendly disk, two opponent disks and an empty square. Play at the empty end.",
           "answer": "Both opponents flip. With no friendly disk closing the row, that direction contributes nothing.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/othello",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-06.md",
+          "related": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "packages": []
         },
         {
           "title": "Adversarial choice",
           "question": "For two legal moves, estimate opponent replies scored [2,9] and [4,5] from your perspective.",
           "answer": "The two worst replies are 2 and 4. A depth-two minimax player picks the second move.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/othello",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-07.md",
+          "related": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "packages": []
         },
         {
           "title": "Text classification",
           "question": "Score warm and not warm with the introductory classifier. Explain their identical results.",
           "answer": "A bag of words loses order. The unseen word adds zero log odds here because both sides have equal totals.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/reviews",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-08.md",
+          "related": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "01-cs510-corpus.zip"
+          ]
         },
         {
           "title": "Holdout hygiene",
           "question": "Compare a review split before and after removing exact matches to training and validation text.",
           "answer": "The local test retained 12,551 of 12,720 reviews. Report the denominator and never treat a removed duplicate as a prediction.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence/coursework/reviews",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-09.md",
+          "related": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "01-cs510-corpus.zip"
+          ]
         },
         {
           "title": "Evaluation",
           "question": "With 8 true positives, 2 false positives and 4 false negatives, compute precision, recall and F1.",
           "answer": "Precision is 0.8, recall is 2/3 and F1 is 8/11. Accuracy also needs the true negatives.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/weeks/week-10.md",
+          "related": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "01-cs510-corpus.zip"
+          ]
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Practice questions on search and classification",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md",
+          "related": [
+            7
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Practice review of model evaluation",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/practice.md",
+          "related": [
+            7
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Cube search, board evaluation and sentiment programs. No distinct final project identified.",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/project.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs510-artificial-intelligence/coursework/project.md",
+          "related": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "01-cs510-corpus.zip"
+          ]
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs510-artificial-intelligence",
@@ -107,6 +336,39 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Fall%202021/AI"
     },
     {
+      "originals": [
+        "COOP500 syllabus 202115.docx",
+        "COURSEWORK.md",
+        "Career materials/ASSIGNMENTS.md",
+        "Career materials/resume.html",
+        "Career materials/resume.pdf",
+        "README.md"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/README.md",
+        "coursework/application.md",
+        "coursework/interview.md",
+        "coursework/introduction.txt",
+        "coursework/profile.md",
+        "coursework/resume-template.md",
+        "coursework/verify.py",
+        "example.txt",
+        "pitch.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "coop500-career-development",
       "term": "Fall 2021",
       "code": "COOP 500",
@@ -117,94 +379,174 @@ const catalog = {
           "question": "List a target role, one supporting project and one question for a mentor.",
           "answer": "A useful target names the work, such as testing software, and a project that demonstrates it.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/application.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "Baseline survey",
           "question": "Write a private baseline for one skill and identify the evidence you would collect over the term.",
           "answer": "A count of successful mock interviews is observable. No historical survey response is needed.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/profile.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-01.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "Role selection",
           "question": "Compare two fictional roles by language, user contact and testing responsibility.",
           "answer": "A useful comparison identifies a missing skill and a way to demonstrate it, without inventing experience.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/application.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-02.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Résumé structure",
           "question": "Arrange education, skills and one project so the most relevant evidence appears first.",
           "answer": "A reader should be able to locate a concrete contribution without decoding the course number.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/resume-template.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-03.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Project bullets",
           "question": "Rewrite “worked on tests” using a failure, your change and a repeatable check.",
           "answer": "For example, “Reproduced a duplicate rental and added an inventory-boundary test.” Use only facts you can defend.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/resume-template.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-04.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Résumé review",
           "question": "Read the document as plain text and check heading order, broken links and dates.",
           "answer": "The section order should survive text extraction. Remove any unverified metrics before sharing.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/resume-template.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-05.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Assignment 1",
           "question": "Choose one requirement from a job description and draft a paragraph linking it to a project.",
           "answer": "For a testing role, describe the boundary case, the failing behavior and how you verified the repair.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/application.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-06.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Assignment 2",
           "question": "Time the sample introduction, then rehearse it with two natural pauses.",
           "answer": "The 62-word draft takes about 26.6 seconds at 140 words per minute. The recording or stopwatch decides the real duration.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/introduction.txt",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-07.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Interview",
           "question": "Explain a debugging decision in four parts. Separate what your team did from your own action.",
           "answer": "Describe a situation, task, action and result. Name the observable behavior that changed.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/interview.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-08.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Assignment 3",
           "question": "Prepare an offline headline and a short summary for a professional profile.",
           "answer": "Use a role, a technical interest and one traceable example. Keep contact details out of the shared exercise.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/profile.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-09.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "title": "Portfolio review",
           "question": "Ask a peer which claim was hardest to verify. Replace it with a clearer example.",
           "answer": "The local schedule lists optional support here. Keep a revision log instead of treating this as an exam.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/interview.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/weeks/week-10.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Résumé review in place of a midterm",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/resume-template.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/resume-template.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Professional profile review. No scheduled final",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/profile.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/profile.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Application portfolio with a letter, introduction and interview practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/application.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/coop500-career-development/coursework/application.md",
+          "related": [
+            2,
+            3,
+            4
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/coop500-career-development",
@@ -212,6 +554,38 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Fall%202021/CO-OP"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Induction and Recurrence Equations(1).pptx",
+        "Practice/PRACTICE.md",
+        "Practice/check_recitation.py",
+        "Practice/practice_project.py",
+        "Practice/test_practice.py",
+        "README.md"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "check_recitation.py",
+        "coursework/README.md",
+        "coursework/notes.md",
+        "coursework/practice.md",
+        "coursework/verify.py",
+        "practice_project.py",
+        "test_practice.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs521-recursion",
       "term": "Fall 2021",
       "code": "CS 521",
@@ -222,94 +596,180 @@ const catalog = {
           "question": "Represent three servers as singleton sets. Exchange data between servers one and two.",
           "answer": "Both endpoints now hold {1,2}. The third remains {3}.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "Communication rules",
           "question": "Can calls (1,2) and (2,3) share one synchronous round?",
           "answer": "No. Server two would participate twice. Consecutive calls and simultaneous calls have different semantics.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-01.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Recitation",
           "question": "Trace (1,2), (3,4), (1,3), (2,4) on four servers.",
           "answer": "After the first two calls, each pair knows two facts. The next two exchange disjoint pairs of knowledge.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-02.md",
+          "related": [
+            1
+          ],
+          "packages": []
         },
         {
           "title": "Induction",
           "question": "For five servers, first call (4,5), run the four-server schedule, then call (4,5) again.",
           "answer": "The initial call introduces fact five to the smaller problem. The last call brings the entire union back to server five.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-03.md",
+          "related": [
+            1
+          ],
+          "packages": []
         },
         {
           "title": "Call counts",
           "question": "Solve C(n) = C(n−1) + 2 for C(4) = 4.",
           "answer": "C(n) = 2n−4 for n at least four. Verify 6 calls at n=5 and 12 at n=8.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-04.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Recurrence review",
           "question": "Expand T(n) = 2T(n/2) + 8n with T(1) = 1 for powers of two.",
           "answer": "Every internal level costs 8n and the leaves cost n. The result is n + 8n log₂ n.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-05.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Uneven growth",
           "question": "Compare 3T(n/2) + n log n with 3T(n/2) + 2n².",
           "answer": "The first grows as n to the power log₂ 3. The quadratic toll dominates the second.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-06.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Parallel rounds",
           "question": "Build three disjoint pairing rounds for eight servers using bit flips 1, 2 and 4 on zero-based IDs.",
           "answer": "After each round the known group doubles. Each unordered pair must be emitted only once.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-07.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Exact search",
           "question": "Encode each server’s known facts as bits. Try a breadth-first search with three servers.",
           "answer": "The first complete state appears after three calls. Avoid transitions that add no facts.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-08.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Overlapping knowledge",
           "question": "Repeat a five-server trace with duplicate initial facts and an empty set.",
           "answer": "The invariant is union of initial facts. The final set need not have five elements.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-09.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Project comparison",
           "question": "Compare total calls with synchronous rounds at 16 servers and justify your choice of objective.",
           "answer": "The recursive schedule uses 28 calls in 26 rounds. Doubling uses 32 calls in four rounds.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/weeks/week-10.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Recurrence practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Proof and complexity practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/coursework/practice.md",
+          "related": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Server exchange simulation created for study",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/practice_project.py"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/cs521-recursion/practice_project.py",
+          "related": [
+            4
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/cs521-recursion",
@@ -317,6 +777,287 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Fall%202021/DS"
     },
     {
+      "originals": [
+        "A1-student-mangesh-raut/A1-UML.png",
+        "A1-student-mangesh-raut/Alphabetizer.java",
+        "A1-student-mangesh-raut/CircularShifter.java",
+        "A1-student-mangesh-raut/Input.java",
+        "A1-student-mangesh-raut/MasterControl.java",
+        "A1-student-mangesh-raut/Output.java",
+        "A2-student-mangesh-raut/A2-uml.png",
+        "A2-student-mangesh-raut/Alphabetizer.java",
+        "A2-student-mangesh-raut/CircularShifter.java",
+        "A2-student-mangesh-raut/Input.java",
+        "A2-student-mangesh-raut/MasterControl.java",
+        "A2-student-mangesh-raut/Observer.java",
+        "A2-student-mangesh-raut/Output.java",
+        "A2-student-mangesh-raut/Subject.java",
+        "A3-student-mangesh-raut/Alphabetizer.java",
+        "A3-student-mangesh-raut/CircularShifter.java",
+        "A3-student-mangesh-raut/Input.java",
+        "A3-student-mangesh-raut/MasterControl.java",
+        "A3-student-mangesh-raut/Message.java",
+        "A3-student-mangesh-raut/Observer.java",
+        "A3-student-mangesh-raut/Output.java",
+        "A3-student-mangesh-raut/Subject.java",
+        "A4-student-mangesh-raut/Alphabetizer.java",
+        "A4-student-mangesh-raut/CircularShifter.java",
+        "A4-student-mangesh-raut/Colleague.java",
+        "A4-student-mangesh-raut/Input.java",
+        "A4-student-mangesh-raut/MasterControl.java",
+        "A4-student-mangesh-raut/Mediator.java",
+        "A4-student-mangesh-raut/MediatorMasterControl.java",
+        "A4-student-mangesh-raut/Output.java",
+        "A5-student-mangesh-raut/Alphabetizer.java",
+        "A5-student-mangesh-raut/CircularShifter.java",
+        "A5-student-mangesh-raut/Filter.java",
+        "A5-student-mangesh-raut/Input.java",
+        "A5-student-mangesh-raut/MasterControl.java",
+        "A5-student-mangesh-raut/Output.java",
+        "A5-student-mangesh-raut/Pipe.java",
+        "A6-student-mangesh-raut/Alphabetizer.java",
+        "A6-student-mangesh-raut/CircularShifter.java",
+        "A6-student-mangesh-raut/Filter.java",
+        "A6-student-mangesh-raut/Input.java",
+        "A6-student-mangesh-raut/MasterControl.java",
+        "A6-student-mangesh-raut/Output.java",
+        "A6-student-mangesh-raut/Pipe.java",
+        "A6-student-mangesh-raut/PipeList.java",
+        "A6-student-mangesh-raut/PipeQueue.java",
+        "A7-student-mangesh-raut/Addition.java",
+        "A7-student-mangesh-raut/Component.java",
+        "A7-student-mangesh-raut/Number.java",
+        "A7-student-mangesh-raut/Subtraction.java",
+        "A8-student-mangesh-raut/Addition.java",
+        "A8-student-mangesh-raut/CalculatorVisitor.java",
+        "A8-student-mangesh-raut/Component.java",
+        "A8-student-mangesh-raut/Composite.java",
+        "A8-student-mangesh-raut/Number.java",
+        "A8-student-mangesh-raut/Subtraction.java",
+        "A8-student-mangesh-raut/Visitor.java",
+        "A8-student-mangesh-raut/a8.png",
+        "COURSEWORK.md",
+        "Crime Investigation System + Database + Jar Files/.github/ISSUE_TEMPLATE/bug_report.md",
+        "Crime Investigation System + Database + Jar Files/.github/ISSUE_TEMPLATE/config.yml",
+        "Crime Investigation System + Database + Jar Files/.github/ISSUE_TEMPLATE/feature_request.md",
+        "Crime Investigation System + Database + Jar Files/.github/pull_request_template.md",
+        "Crime Investigation System + Database + Jar Files/.github/workflows/java-ci.yml",
+        "Crime Investigation System + Database + Jar Files/.gitignore",
+        "Crime Investigation System + Database + Jar Files/CODE_OF_CONDUCT.md",
+        "Crime Investigation System + Database + Jar Files/CONTRIBUTING.md",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.classpath",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.project",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.settings/org.eclipse.jdt.core.prefs",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.vscode/launch.json",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/about.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/case.png",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/contact-us.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/fir.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/officer-logo.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/police.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/welcome.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/DB/CrimeDB_Functions.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/DB/PrinterTask.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/AboutUS.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/AdminContact.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/CaseDisplay.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/CriminalDisplay.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/FIRdisplay.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/FormValidator.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Home.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/NewOfficerRegistration.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/OfficerCriminals.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/OfficerHome.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Officercase.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Officerlogin.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/StationLogin.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/about.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/case.png",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/contact-us.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/fir.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/officer-logo.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/police.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/assets/welcome.jpg",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/org/eclipse/wb/swing/FocusTraversalOnArray.java",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/wbp-meta/org.eclipse.wb.rcp.wbp-palette.xml",
+        "Crime Investigation System + Database + Jar Files/Crime-Investigation-System/wbp-meta/org.eclipse.wb.swing.wbp-palette.xml",
+        "Crime Investigation System + Database + Jar Files/Database/crimeinvestigations.sql",
+        "Crime Investigation System + Database + Jar Files/GITHUB_REPO_SETUP.md",
+        "Crime Investigation System + Database + Jar Files/Jar File/mysql-connector-java-8.0.11.jar",
+        "Crime Investigation System + Database + Jar Files/LICENSE",
+        "Crime Investigation System + Database + Jar Files/README.md",
+        "Crime Investigation System + Database + Jar Files/SECURITY.md",
+        "Crime Investigation System + Database + Jar Files/VALIDATION_2026.md",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Client/Client.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Client/client.png",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/Alphabetizer.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/CircularShifter.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/Input.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/MasterControl.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/Observer.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/Server.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/ServerConfig.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/ServerPipelineSelfTest.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/Subject.java",
+        "Crime Investigation System + Database + Jar Files/client-network-project/Server/server.png",
+        "Crime Investigation System + Database + Jar Files/scripts/verify.sh",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/.gitignore",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.classpath",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.project",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.settings/org.eclipse.jdt.core.prefs",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/.vscode/launch.json",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/about.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/case.png",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/contact-us.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/fir.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/officer-logo.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/police.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/bin/welcome.jpg",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/DB/CrimeDB_Functions.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/DB/PrinterTask.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/AboutUS.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/AdminContact.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/CaseDisplay.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/CriminalDisplay.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/FIRdisplay.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Home.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/NewOfficerRegistration.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/OfficerCriminals.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/OfficerHome.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Officercase.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/Officerlogin.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/UI/StationLogin.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/src/org/eclipse/wb/swing/FocusTraversalOnArray.java",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/wbp-meta/org.eclipse.wb.rcp.wbp-palette.xml",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Crime-Investigation-System/wbp-meta/org.eclipse.wb.swing.wbp-palette.xml",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Database/crimeinvestigations.sql",
+        "Crime Investigation System/Crime Investigation System + Database + Jar Files/Jar File/mysql-connector-java-8.0.11.jar",
+        "Patches/final-disconnect.patch",
+        "Patches/final-observer.patch",
+        "Patches/indexing.patch",
+        "Patches/output-errors.patch",
+        "README.md",
+        "check_archived_inputs.py",
+        "check_coursework.py",
+        "final-assignment-student-mangesh-raut/Client/Client.java",
+        "final-assignment-student-mangesh-raut/Client/client.png",
+        "final-assignment-student-mangesh-raut/Server/Alphabetizer.java",
+        "final-assignment-student-mangesh-raut/Server/CircularShifter.java",
+        "final-assignment-student-mangesh-raut/Server/Input.java",
+        "final-assignment-student-mangesh-raut/Server/MasterControl.java",
+        "final-assignment-student-mangesh-raut/Server/Observer.java",
+        "final-assignment-student-mangesh-raut/Server/Server.java",
+        "final-assignment-student-mangesh-raut/Server/Subject.java",
+        "final-assignment-student-mangesh-raut/Server/server.png",
+        "practice/MidtermPractice.java",
+        "practice/ObserverCheck.java",
+        "practice/PipeCheck.java",
+        "practice/SessionCheck.java",
+        "practice/TreeCheck.java",
+        "swing-check/README.md",
+        "swing-check/SwingCheck.java",
+        "swing-check/legacy.patch",
+        "swing-check/photo.patch",
+        "swing-check/verify.py"
+      ],
+      "study": [
+        "Alphabetizer.java",
+        "CircularShifter.java",
+        "FILES.md",
+        "IndexDemo.java",
+        "Message.java",
+        "Observer.java",
+        "README.md",
+        "Subject.java",
+        "coursework/A1/A1-UML.png",
+        "coursework/A1/Alphabetizer.java",
+        "coursework/A1/CircularShifter.java",
+        "coursework/A1/Input.java",
+        "coursework/A1/MasterControl.java",
+        "coursework/A1/Output.java",
+        "coursework/A2/A2-uml.png",
+        "coursework/A2/Alphabetizer.java",
+        "coursework/A2/CircularShifter.java",
+        "coursework/A2/Input.java",
+        "coursework/A2/MasterControl.java",
+        "coursework/A2/Observer.java",
+        "coursework/A2/Output.java",
+        "coursework/A2/Subject.java",
+        "coursework/A3/Alphabetizer.java",
+        "coursework/A3/CircularShifter.java",
+        "coursework/A3/Input.java",
+        "coursework/A3/MasterControl.java",
+        "coursework/A3/Message.java",
+        "coursework/A3/Observer.java",
+        "coursework/A3/Output.java",
+        "coursework/A3/Subject.java",
+        "coursework/A4/Alphabetizer.java",
+        "coursework/A4/CircularShifter.java",
+        "coursework/A4/Colleague.java",
+        "coursework/A4/Input.java",
+        "coursework/A4/MasterControl.java",
+        "coursework/A4/Mediator.java",
+        "coursework/A4/MediatorMasterControl.java",
+        "coursework/A4/Output.java",
+        "coursework/A5/Alphabetizer.java",
+        "coursework/A5/CircularShifter.java",
+        "coursework/A5/Filter.java",
+        "coursework/A5/Input.java",
+        "coursework/A5/MasterControl.java",
+        "coursework/A5/Output.java",
+        "coursework/A5/Pipe.java",
+        "coursework/A6/Alphabetizer.java",
+        "coursework/A6/CircularShifter.java",
+        "coursework/A6/Filter.java",
+        "coursework/A6/Input.java",
+        "coursework/A6/MasterControl.java",
+        "coursework/A6/Output.java",
+        "coursework/A6/Pipe.java",
+        "coursework/A6/PipeList.java",
+        "coursework/A6/PipeQueue.java",
+        "coursework/A7/Addition.java",
+        "coursework/A7/Component.java",
+        "coursework/A7/Number.java",
+        "coursework/A7/Subtraction.java",
+        "coursework/A8/Addition.java",
+        "coursework/A8/CalculatorVisitor.java",
+        "coursework/A8/Component.java",
+        "coursework/A8/Composite.java",
+        "coursework/A8/Number.java",
+        "coursework/A8/Subtraction.java",
+        "coursework/A8/Visitor.java",
+        "coursework/A8/a8.png",
+        "coursework/README.md",
+        "coursework/final/Client/Client.java",
+        "coursework/final/Client/client.png",
+        "coursework/final/Server/Alphabetizer.java",
+        "coursework/final/Server/CircularShifter.java",
+        "coursework/final/Server/Input.java",
+        "coursework/final/Server/MasterControl.java",
+        "coursework/final/Server/Observer.java",
+        "coursework/final/Server/Server.java",
+        "coursework/final/Server/Subject.java",
+        "coursework/final/Server/server.png",
+        "coursework/practice/MidtermPractice.java",
+        "coursework/practice/ObserverCheck.java",
+        "coursework/practice/PipeCheck.java",
+        "coursework/practice/SessionCheck.java",
+        "coursework/practice/TreeCheck.java",
+        "coursework/project/PhotoCheck.java",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "se575-software-design",
       "term": "Fall 2021",
       "code": "SE 575",
@@ -327,94 +1068,385 @@ const catalog = {
           "question": "Define the output of a circular index for one line containing three words.",
           "answer": "There are three rotations before deduplication. A repeated word can reduce the number of distinct keys.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-00.md",
+          "related": [
+            58
+          ],
+          "packages": []
         },
         {
           "title": "A1 decomposition",
           "question": "Write down the input, rotation, sort and output boundaries. Test a blank line.",
           "answer": "A blank line contributes no rotations. Keep it distinct from the end-of-stream signal.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-01.md",
+          "related": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "A2 observers",
           "question": "Attach a second listener to collect messages and compare the two delivery sequences.",
           "answer": "Both should see the same rotations in the same delivery order even if final output is sorted later.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-02.md",
+          "related": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "packages": []
         },
         {
           "title": "A3 messages",
           "question": "Remove a listener during its first notification and keep another active.",
           "answer": "Iterating a snapshot lets the first listener unsubscribe without skipping the second or invalidating the traversal.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-03.md",
+          "related": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "packages": []
         },
         {
           "title": "A4 mediator",
           "question": "Route lines through a coordinator and count how many components must learn about a new output destination.",
           "answer": "Only the routing policy should change. Requiring every producer to name the destination defeats the separation.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-04.md",
+          "related": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "packages": []
         },
         {
           "title": "A5 pipe filters",
           "question": "Send two lines, then an explicit finish event through a queue. Trace when sorted output becomes available.",
           "answer": "A global sort buffers the input until completion. An empty queue alone cannot establish that no more input will arrive.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-05.md",
+          "related": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "packages": []
         },
         {
           "title": "A6 replaceable storage",
           "question": "Compare list and queue adapters on repeated mixed-case keys.",
           "answer": "Both should implement the same ordering and duplicate policy. An insertion-order list alone does not sort.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A6",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-06.md",
+          "related": [
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "packages": []
         },
         {
           "title": "A7 expression tree",
           "question": "Construct the tree for (6 + 4) − 2 and write its postorder traversal.",
           "answer": "The order is 6, 4, +, 2, −. Subtraction must retain its left and right operands.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A7",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-07.md",
+          "related": [
+            46,
+            47,
+            48,
+            49
+          ],
+          "packages": []
         },
         {
           "title": "A8 visitor",
           "question": "Add a second visitor that prints parentheses instead of evaluating the tree.",
           "answer": "The same structure yields 8 for evaluation and ((6+4)-2) for formatting.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/A8",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-08.md",
+          "related": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "packages": []
         },
         {
           "title": "Final protocol",
           "question": "Run two independent indexing requests. Close a test connection before the end marker.",
           "answer": "A partial reply must fail visibly. The second request must not include rotations from the first.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/final",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-09.md",
+          "related": [
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170
+          ],
+          "packages": []
         },
         {
           "title": "Project review",
           "question": "Design a synthetic record search and cancellation test for the desktop project.",
           "answer": "Record counts and selected IDs should be identical before and after cancellation. Use fake records only.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/project",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/weeks/week-10.md",
+          "related": [
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            176,
+            177,
+            178,
+            179,
+            180
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Observer practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/coursework/practice/MidtermPractice.java"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/01-fall-2021/se575-software-design/coursework/practice/MidtermPractice.java",
+          "related": [
+            171
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Final client and server assignment",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/final"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/final",
+          "related": [
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170
+          ],
+          "packages": []
         },
         {
           "label": "Project",
-          "title": "Photo handling study alongside the indexing and calculator programs",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/project"
+          "title": "Swing and database project with a photo handling exercise",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design/coursework/project",
+          "related": [
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            176,
+            177,
+            178,
+            179,
+            180
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/01-fall-2021/se575-software-design",
@@ -422,6 +1454,87 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Fall%202021/SD"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Check.java",
+        "LargeSort.java",
+        "Papers/502 research paper 1.pdf",
+        "Papers/502 research paper 2.pdf",
+        "README.md",
+        "practice/Practice.java",
+        "practice/README.md",
+        "student_homework10/Heap.java",
+        "student_homework10/heapSort.java",
+        "student_homework10/results.xlsx",
+        "student_homework3/question1.txt",
+        "student_homework3/question2.txt",
+        "student_homework3/question3.txt",
+        "student_homework3/question4.txt",
+        "student_homework4/question1.txt",
+        "student_homework4/question2.txt",
+        "student_homework4/question3.txt",
+        "student_homework4/question4.txt",
+        "student_homework5/exponentTimings.java",
+        "student_homework5/exponentTimings1.java",
+        "student_homework5/student_analysis.txt",
+        "student_homework6/bsearch.java",
+        "student_homework6/hw6_reflect.txt",
+        "student_homework6/lsearch.java",
+        "student_homework7/bubbleSort.java",
+        "student_homework7/insertionSort.java",
+        "student_homework7/mergeSort.java",
+        "student_homework7/quicksort.java",
+        "student_homework7/results.xlsx",
+        "student_homework8/Josephus.java",
+        "student_homework8/Queue.java",
+        "student_homework8/queueTests.java",
+        "student_homework9/BST.java",
+        "student_homework9/BSTTester.java",
+        "student_homework9/Node.java",
+        "student_homework9/analysis.docx",
+        "verify.py"
+      ],
+      "study": [
+        "FILES.md",
+        "Josephus.java",
+        "README.md",
+        "coursework/Check.java",
+        "coursework/README.md",
+        "coursework/improved/hw10/Heap.java",
+        "coursework/improved/hw3/question2.txt",
+        "coursework/improved/hw4/question4.txt",
+        "coursework/improved/hw5/Powers.java",
+        "coursework/improved/hw6/bsearch.java",
+        "coursework/improved/hw7/Sorts.java",
+        "coursework/improved/hw8/Queue.java",
+        "coursework/improved/hw9/BST.java",
+        "coursework/originals/hw3/question1.txt",
+        "coursework/originals/hw3/question2.txt",
+        "coursework/originals/hw3/question3.txt",
+        "coursework/originals/hw3/question4.txt",
+        "coursework/originals/hw4/question1.txt",
+        "coursework/originals/hw4/question2.txt",
+        "coursework/originals/hw5/exponentTimings.java",
+        "coursework/originals/hw5/exponentTimings1.java",
+        "coursework/originals/hw6/lsearch.java",
+        "coursework/originals/hw8/Josephus.java",
+        "coursework/originals/timings.csv",
+        "coursework/practice/Practice.java",
+        "coursework/practice/README.md",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs502-data-structures",
       "term": "Winter 2022",
       "code": "CS 502",
@@ -432,94 +1545,180 @@ const catalog = {
           "question": "Write 75 as a byte and identify the highest nonzero place.",
           "answer": "01001011 represents 64 + 8 + 2 + 1. Leading zeroes set the display width.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "Boundary inputs",
           "question": "Design a power test for exponent zero and a sum for a single-element range.",
           "answer": "For a nonzero base the zeroth power is one. The inclusive sum from 7 to 7 is seven. These are warm-ups because HW1 is absent.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-01.md",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "title": "Tracing loops",
           "question": "Trace a loop reversing Apple, one character at a time. State the invariant after k steps.",
           "answer": "The output holds the reversed last k input characters. This preparation does not reconstruct HW2.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-02.md",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "title": "HW3 arithmetic",
           "question": "Evaluate 3⁴, the inclusive sum from 10 to 17 and the reversed string Apple.",
           "answer": "Expect 81, 108 and elppA. The sum has eight terms of mean 13.5.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-03.md",
+          "related": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "packages": []
         },
         {
           "title": "HW4 bit operations",
           "question": "Compare parity of the number of set bits with the least significant bit for 3 and 4.",
           "answer": "Three is odd but has even bit parity. Four is even but has odd bit parity. Test all 256 bytes.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-04.md",
+          "related": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "packages": []
         },
         {
           "title": "HW5 powers",
           "question": "Trace exponentiation by squaring for 3¹³. Count the intermediate powers.",
           "answer": "Thirteen is 8 + 4 + 1. Multiply the corresponding powers to obtain 1,594,323. Verify the result before timing.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-05.md",
+          "related": [
+            19,
+            20,
+            21
+          ],
+          "packages": []
         },
         {
           "title": "HW6 search",
           "question": "Insert an invalid response before a valid yes or no. Record the current symbol before and after.",
           "answer": "The invalid reply must repeat the same question. End of input returns the completed prefix.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw6",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-06.md",
+          "related": [
+            22,
+            23,
+            24
+          ],
+          "packages": []
         },
         {
           "title": "HW7 sorting",
           "question": "Compare four algorithms on sorted, reverse and duplicate-heavy arrays.",
           "answer": "Every result must match the sorted input multiset. A three-way partition groups equal keys without recursing through them.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw7",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-07.md",
+          "related": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "packages": []
         },
         {
           "title": "HW8 queues",
           "question": "Rotate one step and remove a player repeatedly from IDs 0 through 4.",
           "answer": "For step two the order is 1, 3, 0, 4, 2. Reduce large rotation counts modulo the remaining population.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw8",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-08.md",
+          "related": [
+            30,
+            31,
+            32
+          ],
+          "packages": []
         },
         {
           "title": "HW9 tree deletion",
           "question": "Delete a root that has two children. Test searches for the deleted value and its successor.",
           "answer": "Replace the key with the smallest key in the right subtree, remove the old successor node and check that the size falls by one.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw9",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-09.md",
+          "related": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "packages": []
         },
         {
           "title": "HW10 heaps",
           "question": "Insert 7, 2, 7 and 1 into a min-heap with initial capacity zero. Drain the heap.",
           "answer": "The removals are 1, 2, 7, 7. The first growth must allocate at least one slot.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw10",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs502-data-structures/weeks/week-10.md",
+          "related": [
+            8,
+            9,
+            10
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Practice on powers and search",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Tree, queue and heap practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/practice",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Sorting and Josephus comparison. No standalone project located.",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw7"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures/coursework/improved/hw7",
+          "related": [
+            2,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs502-data-structures",
@@ -527,6 +1726,376 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202022/CS%20502"
     },
     {
+      "originals": [
+        ".originals/20261217-A3-menu/COURSEWORK.md.orig",
+        ".originals/20261217-A3-menu/MasterControl.java.orig",
+        ".originals/20261217-A3-menu/verify.py.orig",
+        ".originals/20261217-behavior/A1-student-Mangesh-Raut-student-id/CircularShifter.java.orig",
+        ".originals/20261217-behavior/A2-student-Mangesh-Raut-student-id/CircularShifter.java.orig",
+        ".originals/20261217-behavior/A3-student-Mangesh-Raut-student-id/CircularShifter.java.orig",
+        ".originals/20261217-behavior/A4-student-Mangesh-Raut-student-id/CircularShifter.java.orig",
+        ".originals/20261217-behavior/A4-student-Mangesh-Raut-student-id/InputFactory.java.orig",
+        ".originals/20261217-behavior/A4-student-Mangesh-Raut-student-id/OutputFactory.java.orig",
+        ".originals/20261217-behavior/A5-student-Mangesh-Raut-student-id/AggressiveWarrior.java.orig",
+        ".originals/20261217-behavior/A5-student-Mangesh-Raut-student-id/DefensiveWarrior.java.orig",
+        ".originals/20261217-behavior/A5-student-Mangesh-Raut-student-id/Warrior.java.orig",
+        ".originals/20261217-behavior/A6-student-Mangesh-Raut-student-id/AggressiveWarrior.java.orig",
+        ".originals/20261217-behavior/A6-student-Mangesh-Raut-student-id/DefensiveWarrior.java.orig",
+        ".originals/20261217-behavior/A6-student-Mangesh-Raut-student-id/Warrior.java.orig",
+        ".originals/20261217-behavior/A7-student-Mangesh-Raut-student-id/AggressiveWarrior.java.orig",
+        ".originals/20261217-behavior/A7-student-Mangesh-Raut-student-id/DefensiveWarrior.java.orig",
+        ".originals/20261217-behavior/A7-student-Mangesh-Raut-student-id/Warrior.java.orig",
+        ".originals/20261217-behavior/A8-student-Mangesh-Raut-student-id/AggressiveWarrior.java.orig",
+        ".originals/20261217-behavior/A8-student-Mangesh-Raut-student-id/DefensiveWarrior.java.orig",
+        ".originals/20261217-behavior/A8-student-Mangesh-Raut-student-id/Warrior.java.orig",
+        ".originals/20261217-behavior/COURSEWORK.md.orig",
+        ".originals/20261217-behavior/README.md.orig",
+        ".originals/20261217-behavior/verify.py.orig",
+        ".originals/20261217-diagrams/COURSEWORK.md.orig",
+        "A1-student-Mangesh-Raut-student-id/Alphabetizer.java",
+        "A1-student-Mangesh-Raut-student-id/CircularShifter.java",
+        "A1-student-Mangesh-Raut-student-id/Input.java",
+        "A1-student-Mangesh-Raut-student-id/MasterControl.java",
+        "A1-student-Mangesh-Raut-student-id/Output.java",
+        "A1-student-Mangesh-Raut-student-id/a1.png",
+        "A2-student-Mangesh-Raut-student-id/Alphabetizer.java",
+        "A2-student-Mangesh-Raut-student-id/CircularShifter.java",
+        "A2-student-Mangesh-Raut-student-id/Input.java",
+        "A2-student-Mangesh-Raut-student-id/MasterControl.java",
+        "A2-student-Mangesh-Raut-student-id/Output.java",
+        "A2-student-Mangesh-Raut-student-id/ScannerWrapper.java",
+        "A2-student-Mangesh-Raut-student-id/SystemWrapper.java",
+        "A2-student-Mangesh-Raut-student-id/a2.png",
+        "A3-student-Mangesh-Raut-student-id/Alphabetizer.java",
+        "A3-student-Mangesh-Raut-student-id/CircularShifter.java",
+        "A3-student-Mangesh-Raut-student-id/Input.java",
+        "A3-student-Mangesh-Raut-student-id/InputFromConsole.java",
+        "A3-student-Mangesh-Raut-student-id/InputFromFile.java",
+        "A3-student-Mangesh-Raut-student-id/MasterControl.java",
+        "A3-student-Mangesh-Raut-student-id/Output.java",
+        "A3-student-Mangesh-Raut-student-id/OutputToConsole.java",
+        "A3-student-Mangesh-Raut-student-id/OutputToFile.java",
+        "A3-student-Mangesh-Raut-student-id/ScannerWrapper.java",
+        "A3-student-Mangesh-Raut-student-id/SystemWrapper.java",
+        "A3-student-Mangesh-Raut-student-id/a3.png",
+        "A4-student-Mangesh-Raut-student-id/Alphabetizer.java",
+        "A4-student-Mangesh-Raut-student-id/CircularShifter.java",
+        "A4-student-Mangesh-Raut-student-id/Input.java",
+        "A4-student-Mangesh-Raut-student-id/InputFactory.java",
+        "A4-student-Mangesh-Raut-student-id/InputFromConsole.java",
+        "A4-student-Mangesh-Raut-student-id/InputFromFile.java",
+        "A4-student-Mangesh-Raut-student-id/MasterControl.java",
+        "A4-student-Mangesh-Raut-student-id/Output.java",
+        "A4-student-Mangesh-Raut-student-id/OutputFactory.java",
+        "A4-student-Mangesh-Raut-student-id/OutputToConsole.java",
+        "A4-student-Mangesh-Raut-student-id/OutputToFile.java",
+        "A4-student-Mangesh-Raut-student-id/OutputType.java",
+        "A4-student-Mangesh-Raut-student-id/ScannerWrapper.java",
+        "A4-student-Mangesh-Raut-student-id/SystemWrapper.java",
+        "A4-student-Mangesh-Raut-student-id/a4.png",
+        "A5-student-Mangesh-Raut-student-id/AggressiveWarrior.java",
+        "A5-student-Mangesh-Raut-student-id/DefensiveWarrior.java",
+        "A5-student-Mangesh-Raut-student-id/Warrior.java",
+        "A5-student-Mangesh-Raut-student-id/a5.png",
+        "A6-student-Mangesh-Raut-student-id/AggressiveWarrior.java",
+        "A6-student-Mangesh-Raut-student-id/DefensiveWarrior.java",
+        "A6-student-Mangesh-Raut-student-id/Warrior.java",
+        "A6-student-Mangesh-Raut-student-id/a6.png",
+        "A7-student-Mangesh-Raut-student-id/AggressiveWarrior.java",
+        "A7-student-Mangesh-Raut-student-id/ArmoredWarriorDecorator.java",
+        "A7-student-Mangesh-Raut-student-id/DefensiveWarrior.java",
+        "A7-student-Mangesh-Raut-student-id/StrongWarriorDecorator.java",
+        "A7-student-Mangesh-Raut-student-id/Warrior.java",
+        "A7-student-Mangesh-Raut-student-id/WarriorDecorator.java",
+        "A7-student-Mangesh-Raut-student-id/a7.png",
+        "A8-student-Mangesh-Raut-student-id/AggressiveWarrior.java",
+        "A8-student-Mangesh-Raut-student-id/ArmoredWarriorDecorator.java",
+        "A8-student-Mangesh-Raut-student-id/AttackCombatState.java",
+        "A8-student-Mangesh-Raut-student-id/Combat.java",
+        "A8-student-Mangesh-Raut-student-id/CombatContext.java",
+        "A8-student-Mangesh-Raut-student-id/CombatState.java",
+        "A8-student-Mangesh-Raut-student-id/DefenseCombatState.java",
+        "A8-student-Mangesh-Raut-student-id/DefensiveWarrior.java",
+        "A8-student-Mangesh-Raut-student-id/InverseCombatState.java",
+        "A8-student-Mangesh-Raut-student-id/PowerCombatState.java",
+        "A8-student-Mangesh-Raut-student-id/StrongWarriorDecorator.java",
+        "A8-student-Mangesh-Raut-student-id/TraditionalCombatState.java",
+        "A8-student-Mangesh-Raut-student-id/Warrior.java",
+        "A8-student-Mangesh-Raut-student-id/WarriorDecorator.java",
+        "A8-student-Mangesh-Raut-student-id/a8.png",
+        "COURSEWORK.md",
+        "README.md",
+        "UML/1/ArbitraryStatisticsServiceWrapper.java",
+        "UML/1/Corporation.java",
+        "UML/1/Engineers.java",
+        "UML/1/Managers.java",
+        "UML/1/SampleStaff.java",
+        "UML/1/Sorts.java",
+        "UML/1/wrapper.png",
+        "UML/2/2.png",
+        "UML/2/ArbitraryStatisticsServiceWrapper.java",
+        "UML/2/Corporation.java",
+        "UML/2/Employees.java",
+        "UML/2/Engineers.java",
+        "UML/2/Managers.java",
+        "UML/2/SampleStaff.java",
+        "UML/2/Sorts.java",
+        "UML/3/3.png",
+        "UML/3/ArbitraryStatisticsServiceFactory.java",
+        "UML/3/ArbitraryStatisticsServiceWrapper.java",
+        "UML/3/Corporation.java",
+        "UML/3/Employees.java",
+        "UML/3/Engineers.java",
+        "UML/3/Managers.java",
+        "UML/3/SampleStaff.java",
+        "UML/3/Sorts.java",
+        "UML/Final/Administrator.java",
+        "UML/Final/Calculate.java",
+        "UML/Final/Circle.java",
+        "UML/Final/Coin.java",
+        "UML/Final/CoinBundle.java",
+        "UML/Final/Cookie.java",
+        "UML/Final/CookieBase.java",
+        "UML/Final/CookieChecks.java",
+        "UML/Final/CookieContents.java",
+        "UML/Final/CookieContext.java",
+        "UML/Final/CookieDecorator.java",
+        "UML/Final/CookieDetails.java",
+        "UML/Final/CookieDistributed.java",
+        "UML/Final/CookieShape.java",
+        "UML/Final/CookieShapeFactory.java",
+        "UML/Final/CookieState.java",
+        "UML/Final/CookieTotal.java",
+        "UML/Final/CookieVendingMachine.java",
+        "UML/Final/Currency.java",
+        "UML/Final/CurrencyRefund.java",
+        "UML/Final/Deposit.java",
+        "UML/Final/Heart.java",
+        "UML/Final/ScannerWrapper.java",
+        "UML/Final/Star.java",
+        "UML/Final/SystemWrapper.java",
+        "UML/Final/WaitingForDeposit.java",
+        "UML/Final/final.png",
+        "UML/SortChecks.java",
+        "UML/midterm/ArbitraryStatisticsServiceWrapper.java",
+        "UML/midterm/Corporation.java",
+        "UML/midterm/Engineers.java",
+        "UML/midterm/Managers.java",
+        "UML/midterm/Midterm-UML-student-Mangesh-Raut-student-id.png",
+        "UML/midterm/PayReport.java",
+        "UML/midterm/Sorts.java",
+        "UML/midtermfinal/ArbitraryStatisticsServiceWrapper.java",
+        "UML/midtermfinal/BubbleSort.java",
+        "UML/midtermfinal/Corporation.java",
+        "UML/midtermfinal/Employee.java",
+        "UML/midtermfinal/Engineers.java",
+        "UML/midtermfinal/HeapSort.java",
+        "UML/midtermfinal/Managers.java",
+        "UML/midtermfinal/ShellSort.java",
+        "UML/midtermfinal/Sorting.java",
+        "UML/midtermfinal/SortingFactory.java",
+        "UML/midtermfinal/Sorts.java",
+        "UML/midtermfinal/StrategyChecks.java",
+        "UML/midtermfinal/midterm.png",
+        "verify.py"
+      ],
+      "study": [
+        "AggressiveWarrior.java",
+        "ArmoredWarriorDecorator.java",
+        "AttackCombatState.java",
+        "Combat.java",
+        "CombatContext.java",
+        "CombatState.java",
+        "DefenseCombatState.java",
+        "DefensiveWarrior.java",
+        "DesignDemo.java",
+        "FILES.md",
+        "InverseCombatState.java",
+        "PowerCombatState.java",
+        "README.md",
+        "StrongWarriorDecorator.java",
+        "TraditionalCombatState.java",
+        "Warrior.java",
+        "WarriorDecorator.java",
+        "coursework/A1/Alphabetizer.java",
+        "coursework/A1/CircularShifter.java",
+        "coursework/A1/Input.java",
+        "coursework/A1/MasterControl.java",
+        "coursework/A1/Output.java",
+        "coursework/A1/a1.png",
+        "coursework/A2/Alphabetizer.java",
+        "coursework/A2/CircularShifter.java",
+        "coursework/A2/Input.java",
+        "coursework/A2/MasterControl.java",
+        "coursework/A2/Output.java",
+        "coursework/A2/ScannerWrapper.java",
+        "coursework/A2/SystemWrapper.java",
+        "coursework/A2/a2.png",
+        "coursework/A3/Alphabetizer.java",
+        "coursework/A3/CircularShifter.java",
+        "coursework/A3/Input.java",
+        "coursework/A3/InputFromConsole.java",
+        "coursework/A3/InputFromFile.java",
+        "coursework/A3/MasterControl.java",
+        "coursework/A3/Output.java",
+        "coursework/A3/OutputToConsole.java",
+        "coursework/A3/OutputToFile.java",
+        "coursework/A3/ScannerWrapper.java",
+        "coursework/A3/SystemWrapper.java",
+        "coursework/A3/a3.png",
+        "coursework/A4/Alphabetizer.java",
+        "coursework/A4/CircularShifter.java",
+        "coursework/A4/Input.java",
+        "coursework/A4/InputFactory.java",
+        "coursework/A4/InputFromConsole.java",
+        "coursework/A4/InputFromFile.java",
+        "coursework/A4/MasterControl.java",
+        "coursework/A4/Output.java",
+        "coursework/A4/OutputFactory.java",
+        "coursework/A4/OutputToConsole.java",
+        "coursework/A4/OutputToFile.java",
+        "coursework/A4/OutputType.java",
+        "coursework/A4/ScannerWrapper.java",
+        "coursework/A4/SystemWrapper.java",
+        "coursework/A4/a4.png",
+        "coursework/A5/AggressiveWarrior.java",
+        "coursework/A5/DefensiveWarrior.java",
+        "coursework/A5/Warrior.java",
+        "coursework/A5/a5.png",
+        "coursework/A6/AggressiveWarrior.java",
+        "coursework/A6/DefensiveWarrior.java",
+        "coursework/A6/Warrior.java",
+        "coursework/A6/a6.png",
+        "coursework/A7/AggressiveWarrior.java",
+        "coursework/A7/ArmoredWarriorDecorator.java",
+        "coursework/A7/DefensiveWarrior.java",
+        "coursework/A7/StrongWarriorDecorator.java",
+        "coursework/A7/Warrior.java",
+        "coursework/A7/WarriorDecorator.java",
+        "coursework/A7/a7.png",
+        "coursework/A8/AggressiveWarrior.java",
+        "coursework/A8/ArmoredWarriorDecorator.java",
+        "coursework/A8/AttackCombatState.java",
+        "coursework/A8/Combat.java",
+        "coursework/A8/CombatContext.java",
+        "coursework/A8/CombatState.java",
+        "coursework/A8/DefenseCombatState.java",
+        "coursework/A8/DefensiveWarrior.java",
+        "coursework/A8/InverseCombatState.java",
+        "coursework/A8/PowerCombatState.java",
+        "coursework/A8/StrongWarriorDecorator.java",
+        "coursework/A8/TraditionalCombatState.java",
+        "coursework/A8/Warrior.java",
+        "coursework/A8/WarriorDecorator.java",
+        "coursework/A8/a8.png",
+        "coursework/COURSEWORK.md",
+        "coursework/PROVENANCE.md",
+        "coursework/README.md",
+        "coursework/UML/1/ArbitraryStatisticsServiceWrapper.java",
+        "coursework/UML/1/Corporation.java",
+        "coursework/UML/1/Engineers.java",
+        "coursework/UML/1/Managers.java",
+        "coursework/UML/1/SampleStaff.java",
+        "coursework/UML/1/Sorts.java",
+        "coursework/UML/1/wrapper.png",
+        "coursework/UML/2/2.png",
+        "coursework/UML/2/ArbitraryStatisticsServiceWrapper.java",
+        "coursework/UML/2/Corporation.java",
+        "coursework/UML/2/Employees.java",
+        "coursework/UML/2/Engineers.java",
+        "coursework/UML/2/Managers.java",
+        "coursework/UML/2/SampleStaff.java",
+        "coursework/UML/2/Sorts.java",
+        "coursework/UML/3/3.png",
+        "coursework/UML/3/ArbitraryStatisticsServiceFactory.java",
+        "coursework/UML/3/ArbitraryStatisticsServiceWrapper.java",
+        "coursework/UML/3/Corporation.java",
+        "coursework/UML/3/Employees.java",
+        "coursework/UML/3/Engineers.java",
+        "coursework/UML/3/Managers.java",
+        "coursework/UML/3/SampleStaff.java",
+        "coursework/UML/3/Sorts.java",
+        "coursework/UML/Final/Administrator.java",
+        "coursework/UML/Final/Calculate.java",
+        "coursework/UML/Final/Circle.java",
+        "coursework/UML/Final/Coin.java",
+        "coursework/UML/Final/CoinBundle.java",
+        "coursework/UML/Final/Cookie.java",
+        "coursework/UML/Final/CookieBase.java",
+        "coursework/UML/Final/CookieChecks.java",
+        "coursework/UML/Final/CookieContents.java",
+        "coursework/UML/Final/CookieContext.java",
+        "coursework/UML/Final/CookieDecorator.java",
+        "coursework/UML/Final/CookieDetails.java",
+        "coursework/UML/Final/CookieDistributed.java",
+        "coursework/UML/Final/CookieShape.java",
+        "coursework/UML/Final/CookieShapeFactory.java",
+        "coursework/UML/Final/CookieState.java",
+        "coursework/UML/Final/CookieTotal.java",
+        "coursework/UML/Final/CookieVendingMachine.java",
+        "coursework/UML/Final/Currency.java",
+        "coursework/UML/Final/CurrencyRefund.java",
+        "coursework/UML/Final/Deposit.java",
+        "coursework/UML/Final/Heart.java",
+        "coursework/UML/Final/ScannerWrapper.java",
+        "coursework/UML/Final/Star.java",
+        "coursework/UML/Final/SystemWrapper.java",
+        "coursework/UML/Final/WaitingForDeposit.java",
+        "coursework/UML/Final/final.png",
+        "coursework/UML/SortChecks.java",
+        "coursework/UML/midterm/ArbitraryStatisticsServiceWrapper.java",
+        "coursework/UML/midterm/Corporation.java",
+        "coursework/UML/midterm/Engineers.java",
+        "coursework/UML/midterm/Managers.java",
+        "coursework/UML/midterm/Midterm-UML.png",
+        "coursework/UML/midterm/PayReport.java",
+        "coursework/UML/midterm/Sorts.java",
+        "coursework/UML/midtermfinal/ArbitraryStatisticsServiceWrapper.java",
+        "coursework/UML/midtermfinal/BubbleSort.java",
+        "coursework/UML/midtermfinal/Corporation.java",
+        "coursework/UML/midtermfinal/Employee.java",
+        "coursework/UML/midtermfinal/Engineers.java",
+        "coursework/UML/midtermfinal/HeapSort.java",
+        "coursework/UML/midtermfinal/Managers.java",
+        "coursework/UML/midtermfinal/ShellSort.java",
+        "coursework/UML/midtermfinal/Sorting.java",
+        "coursework/UML/midtermfinal/SortingFactory.java",
+        "coursework/UML/midtermfinal/Sorts.java",
+        "coursework/UML/midtermfinal/StrategyChecks.java",
+        "coursework/UML/midtermfinal/midterm.png",
+        "coursework/baseline/A1/CircularShifter.java",
+        "coursework/baseline/A2/CircularShifter.java",
+        "coursework/baseline/A3/CircularShifter.java",
+        "coursework/baseline/A3/MasterControl.java",
+        "coursework/baseline/A4/CircularShifter.java",
+        "coursework/baseline/A4/InputFactory.java",
+        "coursework/baseline/A4/OutputFactory.java",
+        "coursework/baseline/A5/AggressiveWarrior.java",
+        "coursework/baseline/A5/DefensiveWarrior.java",
+        "coursework/baseline/A5/Warrior.java",
+        "coursework/baseline/A6/AggressiveWarrior.java",
+        "coursework/baseline/A6/DefensiveWarrior.java",
+        "coursework/baseline/A6/Warrior.java",
+        "coursework/baseline/A7/AggressiveWarrior.java",
+        "coursework/baseline/A7/DefensiveWarrior.java",
+        "coursework/baseline/A7/Warrior.java",
+        "coursework/baseline/A8/AggressiveWarrior.java",
+        "coursework/baseline/A8/DefensiveWarrior.java",
+        "coursework/baseline/A8/Warrior.java",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs504-design-patterns",
       "term": "Winter 2022",
       "code": "CS 504",
@@ -537,94 +2106,353 @@ const catalog = {
           "question": "Compile the same class name from two assignment versions separately.",
           "answer": "Separate output directories prevent one version from masking missing classes in another.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/coursework/PROVENANCE.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-00.md",
+          "related": [
+            96
+          ],
+          "packages": []
         },
         {
           "title": "A1 file input",
           "question": "Pass a line with tabs and repeated spaces through the indexer. Compare normalized words.",
           "answer": "A line with three words gives three rotations, with no empty words introduced by the separators.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-01.md",
+          "related": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "packages": []
         },
         {
           "title": "A2 console input",
           "question": "Enter a blank line followed by a two-word title, then close the input stream.",
           "answer": "A blank title contributes no entries. End of input must finish the index without requesting another line.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-02.md",
+          "related": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112
+          ],
+          "packages": []
         },
         {
           "title": "A3 input and output",
           "question": "Make a two-by-two table of file and console sources and destinations.",
           "answer": "All four pairings should agree on the sorted text for the same logical input.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-03.md",
+          "related": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ],
+          "packages": []
         },
         {
           "title": "A4 factories",
           "question": "Trace creation of the input and output objects for a bad menu value.",
           "answer": "Reject an invalid choice before opening the destination. A failed request should leave no accidental output file.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-04.md",
+          "related": [
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "packages": []
         },
         {
           "title": "Design review",
           "question": "Draw a wrapper and a factory. Label creation and delegation as separate arrows.",
           "answer": "A factory selects or creates an object. A wrapper forwards calls and can change behavior. One class can have both responsibilities, but they remain distinct.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/midterm",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-05.md",
+          "related": [
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169
+          ],
+          "packages": []
         },
         {
           "title": "A5 construction",
           "question": "Create an aggressive and a defensive character at the same level. Check the starting attributes.",
           "answer": "At level two, the demonstration gives attack and defense pairs (3,2) and (2,3).",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-06.md",
+          "related": [
+            66,
+            67,
+            68,
+            69
+          ],
+          "packages": []
         },
         {
           "title": "A6 builders",
           "question": "Build twice using one builder, then make the next configuration invalid.",
           "answer": "Objects already built should keep their earlier values. A negative defense must fail before creating the next character.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A6",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-07.md",
+          "related": [
+            70,
+            71,
+            72,
+            73
+          ],
+          "packages": []
         },
         {
           "title": "A7 decorators",
           "question": "Apply armor and strength in both orders. Compare the result with an undecorated object.",
           "answer": "The demo reaches power 19 while the original retains 12.5. Verify attributes as well as total power.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A7",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-08.md",
+          "related": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "packages": []
         },
         {
           "title": "A8 strategies",
           "question": "Count wins across the five rules in the strategy context. Try changing one strategy.",
           "answer": "A strict majority of five needs three wins. If the number of rules changes, derive the threshold again.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/A8",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-09.md",
+          "related": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "packages": []
         },
         {
           "title": "Vending final",
           "question": "Test a mixed payment that is one cent short, followed by the missing cent.",
           "answer": "A pending sale must not dispense early. At full payment it should dispense exactly once and reset the transaction.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/Final",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/cs504-design-patterns/weeks/week-10.md",
+          "related": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Midterm source and revision",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/midtermfinal"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/midtermfinal",
+          "related": [
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Reconstructed vending exercise",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/Final"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/Final",
+          "related": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Vending implementation and payment tests",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/Final"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns/coursework/UML/Final",
+          "related": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/cs504-design-patterns",
@@ -632,6 +2460,57 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202022/CS%20504"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "DSCI501-900_Shetty.docx",
+        "Homework 1/Prog HW1-completed.ipynb",
+        "Homework 1/Prog HW1.ipynb",
+        "Homework 2/Prog HW2-completed.ipynb",
+        "Homework 2/Prog HW2.ipynb",
+        "Homework 3/Prog HW3-completed.ipynb",
+        "Homework 3/Prog HW3.ipynb",
+        "Homework 4/Prog HW4-completed.ipynb",
+        "Homework 4/Prog HW4.ipynb",
+        "Homework 4/spam.csv",
+        "PRACTICE.md",
+        "README.md",
+        "check_hw1_3.py",
+        "check_hw4.py",
+        "check_practice.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/HW1.ipynb",
+        "coursework/HW2.ipynb",
+        "coursework/HW3.ipynb",
+        "coursework/HW4.ipynb",
+        "coursework/PRACTICE.md",
+        "coursework/README.md",
+        "coursework/check_practice.py",
+        "coursework/corrected/hw1.py",
+        "coursework/corrected/hw2.py",
+        "coursework/corrected/hw3.py",
+        "coursework/corrected/hw4.py",
+        "coursework/original/hw1.py",
+        "coursework/original/hw2.py",
+        "coursework/original/hw3.py",
+        "coursework/original/hw4.py",
+        "coursework/verify.py",
+        "numerical_checks.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "dsci501-quantitative-foundations",
       "term": "Winter 2022",
       "code": "DSCI 501",
@@ -642,94 +2521,162 @@ const catalog = {
           "question": "Restart a clean kernel and run cells in order. List any values that existed only in a prior session.",
           "answer": "Each result must follow from an earlier cell or a declared input. Clear stale output before changing the calculation.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-00.md",
+          "related": [
+            1
+          ],
+          "packages": []
         },
         {
           "title": "Vectors and bases",
           "question": "For u = (1,1,0), v = (1,−1,2), express (5,1,4) using u and v.",
           "answer": "The coefficients are 3 and 2. The dot product of u and v is zero, and both are nonzero.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW1.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-01.md",
+          "related": [
+            2,
+            3
+          ],
+          "packages": []
         },
         {
           "title": "Programming HW1",
           "question": "Multiply a matrix by a basis vector and predict the output before using NumPy.",
           "answer": "The first basis vector selects the first column. Multiplication on the left by its transpose selects the first row.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW1.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-02.md",
+          "related": [
+            2,
+            3
+          ],
+          "packages": []
         },
         {
           "title": "Programming HW2",
           "question": "Check the column sums of the transition matrix [[0.8,0.4],[0.2,0.6]] and iterate from [50,50].",
           "answer": "Mass stays 100. At equilibrium the first component is twice the second, giving approximately 66.67 and 33.33.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW2.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-03.md",
+          "related": [
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Calculus",
           "question": "Approximate the derivative of x² at x=3 with symmetric steps of 0.1 and 0.01.",
           "answer": "Both estimates should be close to 6. For very small steps, subtraction can remove significant digits.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW2.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-04.md",
+          "related": [
+            4,
+            5
+          ],
+          "packages": []
         },
         {
           "title": "Programming HW3",
           "question": "For squared error (prediction − target)², estimate a gradient by perturbing each weight separately.",
           "answer": "The analytical derivative is twice the residual times the derivative of the prediction. A whole-array perturbation tests a direction instead of individual coordinates.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW3.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-05.md",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "title": "Exam practice",
           "question": "Linearize (xy, x²+y²) at (1,2) for the displacement (0.1,−0.1).",
           "answer": "The linear estimate is (2.1,4.8). The exact output differs by (−0.01,0.02).",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-06.md",
+          "related": [
+            11
+          ],
+          "packages": []
         },
         {
           "title": "Probability",
           "question": "Draw three distinct items from ten, four marked. Compute the probability of at least one mark.",
           "answer": "There are 120 unordered samples and 20 unmarked samples. The probability is 5/6.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW3.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-07.md",
+          "related": [
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "title": "Programming HW4",
           "question": "Compare accuracy and recall for 947 true negatives, 2 false positives, 22 false negatives and 144 true positives.",
           "answer": "Accuracy is 1091/1115, about 97.85%. Recall is 144/166, about 86.75%. Report both.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW4.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-08.md",
+          "related": [
+            8,
+            9,
+            10
+          ],
+          "packages": []
         },
         {
           "title": "Inference",
           "question": "Compute the mean and variance of an average of 100 independent fair dice.",
           "answer": "The mean stays 3.5. Variance falls from 35/12 to 35/1200.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW4.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-09.md",
+          "related": [
+            8,
+            9,
+            10
+          ],
+          "packages": []
         },
         {
           "title": "Final practice",
           "question": "Use a known standard deviation of 4 and 100 observations to form a normal 95% interval around 50.8.",
           "answer": "The standard error is 0.4. Multiplying by 1.96 gives 0.784, so the interval runs from 50.016 to 51.584.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/weeks/week-10.md",
+          "related": [
+            11
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Exam 1 practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md",
+          "related": [
+            11
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Statistics practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/PRACTICE.md",
+          "related": [
+            11
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "HW4 classifier. No separate course project identified.",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW4.ipynb"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/dsci501-quantitative-foundations/coursework/HW4.ipynb",
+          "related": [
+            8,
+            9,
+            10
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/dsci501-quantitative-foundations",
@@ -737,6 +2684,50 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202022/DSCI%20501"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Course materials/INFO608_McLaurin.docx",
+        "Course materials/week 5-6.pptx",
+        "Group study/GROUP 5 - GRP-03 - Heuristic Analysis Spreadsheet.xlsx",
+        "Group study/GRP-02c Suggested User Survey Outline.docx",
+        "Group study/GRP-02d Interview Preparation.docx",
+        "Group study/Group 5 - Competitive Analysis.xlsx",
+        "Group study/Group 5 - Newegg Coded Results.xlsx",
+        "Individual work/DOET-1.docx",
+        "Individual work/IND-01 HINTS & Tips for Personas Scenarios Flows.docx",
+        "Individual work/Individual-1.docx",
+        "Individual work/doet-2.docx",
+        "Individual work/doet-3.docx",
+        "README.md",
+        "Reconstructed final/REFLECTION.md",
+        "Reconstructed final/TRANSCRIPT.md",
+        "check_study.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/README.md",
+        "coursework/design-notes.md",
+        "coursework/final.md",
+        "coursework/individual.md",
+        "coursework/study.md",
+        "coursework/verify.py",
+        "ratings.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [
+        "02-info608-video.zip"
+      ],
       "id": "info608-human-computer-interaction",
       "term": "Winter 2022",
       "code": "INFO 608",
@@ -747,94 +2738,206 @@ const catalog = {
           "question": "Define one task a participant could attempt without signing in or spending money.",
           "answer": "Finding a product matching two constraints and explaining the choice produces observable evidence without completing a purchase.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/design-notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-00.md",
+          "related": [
+            1,
+            2
+          ],
+          "packages": []
         },
         {
           "title": "Discoverability",
           "question": "Inspect an unfamiliar filter. Record which cues indicate what can be changed.",
           "answer": "A visible control and an explicit selected count support discovery. A changed result list provides feedback.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-01.md",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Mental models",
           "question": "Predict what happens when a shopper returns from a detail page after filtering.",
           "answer": "Compare the expected retained filters with the actual state. Record the mismatch before proposing a redesign.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-02.md",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Slips and mistakes",
           "question": "Contrast choosing the adjacent button with deliberately choosing the wrong category.",
           "answer": "The first is an execution slip. The second reflects an incorrect plan. They call for different interventions.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-03.md",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Persona and flow",
           "question": "Build a fictional scenario using a budget and two compatibility constraints.",
           "answer": "Keep task constraints separate from demographic guesses. Include an observable success condition.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-04.md",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Accessibility",
           "question": "Attempt search, refinement and return using only the keyboard.",
           "answer": "A usable path needs visible focus, predictable tab order and a way to undo a selection.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/design-notes.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-05.md",
+          "related": [
+            1,
+            2
+          ],
+          "packages": []
         },
         {
           "title": "Competitive review",
           "question": "Compare two sites with identical tasks and scoring anchors.",
           "answer": "Report the rating count alongside the mean. A difference of 0.075 alone cannot establish a meaningful user preference.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-06.md",
+          "related": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "packages": []
         },
         {
           "title": "Survey and interview",
           "question": "Replace “Was the helpful filter easy?” with a neutral prompt and one follow-up.",
           "answer": "Ask “How did you narrow the results?” Then ask what the participant expected to happen next.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/study.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-07.md",
+          "related": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         },
         {
           "title": "Heuristic analysis",
           "question": "Recompute a five-rater mean from [1,2,missing,2,2].",
           "answer": "The four valid scores average 1.75. Converting missing to zero changes the mean to 1.4.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/study.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-08.md",
+          "related": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         },
         {
           "title": "Study synthesis",
           "question": "Sort a copy of findings by severity. Compare each row with its source using a stable ID.",
           "answer": "Repeated descriptions may have different ratings. Joining solely by description can silently merge distinct observations.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/study.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-09.md",
+          "related": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         },
         {
           "title": "Presentation and reflection",
           "question": "Present one finding, a limitation and a follow-up test in 90 seconds.",
           "answer": "A useful conclusion names the observed behavior, states how much evidence supports it and proposes a measurable next step.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/final.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/weeks/week-10.md",
+          "related": [
+            14,
+            15
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         }
       ],
       "tests": [
         {
           "label": "Midterm",
-          "title": "Study design checkpoint",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md"
+          "title": "Study design practice",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/individual.md",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Reconstructed presentation and reflection",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/final.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/final.md",
+          "related": [
+            14,
+            15
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         },
         {
           "label": "Project",
           "title": "Usability evaluation using fictional observations",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/study.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/02-winter-2022/info608-human-computer-interaction/coursework/study.md",
+          "related": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "packages": [
+            "02-info608-video.zip"
+          ]
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/02-winter-2022/info608-human-computer-interaction",
@@ -842,6 +2945,205 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202022/INFO%20608"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Final/Contact.java",
+        "Final/Digital.java",
+        "Final/Physical.java",
+        "Final/final.png",
+        "Proj1Final/ExponentResults.txt",
+        "Proj1Final/ExponentTimings.java",
+        "Proj1Final/readme.rtf",
+        "Project2Final/Carwash/Customer.java",
+        "Project2Final/Carwash/Helper.java",
+        "Project2Final/Carwash/Main.java",
+        "Project2Final/Carwash/Statistic.java",
+        "Project2Final/Carwash/WashCard.java",
+        "Project2Final/Carwash/WashType.java",
+        "Project2Final/Carwash/carwash.png",
+        "Project2Final/Project2/Backup.java",
+        "Project2Final/Project2/Doubleroom.java",
+        "Project2Final/Project2/Food.java",
+        "Project2Final/Project2/Hotel.java",
+        "Project2Final/Project2/HotelTester.java",
+        "Project2Final/Project2/Is-Has Relation.png",
+        "Project2Final/Project2/Project 2 Planning.docx",
+        "Project2Final/Project2/README.txt",
+        "Project2Final/Project2/Singleroom.java",
+        "Project2Final/Project2/UML diagram of each class/Backup.png",
+        "Project2Final/Project2/UML diagram of each class/Doubleroom.png",
+        "Project2Final/Project2/UML diagram of each class/Food.png",
+        "Project2Final/Project2/UML diagram of each class/Hotel.png",
+        "Project2Final/Project2/UML diagram of each class/HotelTester.png",
+        "Project2Final/Project2/UML diagram of each class/Singleroom.png",
+        "Project2Final/Project2/UML diagram of each class/holder.png",
+        "Project2Final/Project2/finalUML.png",
+        "Project2Final/Project2/holder.java",
+        "Project2Final/Project2/multiple classes in a relationship.png",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/AdvancedHotelSimulation.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/Customer.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/Helper.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/Main.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/Statistic.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/WashCard.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/carwash/WashType.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/Backup.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/Doubleroom.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/Food.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/Hotel.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/HotelTester.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/Singleroom.java",
+        "Project2Final/Project2Final/AdvancedHotelSimulation/advancedhotelsimulation/hotel/holder.java",
+        "Project2Final/Project2Final/Carwash/Customer.java",
+        "Project2Final/Project2Final/Carwash/Helper.java",
+        "Project2Final/Project2Final/Carwash/Main.java",
+        "Project2Final/Project2Final/Carwash/Statistic.java",
+        "Project2Final/Project2Final/Carwash/WashCard.java",
+        "Project2Final/Project2Final/Carwash/WashType.java",
+        "Project2Final/Project2Final/Carwash/carwash.png",
+        "Project2Final/Project2Final/Project2/AdvancedHotelSimulation.java",
+        "Project2Final/Project2Final/Project2/Backup.java",
+        "Project2Final/Project2Final/Project2/Doubleroom.java",
+        "Project2Final/Project2Final/Project2/Food.java",
+        "Project2Final/Project2Final/Project2/Hotel.java",
+        "Project2Final/Project2Final/Project2/HotelTester.java",
+        "Project2Final/Project2Final/Project2/Is-Has Relation.png",
+        "Project2Final/Project2Final/Project2/Project 2 Planning.docx",
+        "Project2Final/Project2Final/Project2/README.txt",
+        "Project2Final/Project2Final/Project2/Singleroom.java",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/Backup.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/Doubleroom.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/Food.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/Hotel.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/HotelTester.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/Singleroom.png",
+        "Project2Final/Project2Final/Project2/UML diagram of each class/holder.png",
+        "Project2Final/Project2Final/Project2/finalUML.png",
+        "Project2Final/Project2Final/Project2/holder.java",
+        "Project2Final/Project2Final/Project2/multiple classes in a relationship.png",
+        "Project2Final/check_flows.py",
+        "README.md",
+        "Week0/Outline.docx",
+        "Week0/Week 0 Assignment(1).docx",
+        "Week0/practice.py",
+        "Week1/1_student_lab1/Calorie.java",
+        "Week1/Week1Meet/Paint.java",
+        "Week2/2_student_lab2/TestScoreStatistics.java",
+        "Week2/Week2Lab.docx",
+        "Week2/Week2Meet/Identity.java",
+        "Week2/Week2Meet/Week2Meet.docx",
+        "Week2/Week2Meet_Template.docx",
+        "Week3/3_student_lab3/BinaryToDec.java",
+        "Week3/3_student_lab3/BinarytoDecimalScanner.java",
+        "Week3/Week3Lab.docx",
+        "Week3/Week3Meet/PaintTakeTwo.java",
+        "Week3/Week3Meet/PuzzlePage.java",
+        "Week3/Week3Meet/WordScramble.java",
+        "Week3/Week3Meet_Template.docx",
+        "Week4/4_student_lab4/Driver.java",
+        "Week4/4_student_lab4/Ingredients.java",
+        "Week4/Week4Lab.docx",
+        "Week4/Week4Meet.docx",
+        "Week4/Week4Meet/Cafe.java",
+        "Week4/Week4Meet/TestPrep.java",
+        "Week5/5_student_lab5/Bodega.java",
+        "Week5/5_student_lab5/BodegaTester.java",
+        "Week5/5_student_lab5/Food.java",
+        "Week5/5_student_lab5/inventory.java",
+        "Week5/Week5Lab.docx",
+        "Week5/Week5Meet/Fuelable.java",
+        "Week5/Week5Meet/Pallet.java",
+        "Week5/Week5Meet/Truck.java",
+        "Week5/Week5Meet/TruckTester.java",
+        "Week5/Week5Meet_Template.docx",
+        "Week6/6_student_lab6/RandomArray.java",
+        "Week6/6_student_lab6/RandomArrayTester.java",
+        "Week6/Week6Lab.docx",
+        "Week6/Week6Meet/Meeting6.java",
+        "Week6/Week6Meet_Template.docx",
+        "Week7/7_student_lab7/Currency.java",
+        "Week7/7_student_lab7/MusicalInstruments.java",
+        "Week7/7_student_lab7/SoundTesting.java",
+        "Week7/Week7Lab.docx",
+        "Week7/Week7Meet/Meeting7.java",
+        "Week7/Week7Meet_Template.docx",
+        "Week8/8_student_lab8/Temp.java",
+        "Week8/Week8Lab.docx",
+        "Week8/Week8Meet/Meeting8.java",
+        "Week8/Week8Meet_Template.docx",
+        "Week9/9_student_lab9/CreateDoublyLinkedList.java",
+        "Week9/Week9Lab.docx",
+        "Week9/Week9Meet/Meeting9.java",
+        "Week9/Week9Meet_Template.docx",
+        "check_archived_powers.py",
+        "check_course.py",
+        "exponentTimings.java",
+        "practice/LabPractice.java",
+        "student_midterm/Driver.java",
+        "student_midterm/Game.java",
+        "student_midterm/gamedriver.txt"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "Recipe.java",
+        "coursework/README.md",
+        "coursework/Week0/practice.py",
+        "coursework/Week1/lab/Calorie.java",
+        "coursework/Week1/meeting/Paint.java",
+        "coursework/Week2/lab/TestScoreStatistics.java",
+        "coursework/Week2/meeting/Identity.java",
+        "coursework/Week3/lab/BinaryToDec.java",
+        "coursework/Week3/lab/BinarytoDecimalScanner.java",
+        "coursework/Week3/meeting/PaintTakeTwo.java",
+        "coursework/Week4/lab/Driver.java",
+        "coursework/Week4/lab/Ingredients.java",
+        "coursework/Week5/lab/Bodega.java",
+        "coursework/Week5/lab/BodegaTester.java",
+        "coursework/Week5/lab/Food.java",
+        "coursework/Week5/lab/inventory.java",
+        "coursework/Week5/meeting/Fuelable.java",
+        "coursework/Week5/meeting/Pallet.java",
+        "coursework/Week5/meeting/Truck.java",
+        "coursework/Week5/meeting/TruckTester.java",
+        "coursework/Week6/lab/RandomArray.java",
+        "coursework/Week6/lab/RandomArrayTester.java",
+        "coursework/Week6/meeting/Meeting6.java",
+        "coursework/Week7/lab/Currency.java",
+        "coursework/Week7/lab/MusicalInstruments.java",
+        "coursework/Week7/lab/SoundTesting.java",
+        "coursework/Week7/meeting/Meeting7.java",
+        "coursework/Week8/lab/Temp.java",
+        "coursework/Week8/meeting/Meeting8.java",
+        "coursework/Week9/lab/CreateDoublyLinkedList.java",
+        "coursework/Week9/meeting/Meeting9.java",
+        "coursework/check_archived_powers.py",
+        "coursework/final/Contact.java",
+        "coursework/final/Digital.java",
+        "coursework/final/Physical.java",
+        "coursework/midterm/Driver.java",
+        "coursework/midterm/Game.java",
+        "coursework/practice/LabPractice.java",
+        "coursework/project1/ExponentResults.txt",
+        "coursework/project1/ExponentTimings.java",
+        "coursework/project1/early/exponentTimings.java",
+        "coursework/project2/AdvancedHotelSimulation.java",
+        "coursework/project2/advancedhotelsimulation/carwash/Main.java",
+        "coursework/project2/advancedhotelsimulation/hotel/HotelTester.java",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs501-programming",
       "term": "Spring 2022",
       "code": "CS 501",
@@ -852,99 +3154,350 @@ const catalog = {
           "question": "Compile a small program and read one whole line containing spaces.",
           "answer": "Token-based input reads only the first word. A line-based read preserves the full title.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week0",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-00.md",
+          "related": [
+            77,
+            78,
+            79
+          ],
+          "packages": []
         },
         {
           "title": "Units and rounding",
           "question": "A calculation returns 2.1 units and the item can only be purchased whole. Compare truncation with rounding up.",
           "answer": "Three items cover the requirement. This is a new exercise since the original Week 1 worksheets are missing.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-01.md",
+          "related": [
+            80,
+            81
+          ],
+          "packages": []
         },
         {
           "title": "Week 2 statistics",
           "question": "Find the minimum, maximum and average of 50, 70 and 90, then add 71.",
           "answer": "The first mean is 70. The new mean is 70.25. Integer division would lose the fraction.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-02.md",
+          "related": [
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "packages": []
         },
         {
           "title": "Week 3 conversions",
           "question": "Convert 1010 from binary to decimal and back, then calculate the area of a 3 by 4 wall.",
           "answer": "The number is 10 and converts back to 1010. The wall area is 12 square units, so keep its unit separate from the number.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-03.md",
+          "related": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ],
+          "packages": []
         },
         {
           "title": "Week 4 objects",
           "question": "Create two ingredients in the same category with different case and surrounding spaces. Filter and divide by servings.",
           "answer": "The recipe example totals 300 and yields 150 per serving. A blank category is rejected.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-04.md",
+          "related": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "packages": []
         },
         {
           "title": "Week 5 state",
           "question": "Trace inventory before and after a failed purchase. Test a mixed-case board game selection as a midterm review.",
           "answer": "Rejected transactions preserve stock. Case normalization should change the comparison key without overwriting the display name.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-05.md",
+          "related": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109
+          ],
+          "packages": []
         },
         {
           "title": "Week 6 histograms",
           "question": "Distribute 100 readings into bins and check both the tally and mean.",
           "answer": "Bin counts must total 100. A mean computed from bin centers is generally an approximation to the raw mean.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week6",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-06.md",
+          "related": [
+            110,
+            111,
+            112,
+            113,
+            114
+          ],
+          "packages": []
         },
         {
           "title": "Week 7 inheritance",
           "question": "Store two related instruments in a list of a common base type. Predict the method called for each.",
           "answer": "Overridden instance methods dispatch using the runtime object. Test the behavior through a base reference.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week7",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-07.md",
+          "related": [
+            115,
+            116,
+            117,
+            118,
+            119,
+            120
+          ],
+          "packages": []
         },
         {
           "title": "Week 8 sorting",
           "question": "Sort [2,−1,3,4] and calculate its mean. Add a second 4 and repeat.",
           "answer": "The original mean is 2. The new mean is 2.4. Deduplication would change the statistic.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week8",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-08.md",
+          "related": [
+            121,
+            122,
+            123,
+            124
+          ],
+          "packages": []
         },
         {
           "title": "Week 9 linked structures",
           "question": "Sort five names, link neighbors in both directions and traverse from the tail.",
           "answer": "Forward and reverse traversals must be exact inverses. Head.previous and tail.next should be empty.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/Week9",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-09.md",
+          "related": [
+            125,
+            126,
+            127,
+            128
+          ],
+          "packages": []
         },
         {
           "title": "Projects and final",
           "question": "Check 2¹⁰ in a powers report. Save and reload a booking and compare physical and digital contacts.",
           "answer": "Expect 1024 in both outputs. Persistence should preserve booking state and contact-specific fields. This is a suggested review week.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/final",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs501-programming/weeks/week-10.md",
+          "related": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Board game selection",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/midterm"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/midterm",
+          "related": [
+            133,
+            134,
+            135
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Contact management",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/final"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/final",
+          "related": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "packages": []
         },
         {
-          "label": "Project",
-          "title": "Powers, hotel booking and carwash workflows",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/project1"
+          "label": "Project 1",
+          "title": "Powers and exponent timing",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/project1",
+          "related": [
+            5,
+            6,
+            7,
+            131
+          ],
+          "packages": []
         },
         {
           "label": "Project 2",
-          "title": "Carwash service",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/project2"
+          "title": "Hotel booking and carwash service",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming/coursework/project2",
+          "related": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs501-programming",
@@ -952,6 +3505,71 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Spring%202022/CS%20501"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Final/Raut Mangesh.docx",
+        "Final/signal_review.c",
+        "Final/thread0.c",
+        "README.md",
+        "Week2/add.asm",
+        "Week2/check_mips.py",
+        "Week2/countdown.asm",
+        "Week2/nsum.asm",
+        "Week2/student_HW2_Project_1  .docx",
+        "Week2/student_HW2_Project_1  /a.asm",
+        "Week3/student-HW3-Project2/hw3.c",
+        "Week4/HW-4-Assignment-3-UNIX  .docx",
+        "Week4/student-HW-4-Assignment-3-UNIX  /etox.c",
+        "Week5/data.txt",
+        "Week5/file",
+        "Week5/file.c",
+        "Week5/output.txt",
+        "Week6/student-HW-6-Project-5-Basic-Processes.docx",
+        "Week6/student-HW-6-Project-5-Basic-Processes/chat.c",
+        "Week7/HW-7-Project-6-Shell-Part-1-Solution.c",
+        "Week7/shellex.c",
+        "Week8/shellex.c",
+        "Week9/Threads.c",
+        "Week9/project9.c",
+        "csapp.h",
+        "practice/early.c",
+        "practice/midterm.py",
+        "practice/shell-review.patch",
+        "shell_args.h",
+        "verify.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "Threads.c",
+        "coursework/Final/signal_review.c",
+        "coursework/Final/thread0.c",
+        "coursework/README.md",
+        "coursework/Week2/a.asm",
+        "coursework/Week3/hw3.c",
+        "coursework/Week4/etox.c",
+        "coursework/Week5/file.c",
+        "coursework/Week6/chat.c",
+        "coursework/Week7/shell_args.h",
+        "coursework/Week8/collect.c",
+        "coursework/Week9/Threads.c",
+        "coursework/Week9/project9.c",
+        "coursework/practice/early.c",
+        "coursework/practice/midterm.py",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs503-systems-basics",
       "term": "Spring 2022",
       "code": "CS 503",
@@ -962,94 +3580,172 @@ const catalog = {
           "question": "Compile one C program with warnings enabled and distinguish a compiler diagnostic from a runtime failure.",
           "answer": "A missing declaration is visible at compilation. A missing input file becomes apparent when the program runs.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "Representation warm-up",
           "question": "Write the byte 255 in hexadecimal and compare it with an end-of-file marker.",
           "answer": "0xff is a valid byte. Keep the result of a character read in an int until the end-of-file check is complete.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/practice",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-01.md",
+          "related": [
+            26
+          ],
+          "packages": []
         },
         {
           "title": "MIPS",
           "question": "Trace a countdown from three. Test the boundary when the starting value is zero.",
           "answer": "Decide whether zero is printed. Verify that the branch condition terminates in both cases and compare the register trace with the contract.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-02.md",
+          "related": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "packages": []
         },
         {
           "title": "Three-digit numbers",
           "question": "Sum the cubes of each digit for every integer from 100 through 999.",
           "answer": "The matches are 153, 370, 371 and 407. Including 999 tests the loop boundary even though it is not a match.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-03.md",
+          "related": [
+            11
+          ],
+          "packages": []
         },
         {
           "title": "Series approximation",
           "question": "Evaluate the exponential series at x=1 through the term of degree 20.",
           "answer": "Expect about 2.7182818285. There are 21 terms including the constant. Reject a negative degree.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-04.md",
+          "related": [
+            12,
+            13
+          ],
+          "packages": []
         },
         {
           "title": "Binary files",
           "question": "Read a file containing a zero byte, a space and the value 255. Give it a filename containing spaces.",
           "answer": "Verify all three bytes with a byte count. A zero in the data is not a terminator for binary I/O.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-05.md",
+          "related": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "packages": []
         },
         {
           "title": "Process communication",
           "question": "Run a local two-endpoint chat test with a pair of named pipes. Send two lines together.",
           "answer": "Each complete line should be delivered once. A read can return multiple lines or only part of one.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week6",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-06.md",
+          "related": [
+            18,
+            19
+          ],
+          "packages": []
         },
         {
           "title": "Pipelines",
           "question": "Draw the flow from an input file through two programs into a result file.",
           "answer": "Only the first stage should take the redirected input. Only the last stage should own the output. Close unused pipe ends.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week7",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-07.md",
+          "related": [
+            20,
+            21
+          ],
+          "packages": []
         },
         {
           "title": "Background work",
           "question": "Compare starting a background reader with blocking until it returns. Use a bounded handshake.",
           "answer": "The foreground must remain responsive. A completion signal establishes ordering more reliably than a fixed sleep.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week8",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-08.md",
+          "related": [
+            22
+          ],
+          "packages": []
         },
         {
           "title": "Threads",
           "question": "Count the two byte buffers in the public lab, then change one file to a missing path.",
           "answer": "The valid pair gives 1,259 bytes. An unreadable input is an error, not a successful partial count.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week9",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-09.md",
+          "related": [
+            23,
+            24
+          ],
+          "packages": []
         },
         {
           "title": "Final review",
           "question": "Divide integers 0 through 1023 among 16 threads. Repeat for a count not divisible by 16.",
           "answer": "The first sum is 523,776. Distribute the remainder or use adjacent proportional endpoints to cover every value exactly once.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Final",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/cs503-systems-basics/weeks/week-10.md",
+          "related": [
+            1,
+            2,
+            3
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Supplemental midterm exercises",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/practice"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/practice",
+          "related": [
+            27
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Threaded summation and final review",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Final"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Final",
+          "related": [
+            1,
+            2,
+            3
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Named pipes, shells, local chat and threaded file counting",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week9"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics/coursework/Week9",
+          "related": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/cs503-systems-basics",
@@ -1057,6 +3753,75 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Spring%202022/CS%20503"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Course materials/INFO 648 Spring 2022 Syllabus 031822(1).docx",
+        "Course materials/Reflective_Evaluation_Fall2021.docx",
+        "Course materials/Student paper example Program Evaluation Annotated Bibliography.docx",
+        "Data review/ALLOCATIONS.md",
+        "Data review/DATASET-REVIEW.html",
+        "Data review/Data Sets Review short paper(1).docx",
+        "Data review/Dataset.docx",
+        "Data review/Datasets Review Rubric template.docx",
+        "Data review/Healthcare Data Set Review example #1.docx",
+        "Data review/Healthcare Data Set Review example #2.docx",
+        "Data review/allocations.csv",
+        "Data review/check_allocations.py",
+        "Data review/weekly.csv",
+        "Discussions/DB4.docx",
+        "Discussions/DISCUSSION-PRACTICE.md",
+        "Discussions/Forum- DB#3 (Week 5) Safety, Quality & Value; EBM & Guidelines .docx",
+        "Discussions/db-5.docx",
+        "Papers/Annotated Bibliography.docx",
+        "Papers/Artificial Intelligence in Healthcare.docx",
+        "Papers/BIBLIOGRAPHY-SUPPLEMENT.md",
+        "Papers/Briefing Paper final.docx",
+        "Papers/Briefing Paper.docx",
+        "Papers/CPT.docx",
+        "Papers/CPT.pptx",
+        "Papers/WRITING-SUPPLEMENT.html",
+        "README.md",
+        "Team work/Group project info 648.pptx",
+        "Team work/INFO-648 Team Purple.docx",
+        "Team work/Peer Assessment form INFO 648.md",
+        "Team work/Rehearsal.pptx",
+        "Team work/Rubric for team project.docx",
+        "Team work/TEAM-SUPPLEMENT.md",
+        "Team work/Team Project v3.docx",
+        "Team work/Tips for Working as a Team.docx",
+        "Team work/rehearsal.py",
+        "verify.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "allocations.py",
+        "coursework/ALLOCATIONS.md",
+        "coursework/DATASET-REVIEW.html",
+        "coursework/DISCUSSION-PRACTICE.md",
+        "coursework/README.md",
+        "coursework/WRITING-SUPPLEMENT.html",
+        "coursework/allocations.csv",
+        "coursework/bibliography.md",
+        "coursework/check_allocations.py",
+        "coursework/discussions.md",
+        "coursework/project.md",
+        "coursework/reflection.md",
+        "coursework/verify.py",
+        "coursework/weekly.csv",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "info648-healthcare-informatics",
       "term": "Spring 2022",
       "code": "INFO 648",
@@ -1067,94 +3832,200 @@ const catalog = {
           "question": "Define what one row of an allocation dataset measures before graphing it.",
           "answer": "A region-week allocation is a supply measure. It cannot establish administration, patient outcome or individual access.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-00.md",
+          "related": [
+            1,
+            2,
+            3
+          ],
+          "packages": []
         },
         {
           "title": "Introduction and DB1",
           "question": "Describe a change from paper documentation to an electronic workflow. Identify one new source of error.",
           "answer": "Copying an earlier entry can preserve outdated information. A useful comparison considers both speed and review quality.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/discussions.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-01.md",
+          "related": [
+            15
+          ],
+          "packages": []
         },
         {
           "title": "Briefing paper",
           "question": "Turn a study abstract into a claim, a description of its population and one limitation.",
           "answer": "Separate the outcome measured by the authors from a recommendation you infer. Identify the evidence a decision maker still needs.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/WRITING-SUPPLEMENT.html",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-02.md",
+          "related": [
+            21,
+            22
+          ],
+          "packages": []
         },
         {
           "title": "Standards and DB2",
           "question": "Map a structured terminology field to an order-entry workflow. Locate the point where a person checks it.",
           "answer": "A valid code may still describe the wrong action. Record both the terminology version and the human review step.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/discussions.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-03.md",
+          "related": [
+            15,
+            23,
+            24
+          ],
+          "packages": []
         },
         {
           "title": "Standards report",
           "question": "Compare a code system with the format used to transmit a message.",
           "answer": "The code describes meaning. The message structure defines where that meaning travels. Use fictional values for the exercise.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/WRITING-SUPPLEMENT.html",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-04.md",
+          "related": [
+            23,
+            24
+          ],
+          "packages": []
         },
         {
           "title": "DB3 and proposal",
           "question": "Draft a team question with a defined population, task and outcome.",
           "answer": "For example, count report corrections before and after adding duplicate checks. Keep the time windows and denominator comparable.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/discussions.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-05.md",
+          "related": [
+            16,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "packages": []
         },
         {
           "title": "Mid-course reflection",
           "question": "Identify one assumption in a team proposal and a small experiment that could disprove it.",
           "answer": "A missing-data assumption can be tested by counting expected versus observed region-week pairs. No original reflection is inferred.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-06.md",
+          "related": [
+            2
+          ],
+          "packages": []
         },
         {
           "title": "Dataset review",
           "question": "Compute totals from the two-region exercise, then remove one report.",
           "answer": "The valid comparison is a drop from 40 to 32. The incomplete week must fail validation before computing a percentage.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/DATASET-REVIEW.html",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-07.md",
+          "related": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "packages": []
         },
         {
           "title": "DB4 telehealth",
           "question": "Define the denominator for a remote-visit completion rate. Account for failed connections.",
           "answer": "Counting only connected visits omits access failures. Report attempted, connected and completed visits separately.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/discussions.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-08.md",
+          "related": [
+            14
+          ],
+          "packages": []
         },
         {
           "title": "Team project",
           "question": "Budget 9 minutes across 15 narrated slides. Compare the average with a full rehearsal.",
           "answer": "Nine minutes allows 36 seconds per slide on average. The local rehearsal has 551.57 seconds of narration. Timing excludes any live questions.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/project.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-09.md",
+          "related": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "packages": []
         },
         {
           "title": "DB5 and reflection",
           "question": "Write one evidence-based peer comment and one change you would make before repeating your project.",
           "answer": "Name the observed claim, explain its supporting evidence and identify a limitation. Keep individual evaluation records private.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/weeks/week-10.md",
+          "related": [
+            2,
+            17
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Mid-course reflection exercise",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md",
+          "related": [
+            2
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Project review and reflection. No separate exam listed",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/reflection.md",
+          "related": [
+            2,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Team presentation study and weekly allocation analysis",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/project.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/03-spring-2022/info648-healthcare-informatics/coursework/project.md",
+          "related": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/03-spring-2022/info648-healthcare-informatics",
@@ -1162,6 +4033,52 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Spring%202022/INFO%20648"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Handouts/CS_521_Final_2022.tex",
+        "Handouts/CS_521_hw1_2022.tex",
+        "Handouts/CS_521_hw2_2022.tex",
+        "Handouts/CS_521_hw3_2022.tex",
+        "Handouts/CS_521_hw4_2022.tex",
+        "HeavyHitters.java",
+        "MIDTERM-PRACTICE.md",
+        "README.md",
+        "build.py",
+        "build/CS_521_Final_2022.pdf",
+        "build/CS_521_hw1_2022.pdf",
+        "build/CS_521_hw2_2022.pdf",
+        "build/CS_521_hw3_2022.pdf",
+        "build/CS_521_hw4_2022.pdf",
+        "check_listings.py",
+        "mat.h",
+        "practice.py",
+        "verify.py"
+      ],
+      "study": [
+        "FILES.md",
+        "HeavyHitters.java",
+        "README.md",
+        "coursework/MIDTERM-PRACTICE.md",
+        "coursework/README.md",
+        "coursework/final.md",
+        "coursework/hw3.md",
+        "coursework/hw4.md",
+        "coursework/review.md",
+        "coursework/verify.py",
+        "practice.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs521-algorithms",
       "term": "Summer 2022",
       "code": "CS 521",
@@ -1172,94 +4089,161 @@ const catalog = {
           "question": "Give constants for 3n + 7 ≤ Cn. State the threshold.",
           "answer": "C=4 works for every n at least 7. The inequality at the threshold is an equality.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "HW1 induction",
           "question": "Prove the sum of the first n odd integers is n² using the next term.",
           "answer": "The base case is one. Adding 2n+1 to n² produces (n+1)². State which value is assumed and which is proved.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-01.md",
+          "related": [
+            2,
+            11
+          ],
+          "packages": []
         },
         {
           "title": "Growth comparison",
           "question": "Compare (log₂ n)² and n at n=16 and n=256.",
           "answer": "They meet at 16. At 256 the squared logarithm is 64. Sample values illustrate growth, but an eventual bound still needs proof.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-02.md",
+          "related": [
+            2,
+            11
+          ],
+          "packages": []
         },
         {
           "title": "HW2 partitioning",
           "question": "Partition [4,2,4,1,5,4] around 4 using less-than, equal and greater-than regions.",
           "answer": "The region sizes are 2, 3 and 1. Recursing on the equal region would waste work.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-03.md",
+          "related": [
+            3,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Selection",
           "question": "Use the deterministic selector to find the middle value of [7,1,9,1,3].",
           "answer": "Sorting gives [1,1,3,7,9]. The zero-based rank 2 is 3. Include duplicate values in your tests.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-04.md",
+          "related": [
+            3,
+            12
+          ],
+          "packages": []
         },
         {
           "title": "Midterm practice",
           "question": "Expand T(n)=4T(n/4)+4n+4. Count the levels with nonconstant work.",
           "answer": "Each level contributes order n including all subproblems. There are log₄ n internal levels, giving order n log n.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/MIDTERM-PRACTICE.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-05.md",
+          "related": [
+            7
+          ],
+          "packages": []
         },
         {
           "title": "HW3 trees",
           "question": "Construct a search tree from preorder 8, 3, 1, 6, 10. List the inorder output.",
           "answer": "The sorted order is 1, 3, 6, 8, 10. In a valid preorder, once the right subtree begins no later key can be below the root.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/hw3.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-06.md",
+          "related": [
+            4,
+            13
+          ],
+          "packages": []
         },
         {
           "title": "Graph traversal",
           "question": "Compare edges A→B, B→C, A→C with the same graph plus C→A.",
           "answer": "The first is acyclic even with two paths to C. A return to an active ancestor in the second graph closes a cycle.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/hw3.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-07.md",
+          "related": [
+            4,
+            13
+          ],
+          "packages": []
         },
         {
           "title": "HW4 spanning trees",
           "question": "Apply Kruskal to edges AB=1, BC=2, AC=3 and CD=4.",
           "answer": "Keep AB and BC, skip AC because it closes a cycle, then take CD. The total is 7.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/hw4.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-08.md",
+          "related": [
+            5,
+            14
+          ],
+          "packages": []
         },
         {
           "title": "Shortest paths",
           "question": "For A→B of cost 7, A→C of cost 2 and C→B of cost 3, reconstruct a shortest path to B.",
           "answer": "A→C→B costs 5. Compare both the distance and the predecessor sequence.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/hw4.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-09.md",
+          "related": [
+            5,
+            14
+          ],
+          "packages": []
         },
         {
           "title": "Final review",
           "question": "Order compile dependencies and find the inclusive half-frequency winners of [1,2,1,2].",
           "answer": "A valid order places each prerequisite first. Both 1 and 2 occur twice. The outer-product C example is separate from graph ordering.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/final.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/weeks/week-10.md",
+          "related": [
+            1,
+            10
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Supplemental practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/MIDTERM-PRACTICE.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/MIDTERM-PRACTICE.md",
+          "related": [
+            7
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Final topic review and student work",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/final.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/final.md",
+          "related": [
+            1,
+            10
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Implementation exercises. No separate project identified.",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/cs521-algorithms/coursework/review.md",
+          "related": [
+            6,
+            17
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/04-summer-2022/cs521-algorithms",
@@ -1267,6 +4251,184 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Summer%202022/CS521"
     },
     {
+      "originals": [
+        "Assignment 1/module A/A1_module_A.ipynb",
+        "Assignment 1/module B/A1_module_B.ipynb",
+        "Assignment 1/module C/A1_module_C-completed.ipynb",
+        "Assignment 1/module C/A1_module_C.ipynb",
+        "Assignment 2/A2-module-A.ipynb",
+        "Assignment 2/module-A/A2-module-A-completed.ipynb",
+        "Assignment 2/module-A/A2-module-A.ipynb",
+        "Assignment 2/module-A/check_counts.py",
+        "Assignment 2/module-A/img/A10-expected-output.png",
+        "Assignment 2/module-A/img/A11-expected-output.png",
+        "Assignment 2/module-A/img/A12-expected-output.png",
+        "Assignment 2/module-A/img/A14-expected-output.png",
+        "Assignment 2/module-A/img/A2-expected-output.png",
+        "Assignment 2/module-A/img/A3-expected-output.png",
+        "Assignment 2/module-A/img/A5-expected-output.png",
+        "Assignment 2/module-A/img/A8-expected-output.png",
+        "Assignment 2/module-A/img/A9-expected-output.png",
+        "Assignment 2/module-B/A2-module-B-completed.ipynb",
+        "Assignment 2/module-B/A2-module-B.ipynb",
+        "Assignment 2/module-B/img/B11-expected-output.png",
+        "Assignment 2/module-B/img/B13-expected-output.png",
+        "Assignment 2/module-B/img/B18-expected-output.png",
+        "Assignment 2/module-B/img/B7-expected-output.png",
+        "Assignment 2/module-B/img/B8-expected-output.png",
+        "Assignment 2/module-B/img/B9-expected-output.png",
+        "Assignment 2/module-C/A2-module-C-completed.ipynb",
+        "Assignment 2/module-C/A2-module-C.ipynb",
+        "Assignment 2/module-C/img/c5-expected-output.png",
+        "Assignment 2/module-D/A2-module-D-completed.ipynb",
+        "Assignment 2/module-D/A2-module-D.ipynb",
+        "Assignment 3/module A/A3_module_A-completed.ipynb",
+        "Assignment 3/module A/A3_module_A.ipynb",
+        "Assignment 3/module A/img/A10-expected-output.png",
+        "Assignment 3/module A/img/A2-expected-output.png",
+        "Assignment 3/module A/img/A3-expected-output.png",
+        "Assignment 3/module A/img/A5-expected-output.png",
+        "Assignment 3/module A/img/A9-expected-output.png",
+        "Assignment 3/module A/img/SVM_margin.png",
+        "Assignment 3/module B/A3_module_B-completed.ipynb",
+        "Assignment 3/module B/A3_module_B.ipynb",
+        "Assignment 4/A4-module-A-answer-key.ipynb",
+        "Assignment 4/A4-module-B-answer-key.ipynb",
+        "Assignment 4/module-A/module-A-completed.ipynb",
+        "Assignment 4/module-A/module-A.ipynb",
+        "Assignment 4/module-B/module-B-completed.ipynb",
+        "Assignment 4/module-B/module-B-holdout.ipynb",
+        "Assignment 4/module-B/module-B.ipynb",
+        "COURSEWORK.md",
+        "DSCI511 - Term Project/DSCI511 Project.ipynb",
+        "DSCI511 - Term Project/README.txt",
+        "DSCI511 - Term Project/Term Project Presentation.pptx",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/DSCI-521 Summer 2022 Emotion Detection From Text.pptx",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/DSCI_521_Group_Project_2022.ipynb",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/Readme.txt",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/check_emotion.py",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/emotion_cleaner.py",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/emotion_review.ipynb",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/grouped_emotions.py",
+        "DSCI_521_Group_Project/Final Group Project Summer 2022 DSXI-521/project-1.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/DSCI_521_Project_Scoping_Kriti_Cynthia_Ansumana.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/Phase_1_Report.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/data_exhibition.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/ca_missing.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/data.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/gender_dist.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/heart_disease_dist.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/sample_pop.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie-unpacked/Phase_1_report_Aviv_Hope_Joshua_Willie/img/thal_missing.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/Phase_1_Report.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/data_exhibition.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/ca_missing.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/data.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/gender_dist.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/heart_disease_dist.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/sample_pop.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Phase_1_report_Aviv_Hope_Joshua_Willie/img/thal_missing.png",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/Project Scoping.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/project-1.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/project-unpacked/project/ProjectScoping_&_EDA.ipynb",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/project-unpacked/project/data/stroke.csv",
+        "DSCI_521_Group_Project/Final_Project_Proposal_Summer_2021/project/ProjectScoping_&_EDA.ipynb",
+        "DSCI_521_Group_Project/josh separate project/DSCI 521 Emotion Detection.pptx",
+        "DSCI_521_Group_Project/josh separate project/DSCI_521_Group_Project.ipynb",
+        "DSCI_521_Group_Project/josh separate project/README.txt",
+        "Guides/ANSWERS.md",
+        "Guides/ASSESSMENTS.md",
+        "Guides/PROJECT-REVIEW.md",
+        "Guides/REFERENCE.md",
+        "Matplotlib-figures/2A-01-cell-11.png",
+        "Matplotlib-figures/2A-02-cell-16.png",
+        "Matplotlib-figures/2A-03-cell-33.png",
+        "Matplotlib-figures/2A-04-cell-47.png",
+        "Matplotlib-figures/2A-05-cell-52.png",
+        "Matplotlib-figures/2A-06-cell-58.png",
+        "Matplotlib-figures/2A-07-cell-63.png",
+        "Matplotlib-figures/2A-08-cell-66.png",
+        "Matplotlib-figures/2A-09-cell-77.png",
+        "Matplotlib-figures/2B-01-cell-30.png",
+        "Matplotlib-figures/2B-02-cell-35.png",
+        "Matplotlib-figures/2B-03-cell-38.png",
+        "Matplotlib-figures/2B-04-cell-47.png",
+        "Matplotlib-figures/2B-05-cell-57.png",
+        "Matplotlib-figures/2B-06-cell-78.png",
+        "Matplotlib-figures/2C-01-cell-26.png",
+        "Matplotlib-figures/3A-01-cell-13.png",
+        "Matplotlib-figures/3A-02-cell-18.png",
+        "Matplotlib-figures/3A-03-cell-27.png",
+        "Matplotlib-figures/3A-04-cell-42.png",
+        "Matplotlib-figures/3A-05-cell-49.png",
+        "Matplotlib-figures/4A-01-cell-10.png",
+        "Matplotlib-figures/4A-02-cell-15.png",
+        "Matplotlib-figures/4A-03-cell-15.png",
+        "Matplotlib-figures/4A-04-cell-15.png",
+        "Matplotlib-figures/Emotion-01-cell-9.png",
+        "Matplotlib-figures/Emotion-02-cell-13.png",
+        "Matplotlib-figures/Emotion-03-cell-17.png",
+        "Matplotlib-figures/Emotion-04-cell-18.png",
+        "Matplotlib-figures/Emotion-05-cell-19.png",
+        "Matplotlib-figures/Emotion-06-cell-26.png",
+        "Matplotlib-figures/Emotion-07-cell-53.png",
+        "Matplotlib-figures/Emotion-08-cell-55.png",
+        "Matplotlib-figures/Emotion-09-cell-56.png",
+        "Matplotlib-figures/Emotion-10-cell-57.png",
+        "Matplotlib-figures/Emotion-11-cell-59.png",
+        "Matplotlib-figures/Emotion-12-cell-61.png",
+        "Matplotlib-figures/Emotion-13-cell-62.png",
+        "Matplotlib-figures/Emotion-14-cell-63.png",
+        "Matplotlib-figures/index.html",
+        "README.md",
+        "assignment-requirements.txt",
+        "check_answers.py",
+        "check_reference.py",
+        "emotion-requirements.txt",
+        "practice_assessments.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/Assignment1.ipynb",
+        "coursework/Assignment2.ipynb",
+        "coursework/Assignment3.ipynb",
+        "coursework/Assignment4.ipynb",
+        "coursework/README.md",
+        "coursework/a1a_locations.py",
+        "coursework/a1b_context.py",
+        "coursework/a1c_similarity.py",
+        "coursework/a2a_series.py",
+        "coursework/a2b_pay.py",
+        "coursework/a2c_graph.py",
+        "coursework/a2d_baskets.py",
+        "coursework/a3a_separator.py",
+        "coursework/a3b_probability.py",
+        "coursework/a4a_projection.py",
+        "coursework/a4b_sentiment.py",
+        "coursework/degrees.png",
+        "coursework/emotion.py",
+        "coursework/practice.py",
+        "coursework/requirements.txt",
+        "coursework/valence.png",
+        "coursework/verify.py",
+        "overlap.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [
+        "04-dsci521-data.zip",
+        "04-dsci521-video.zip"
+      ],
       "id": "dsci521-data-analysis",
       "term": "Summer 2022",
       "code": "DSCI 521",
@@ -1277,94 +4439,262 @@ const catalog = {
           "question": "Write down a dataset’s unit of observation, row count and stable row key before filtering.",
           "answer": "A row number can change after sorting. Keep an explicit key when mapping neighbors back to labels.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-00.md",
+          "related": [
+            84,
+            85,
+            86,
+            87,
+            129
+          ],
+          "packages": []
         },
         {
           "title": "Module 1A",
           "question": "Compare count vectors (10,20) and (20,40) before and after normalizing by their totals.",
           "answer": "The counts differ but the proportions agree. Choose counts for volume and proportions for composition.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment1.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-01.md",
+          "related": [
+            0
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 1B",
           "question": "Build a word-to-position index for “red blue red green”. Return one word of context on each side of red.",
           "answer": "The zero-based hits are 0 and 2. Clip the first window at the start instead of wrapping to the final word.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment1.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-02.md",
+          "related": [
+            1
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 1C",
           "question": "Exclude one query row from a similarity calculation. Test when the best match is the last remaining row.",
           "answer": "Apply the same mask to row IDs and features. Otherwise a correct similarity can be assigned to the wrong item.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment1.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-03.md",
+          "related": [
+            2,
+            3
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 2A",
           "question": "Compute a daily weighted mean for scores 2 and 8 with counts 3 and 1.",
           "answer": "The weighted mean is 3.5. Averaging the two scores directly gives 5 and ignores the counts. A date alone cannot explain a change.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment2.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-04.md",
+          "related": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 2B",
           "question": "Filter overtime and salary fields independently. Include one worker with salary but no overtime.",
           "answer": "Salary summaries should retain that worker unless the question explicitly limits the population to overtime recipients.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment2.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-05.md",
+          "related": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Modules 2C and 2D",
           "question": "Use baskets [a,b], [a,b,c] and [a,c]. Calculate support for {a,b} and confidence of the rule b→a.",
           "answer": "The pair occurs in two of three baskets. Both baskets containing b also contain a. Deduplicate items within each basket.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment2.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-06.md",
+          "related": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Modules 3A and 3B",
           "question": "Check the denominator behind a group rate. Distinguish disjoint events from independent events.",
           "answer": "Two positive-probability events that never coincide cannot be independent. Their joint probability is zero while their product is positive.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment3.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-07.md",
+          "related": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 4A",
           "question": "Fit dimensionality reduction on training digits only. Choose the fewest components reaching 95% explained variance.",
           "answer": "Use cumulative explained variance on the training data. Apply the fitted transform to held-out digits without refitting.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment4.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-08.md",
+          "related": [
+            40,
+            42,
+            43
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Module 4B",
           "question": "Contrast a vocabulary fitted on all texts with one fitted on the training split alone.",
           "answer": "An unseen feature cannot enter the second vocabulary. Compare the same held-out labels, keeping the split fixed.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/Assignment4.ipynb",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-09.md",
+          "related": [
+            41,
+            44,
+            45,
+            46
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "title": "Emotion project",
           "question": "Group duplicate texts before splitting, then repeat the audit using feature vectors.",
           "answer": "In the local analysis 36 held-out vectors still matched training vectors. Excluding them moved accuracy from 33.07% to 33.05%. A small change still merits disclosure.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/emotion.py",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/weeks/week-10.md",
+          "related": [
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "packages": [
+            "04-dsci521-data.zip",
+            "04-dsci521-video.zip"
+          ]
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Recipe analysis practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/practice.py"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/practice.py",
+          "related": [
+            133
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "label": "Final",
           "title": "Feature evaluation practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/practice.py"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/practice.py",
+          "related": [
+            133
+          ],
+          "packages": [
+            "04-dsci521-data.zip"
+          ]
         },
         {
           "label": "Project",
           "title": "Emotion classification and grouped holdout study",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/emotion.py"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/04-summer-2022/dsci521-data-analysis/coursework/emotion.py",
+          "related": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": [
+            "04-dsci521-data.zip",
+            "04-dsci521-video.zip"
+          ]
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/04-summer-2022/dsci521-data-analysis",
@@ -1372,6 +4702,64 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Summer%202022/DSCI521"
     },
     {
+      "originals": [
+        "Assignments/A1.docx",
+        "Assignments/A2.docx",
+        "Assignments/A3 New.docx",
+        "Assignments/A3.docx",
+        "Assignments/a1-review.sql",
+        "Assignments/a1.sql",
+        "Assignments/a1answers.sql",
+        "Assignments/a2-review.sql",
+        "Assignments/a2.sql",
+        "Assignments/a2answers.sql",
+        "Assignments/a3.txt",
+        "Assignments/a3answers.docx",
+        "Assignments/check_schedules.py",
+        "Assignments/check_sql.py",
+        "Assignments/check_university.py",
+        "Assignments/set_a1.sql",
+        "Assignments/university.html",
+        "Assignments/university.png",
+        "Assignments/university.sql",
+        "Assignments/university_example.sql",
+        "COURSEWORK.md",
+        "README.md"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "catalog.sql",
+        "check.py",
+        "coursework/README.md",
+        "coursework/a1-review.sql",
+        "coursework/a1.sql",
+        "coursework/a2-review.sql",
+        "coursework/a2.sql",
+        "coursework/a3-original.txt",
+        "coursework/a3.txt",
+        "coursework/check_schedules.py",
+        "coursework/check_university.py",
+        "coursework/model.md",
+        "coursework/practice.md",
+        "coursework/shop.sql",
+        "coursework/traces.txt",
+        "coursework/university.sql",
+        "coursework/university_example.sql",
+        "coursework/verify.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs500-databases",
       "term": "Winter 2023",
       "code": "CS 500",
@@ -1382,94 +4770,193 @@ const catalog = {
           "question": "List the primary key and foreign key in the catalog example. Add a product with a missing category.",
           "answer": "The product ID identifies a row. The category reference must resolve to an existing category when foreign keys are enabled.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/shop.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-00.md",
+          "related": [
+            15
+          ],
+          "packages": []
         },
         {
           "title": "A1 selection",
           "question": "Search a fictional product description for a singular bottle as well as plural bottles. Add a negative example.",
           "answer": "Both bottle and bottles should match the intended rule. Decide whether bottleneck belongs before writing a substring condition.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a1.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-01.md",
+          "related": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "packages": []
         },
         {
           "title": "A1 joins",
           "question": "Join orders to their lines. Compare the count of order IDs with the count of distinct IDs.",
           "answer": "An order with three lines repeats its ID three times. Choose the unit of analysis before counting.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a1-review.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-02.md",
+          "related": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "packages": []
         },
         {
           "title": "A1 arithmetic",
           "question": "Compute a total from two prices of 199 cents and one of 250 cents. Format only at the end.",
           "answer": "The total is 648 cents. If applying fractional discounts, state whether rounding occurs per line or per order.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a1-review.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-03.md",
+          "related": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "packages": []
         },
         {
           "title": "A2 grouping",
           "question": "Create two customers with the same display name. Give each a different order.",
           "answer": "Two customer IDs must yield two groups. Grouping solely by name merges unrelated customers.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a2.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-04.md",
+          "related": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "packages": []
         },
         {
           "title": "A2 missing values",
           "question": "Compare COUNT(*) and COUNT(product.id) for a category with no products after a left join.",
           "answer": "The first gives one placeholder row. The second gives zero products. SUM of the missing column needs an explicit default.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a2-review.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-05.md",
+          "related": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "packages": []
         },
         {
           "title": "A2 ranking",
           "question": "Construct two cities tied for the highest number of customers and a third with missing city data.",
           "answer": "Return both leaders if the specification allows ties. Decide whether unknown locations form a separate group.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a2-review.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-06.md",
+          "related": [
+            1,
+            7,
+            8,
+            9
+          ],
+          "packages": []
         },
         {
           "title": "A3 conflicts",
           "question": "Compare R1(A), W2(A), R2(B), W1(B). Draw an arrow for each conflicting order.",
           "answer": "The operations on A give 1→2. The operations on B give 2→1. A directed cycle prevents conflict serializability.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a3-original.txt",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-07.md",
+          "related": [
+            2,
+            3,
+            10,
+            11
+          ],
+          "packages": []
         },
         {
           "title": "A3 serial orders",
           "question": "Switch the final two operations in the previous schedule and recompute the graph.",
           "answer": "The conflict on B now points from 1 to 2, agreeing with A. A topological ordering gives transaction 1 followed by 2.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/a3.txt",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-08.md",
+          "related": [
+            2,
+            3,
+            10,
+            11
+          ],
+          "packages": []
         },
         {
           "title": "University model",
           "question": "Distinguish a course from a section offered in a particular term. Model an enrollment.",
           "answer": "The same catalog number can have several sections. A student and a specific section jointly identify the enrollment.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/model.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-09.md",
+          "related": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "packages": []
         },
         {
           "title": "Constraint review",
           "question": "Test a positive enrollment, a duplicate enrollment and a nonexistent section in independent transactions.",
           "answer": "A valid row succeeds. Uniqueness rejects the duplicate, and a foreign key rejects the missing section. Roll back test data between cases.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/university.sql",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/weeks/week-10.md",
+          "related": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Query practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/practice.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/practice.md",
+          "related": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "packages": []
         },
         {
           "label": "Final",
-          "title": "Transaction schedule review",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/practice.md"
+          "title": "Transaction schedule practice. No original exam located",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/practice.md",
+          "related": [
+            2,
+            3,
+            10,
+            11
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "University database extension for practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/university_example.sql"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs500-databases/coursework/university_example.sql",
+          "related": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs500-databases",
@@ -1477,6 +4964,134 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202023/CS500"
     },
     {
+      "originals": [
+        "COURSEWORK.md",
+        "Project/Graphical User Interfaces(EvaluationReport).docx",
+        "Project/REVIEW.md",
+        "README.md",
+        "a0/run.py",
+        "a0/static/img/goat1-sm.jpg",
+        "a0/static/lib/bootstrap/LICENSE.txt",
+        "a0/static/lib/bootstrap/bootstrap.min.css",
+        "a0/static/lib/bootstrap/bootstrap.min.css.map",
+        "a0/static/lib/bootstrap/bootstrap.min.js",
+        "a0/static/lib/bootstrap/bootstrap.min.js.map",
+        "a0/static/lib/jquery/LICENSE.txt",
+        "a0/static/lib/jquery/jquery.min.js",
+        "a0/static/lib/jquery/jquery.min.map",
+        "a0/templates/base.html",
+        "a0/templates/home.html",
+        "a1/data/data.txt",
+        "a1/run.py",
+        "a1/static/css/base.css",
+        "a1/static/img/bike-icon.svg",
+        "a1/static/img/bikes/euromini.jpg",
+        "a1/static/img/bikes/huffy.jpg",
+        "a1/static/img/bikes/mongoose.jpg",
+        "a1/static/img/bikes/razor.jpg",
+        "a1/static/img/bikes/roadmaster.jpg",
+        "a1/static/img/bikes/shaofu.jpg",
+        "a1/static/img/bikes/sixthreezero.jpg",
+        "a1/static/img/bikes/swagtron.jpg",
+        "a1/static/img/bikes/tricycle.jpg",
+        "a1/static/img/bikes/unicycle.jpg",
+        "a1/static/img/goat0.png",
+        "a1/static/img/goat1.jpg",
+        "a1/static/img/philly.jpg",
+        "a1/static/lib/bootstrap/LICENSE.txt",
+        "a1/static/lib/bootstrap/bootstrap.min.css",
+        "a1/static/lib/bootstrap/bootstrap.min.css.map",
+        "a1/static/lib/bootstrap/bootstrap.min.js",
+        "a1/static/lib/bootstrap/bootstrap.min.js.map",
+        "a1/static/lib/jquery/LICENSE.txt",
+        "a1/static/lib/jquery/jquery.min.js",
+        "a1/static/lib/jquery/jquery.min.map",
+        "a1/static/lib/popper/LICENSE.txt",
+        "a1/static/lib/popper/popper.min.js",
+        "a1/static/lib/popper/popper.min.js.map",
+        "a1/templates/about.html",
+        "a1/templates/base.html",
+        "a1/templates/bikes.html",
+        "a1/templates/home.html",
+        "a2/bikes.db",
+        "a2/db.py",
+        "a2/dev/bikes.csv",
+        "a2/dev/create_db.txt",
+        "a2/dev/rebuild.sql",
+        "a2/run.py",
+        "a2/static/css/base.css",
+        "a2/static/img/bike-icon.svg",
+        "a2/static/img/bikes/euromini.jpg",
+        "a2/static/img/bikes/huffy.jpg",
+        "a2/static/img/bikes/mongoose.jpg",
+        "a2/static/img/bikes/razor.jpg",
+        "a2/static/img/bikes/roadmaster.jpg",
+        "a2/static/img/bikes/shaofu.jpg",
+        "a2/static/img/bikes/sixthreezero.jpg",
+        "a2/static/img/bikes/swagtron.jpg",
+        "a2/static/img/bikes/tricycle.jpg",
+        "a2/static/img/bikes/unicycle.jpg",
+        "a2/static/img/philly.jpg",
+        "a2/static/js/rentView.js",
+        "a2/static/lib/bootstrap/LICENSE.txt",
+        "a2/static/lib/bootstrap/bootstrap.min.css",
+        "a2/static/lib/bootstrap/bootstrap.min.css.map",
+        "a2/static/lib/bootstrap/bootstrap.min.js",
+        "a2/static/lib/bootstrap/bootstrap.min.js.map",
+        "a2/static/lib/jquery/LICENSE.txt",
+        "a2/static/lib/jquery/jquery.min.js",
+        "a2/static/lib/jquery/jquery.min.map",
+        "a2/static/lib/popper/LICENSE.txt",
+        "a2/static/lib/popper/popper.min.js",
+        "a2/static/lib/popper/popper.min.js.map",
+        "a2/templates/about.html",
+        "a2/templates/base.html",
+        "a2/templates/home.html",
+        "a2/templates/rent.html",
+        "a2/test_rent.py",
+        "check_browser.cjs",
+        "check_browser.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/README.md",
+        "coursework/a0/run.py",
+        "coursework/a0/templates/base.html",
+        "coursework/a0/templates/home.html",
+        "coursework/a1/run.py",
+        "coursework/a1/static/css/base.css",
+        "coursework/a1/templates/about.html",
+        "coursework/a1/templates/base.html",
+        "coursework/a1/templates/bikes.html",
+        "coursework/a1/templates/home.html",
+        "coursework/a2/db.py",
+        "coursework/a2/run.py",
+        "coursework/a2/static/css/base.css",
+        "coursework/a2/static/js/rentView.js",
+        "coursework/a2/templates/about.html",
+        "coursework/a2/templates/base.html",
+        "coursework/a2/templates/home.html",
+        "coursework/a2/templates/rent.html",
+        "coursework/a2/test_rent.py",
+        "coursework/evaluation.md",
+        "coursework/verify.py",
+        "index.html",
+        "station.js",
+        "test.js",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [],
       "id": "cs530-user-interfaces",
       "term": "Winter 2023",
       "code": "CS 530",
@@ -1487,94 +5102,481 @@ const catalog = {
           "question": "Open the rental desk and identify the source of its initial state. Refresh after renting one bike.",
           "answer": "The introductory example starts with three bikes on every load. A server-backed version can persist changes.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-00.md",
+          "related": [
+            0
+          ],
+          "packages": []
         },
         {
           "title": "A0 interaction",
           "question": "Activate a control with the keyboard. Observe both the visible label and keyboard focus.",
           "answer": "A visible response does not guarantee usable keyboard interaction. Track which element receives the next key.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a0",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-01.md",
+          "related": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "packages": []
         },
         {
           "title": "A0 semantics",
           "question": "Review every link and button. Replace any empty navigation action with meaningful text or a real destination.",
           "answer": "A button changes state. A link should provide a destination. An empty link can unexpectedly scroll the page.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a0",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-02.md",
+          "related": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "packages": []
         },
         {
           "title": "A1 catalog",
           "question": "Build a small catalog with name, frame size and availability. Compare two entries with different measurement units.",
           "answer": "Attach the unit to the heading or each value. Bare numbers cannot establish that the frame sizes are comparable.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-03.md",
+          "related": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "packages": []
         },
         {
           "title": "A1 responsive layout",
           "question": "Test the catalog at 320, 390, 768 and 1280 CSS pixels. Check navigation at each width.",
           "answer": "The page should fit the viewport and preserve labels and controls. A collapsed menu needs an accessible toggle.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-04.md",
+          "related": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "packages": []
         },
         {
           "title": "A2 inventory",
           "question": "Starting at three, attempt four rentals and then four returns.",
           "answer": "Expect 2,1,0,0 followed by 1,2,3,3. The final action in each direction must leave the stock unchanged.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-05.md",
+          "related": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         },
         {
           "title": "A2 persistence",
           "question": "Compare state after a page reload between an in-memory interface and a database-backed version.",
           "answer": "Local variables reset when the page reloads. Stored quantities should be loaded again from the authoritative source.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-06.md",
+          "related": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         },
         {
           "title": "A2 concurrency",
           "question": "Two clients see one bike left. Sketch how the server can guarantee only one success.",
           "answer": "Use an atomic conditional decrement where stock is positive. The affected-row count distinguishes the winner from the stale request.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-07.md",
+          "related": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         },
         {
           "title": "Evaluation protocol",
           "question": "Ask a tester to rent and return a bike without naming the button. Define success in advance.",
           "answer": "The task ends when the original count is restored. Observe errors, focus changes and completion time without coaching.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-08.md",
+          "related": [
+            1,
+            2
+          ],
+          "packages": []
         },
         {
           "title": "Project review",
           "question": "Inspect the controls at zero stock using the keyboard. Observe where focus goes after the last available rental.",
           "answer": "The current button remains reachable. The unavailable state is conveyed programmatically and the handler must refuse the action.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-09.md",
+          "related": [
+            1,
+            2,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         },
         {
           "title": "Final reflection",
           "question": "Separate a finding from a prediction. Identify one behavior that still needs a real device test.",
           "answer": "A headless browser can measure overflow. It cannot establish a participant’s comfort or the quality of a specific screen reader’s announcements.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/weeks/week-10.md",
+          "related": [
+            1,
+            2
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Interface practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md",
+          "related": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "packages": []
         },
         {
           "label": "Final",
-          "title": "Rental flow review",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2"
+          "title": "Rental flow practice. No original exam located",
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces/coursework/a2",
+          "related": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Reconstructed evaluation and rental application",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs530-user-interfaces/coursework/evaluation.md",
+          "related": [
+            1,
+            2,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs530-user-interfaces",
@@ -1582,6 +5584,80 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202023/CS530"
     },
     {
+      "originals": [
+        "A1/Screenshot 2023-03-30 at 7.22.40 AM.png",
+        "A1/dis.c",
+        "A2/Screenshot 2023-03-30 at 7.23.07 AM.png",
+        "A2/devprog.c",
+        "A2/dis.c",
+        "A2/quantum.h",
+        "A2/test1.b",
+        "A3/alloc.c",
+        "A4/kbd.c",
+        "A5/devskel.c",
+        "COURSEWORK.md",
+        "README.md",
+        "Written work/CS543 Final.docx",
+        "Written work/Midterm OS.docx",
+        "Written work/Problem Set 1 CS543.docx",
+        "Written work/Problem Set 2 CS543.docx",
+        "Written work/p2.png",
+        "check_coursework.py",
+        "exam_controller.c",
+        "integration/README.md",
+        "integration/build.py",
+        "integration/build.txt",
+        "integration/check.b",
+        "integration/course.sha256",
+        "integration/debian.sha256",
+        "integration/extended.txt",
+        "integration/guest-init",
+        "integration/host_checks.c",
+        "integration/host_checks.py",
+        "integration/native.sh",
+        "integration/pc.py",
+        "integration/pc.txt",
+        "test_written.py"
+      ],
+      "study": [
+        "FILES.md",
+        "README.md",
+        "coursework/A1/dis.c.patch",
+        "coursework/A2/devprog.c.patch",
+        "coursework/A2/dis.c.patch",
+        "coursework/A2/quantum.h",
+        "coursework/A2/test1.b",
+        "coursework/A3/alloc.c.patch",
+        "coursework/A4/kbd.c.patch",
+        "coursework/A5/mirror.inc",
+        "coursework/README.md",
+        "coursework/integration/build.txt",
+        "coursework/integration/check.b",
+        "coursework/integration/extended.txt",
+        "coursework/integration/host_checks.c",
+        "coursework/integration/host_checks.py",
+        "coursework/integration/pc.txt",
+        "coursework/integration/results.sha256",
+        "coursework/verify.py",
+        "coursework/written.md",
+        "exam_controller.c",
+        "test_written.py",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [
+        "05-cs543-inferno.zip",
+        "05-cs543-video.zip"
+      ],
       "id": "cs543-operating-systems",
       "term": "Winter 2023",
       "code": "CS 543",
@@ -1592,94 +5668,207 @@ const catalog = {
           "question": "Draw separate paths for a hosted interpreter and a bootable PC kernel. Identify where the keyboard driver belongs.",
           "answer": "A1–A3 use the hosted interpreter. Keyboard and mirrored storage belong to the standalone A4–A5 kernel.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/integration",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-00.md",
+          "related": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": []
         },
         {
           "title": "A1 build time",
           "question": "Convert 90,061 seconds since an epoch to a UTC time of day by taking the remainder modulo 86,400.",
           "answer": "The remainder is 3,661 seconds or 01:01:01. A build timestamp is distinct from a process start time.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-01.md",
+          "related": [
+            0,
+            1
+          ],
+          "packages": []
         },
         {
           "title": "A2 scheduling",
           "question": "Grow a time slice by half, rounding the increment upward. Start at one and apply a ceiling of 9,000.",
           "answer": "The first values are 1, 2, 3, 5, 8. Rounding downward leaves one unchanged. Enforce the cap after growth.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-02.md",
+          "related": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "packages": []
         },
         {
           "title": "Problem set 1",
           "question": "Model two workers taking locks X and Y in opposite orders. Can rejecting the last request alone clear a deadlock?",
           "answer": "No. Each may still hold the lock needed by the other. Use a consistent acquisition order or release resources on rollback.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-03.md",
+          "related": [
+            14
+          ],
+          "packages": []
         },
         {
           "title": "A3 allocation",
           "question": "Remove the indexed block from a ring of three free blocks of equal size.",
           "answer": "Advance the index to another member. When the final block leaves, clear the slot. Check both the ring and its parent tree.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-04.md",
+          "related": [
+            7
+          ],
+          "packages": []
         },
         {
           "title": "Midterm review",
           "question": "Represent a compare-and-swap that observes 3, expects 2 and proposes 7.",
           "answer": "The memory stays 3 on failure. Keep the observed value available so the caller can decide whether to retry.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-05.md",
+          "related": [
+            13
+          ],
+          "packages": []
         },
         {
           "title": "Problem set 2",
           "question": "Estimate average rotational delay for 3,600 and 10,000 revolutions per minute.",
           "answer": "Half a revolution takes 30,000 divided by RPM milliseconds. The respective delays are 8.33 and 3 milliseconds before seek or transfer.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-06.md",
+          "related": [
+            15,
+            16
+          ],
+          "packages": []
         },
         {
           "title": "A4 keyboard",
           "question": "Type asdf with one keyboard layout, toggle to Dvorak and type the same physical keys. Toggle back.",
           "answer": "The Dvorak mapping produces aoeu. Verify uppercase separately and ensure the second toggle restores asdf.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-07.md",
+          "related": [
+            8
+          ],
+          "packages": [
+            "05-cs543-inferno.zip"
+          ]
         },
         {
           "title": "A5 mirrored storage",
           "question": "Trace a successful bind followed by a duplicate-path bind. Decide what the next read should use.",
           "answer": "Reject the second request and keep the last valid pair. Two different names may still refer to one file.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-08.md",
+          "related": [
+            9
+          ],
+          "packages": [
+            "05-cs543-inferno.zip",
+            "05-cs543-video.zip"
+          ]
         },
         {
           "title": "A5 project",
           "question": "Consider a failed second write after a successful first write. Explain what the reader could observe.",
           "answer": "The files can diverge. Path lifetime checks prevent stale references but cannot provide crash recovery. A recovery protocol needs durable state.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/integration",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-09.md",
+          "related": [
+            9,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "05-cs543-inferno.zip",
+            "05-cs543-video.zip"
+          ]
         },
         {
           "title": "Final controller",
           "question": "Calculate how many sectors a two-byte read at offset 511 requires when sectors contain 512 bytes.",
           "answer": "The read covers offsets 511 and 512 in two sectors. A zero-byte read needs no transfer. Test the final byte of the disk separately.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/weeks/week-10.md",
+          "related": [
+            12,
+            18
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Worked operating systems topics",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/coursework/written.md",
+          "related": [
+            13
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Controller model and worked final topics",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/exam_controller.c"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/05-winter-2023/cs543-operating-systems/exam_controller.c",
+          "related": [
+            12,
+            18
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "A5 mirrored storage. No distinct capstone located.",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A5"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems/coursework/A5",
+          "related": [
+            9,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "packages": [
+            "05-cs543-inferno.zip",
+            "05-cs543-video.zip"
+          ]
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/05-winter-2023/cs543-operating-systems",
@@ -1687,6 +5876,212 @@ const catalog = {
       "archive": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/archive/Winter%202023/CS543"
     },
     {
+      "originals": [
+        "Automatic-results/auto-page1.png",
+        "Automatic-results/auto-page2.png",
+        "Automatic-results/corners1.csv",
+        "Automatic-results/corners2.csv",
+        "COURSEWORK.md",
+        "Final Project CV583/Automatic borders for Image 1.png",
+        "Final Project CV583/Automatic borders for Image 2.png",
+        "Final Project CV583/Detected Peaks for Image 1.png",
+        "Final Project CV583/Detected Peaks for Image 2.png",
+        "Final Project CV583/Edge Image 1.png",
+        "Final Project CV583/Edge Image 2.png",
+        "Final Project CV583/Hough Transform for Line Image 1.png",
+        "Final Project CV583/Hough Transform for Line Image 2.png",
+        "Final Project CV583/Manual borders for Image 1.png",
+        "Final Project CV583/Manual borders for Image 2.png",
+        "Final Project CV583/README.txt",
+        "Final Project CV583/Rectified Image 1.png",
+        "Final Project CV583/Rectified Image 2.png",
+        "Final Project CV583/automatic_borders.py",
+        "Final Project CV583/check_geometry.py",
+        "Final Project CV583/finalproject.latex",
+        "Final Project CV583/finalprojectimage1.m",
+        "Final Project CV583/finalprojectimage2.m",
+        "Final Project CV583/input1.png",
+        "Final Project CV583/input2.png",
+        "Final Project CV583/rectifyPage.m",
+        "Guides/ASSESSMENTS.md",
+        "Guides/FINAL.md",
+        "Guides/HW1-3.md",
+        "Guides/HW4-5.md",
+        "HW1/Blue_Channel_Histogram.jpg",
+        "HW1/Green_Channel_Histogram.jpg",
+        "HW1/HW1.tex",
+        "HW1/Readme HW1.txt",
+        "HW1/Red_Channel_Histogram.jpg",
+        "HW1/binary_25_t.jpg",
+        "HW1/binary_50_t.jpg",
+        "HW1/binary_75_t.jpg",
+        "HW1/gamma_0.2.jpg",
+        "HW1/gamma_1.jpg",
+        "HW1/gamma_50.jpg",
+        "HW1/grayscale histogram.jpg",
+        "HW1/grayscale.jpg",
+        "HW1/hue_image.jpg",
+        "HW1/hw1.m",
+        "HW1/input_1.jpg",
+        "HW1/mappings.jpg",
+        "HW2/3X3 sigma-2.png",
+        "HW2/5X5 sigma-3.png",
+        "HW2/7X7 sigma-4.png",
+        "HW2/9X9 sigma-1.png",
+        "HW2/Gradient magnititude image.png",
+        "HW2/HW2.m",
+        "HW2/HW2.tex",
+        "HW2/Hysterisis edge image.png",
+        "HW2/Readme HW2.txt",
+        "HW2/Smoothed image.png",
+        "HW2/circles1.gif",
+        "HW2/hysteresis.png",
+        "HW2/input_1_example.jpg",
+        "HW2/magnitude-filter.png",
+        "HW2/magnitude.png",
+        "HW2/nms_mag.png",
+        "HW2/non-maximum suppression.png",
+        "HW2/original_grayscale_image.jpg",
+        "HW2/part1.png",
+        "HW2/part3.png",
+        "HW2/x-filter.png",
+        "HW2/x.png",
+        "HW2/y-filter.png",
+        "HW2/y.png",
+        "HW3/Dectected circle.png",
+        "HW3/HW3.m",
+        "HW3/HW3.tex",
+        "HW3/Readme HW3.txt",
+        "HW3/check_circles.py",
+        "HW3/circles.gif",
+        "HW3/line of part 3.png",
+        "HW3/part2.png",
+        "HW3/part3.png",
+        "HW3/part4.png",
+        "HW3/part5.png",
+        "HW3/part6.png",
+        "HW3/testMajorCircles.m",
+        "HW4/HW4.m",
+        "HW4/HW4.tex",
+        "HW4/ReadMe HW4.txt",
+        "HW4/check_archive.py",
+        "HW4/computeEnergy.m",
+        "HW4/energy.png",
+        "HW4/image1 350 300.png",
+        "HW4/image1 550 350.png",
+        "HW4/image2 350 300.png",
+        "HW4/image2 550 350.png",
+        "HW4/input_1.png",
+        "HW4/input_2.png",
+        "HW4/masks.png",
+        "HW4/optimalSeam.m",
+        "HW4/removeSeam.m",
+        "HW4/resizeSamples.m",
+        "HW4/seam.png",
+        "HW4/seamCarvingVideo.m",
+        "HW4/testHW4.m",
+        "HW5/CarData/Evaluator.java",
+        "HW5/CarData/Evaluator_Scale.java",
+        "HW5/CarData/README.txt",
+        "HW5/CarData/grayscale_histograms.mat",
+        "HW5/CarData/trueLocations.txt",
+        "HW5/CarData/trueLocations_Scale.txt",
+        "HW5/Gists.png",
+        "HW5/Grayscale Histogram.png",
+        "HW5/HW5.m",
+        "HW5/HW5.tex",
+        "HW5/HW5ReadMe.txt",
+        "HW5/check_inputs.py",
+        "HW5/evaluate_scenes.py",
+        "HW5/feature_vectors.mat",
+        "HW5/labels.mat",
+        "HW5/new graph.png",
+        "HW5/theory.m",
+        "Hough-results/auto-page1.png",
+        "Hough-results/auto-page2.png",
+        "Hough-results/corners1.csv",
+        "Hough-results/corners2.csv",
+        "MATLAB-results/Gradient.png",
+        "MATLAB-results/Grayscale.png",
+        "MATLAB-results/page1.png",
+        "MATLAB-results/page2.png",
+        "MATLAB-results/verification.txt",
+        "Octave-results/page1.png",
+        "Octave-results/page2.png",
+        "Octave-results/verification.txt",
+        "README.md",
+        "build/HW1.pdf",
+        "build/HW2.pdf",
+        "build/HW3.pdf",
+        "build/HW4.pdf",
+        "build/HW5.pdf",
+        "build/finalproject.pdf",
+        "build_reports.py",
+        "check_practice.py",
+        "run-octave",
+        "supplements/build.py",
+        "supplements/testPanels.m",
+        "supplements/worked.pdf",
+        "supplements/worked.tex",
+        "verifyCourse.m",
+        "verifyNative.m"
+      ],
+      "study": [
+        "FILES.md",
+        "HW4.m",
+        "README.md",
+        "computeEnergy.m",
+        "coursework/Final Project CV583/automatic_borders.py",
+        "coursework/Final Project CV583/check_geometry.py",
+        "coursework/Final Project CV583/finalprojectimage1.m",
+        "coursework/Final Project CV583/finalprojectimage2.m",
+        "coursework/Final Project CV583/rectifyPage.m",
+        "coursework/Guides/ASSESSMENTS.md",
+        "coursework/HW1/hw1.m",
+        "coursework/HW2/HW2.m",
+        "coursework/HW3/HW3.m",
+        "coursework/HW3/check_circles.py",
+        "coursework/HW3/testMajorCircles.m",
+        "coursework/HW4/HW4.m",
+        "coursework/HW4/check_archive.py",
+        "coursework/HW4/computeEnergy.m",
+        "coursework/HW4/optimalSeam.m",
+        "coursework/HW4/removeSeam.m",
+        "coursework/HW4/resizeSamples.m",
+        "coursework/HW4/seamCarvingVideo.m",
+        "coursework/HW4/testHW4.m",
+        "coursework/HW5/HW5.m",
+        "coursework/HW5/check_inputs.py",
+        "coursework/HW5/evaluate_scenes.py",
+        "coursework/HW5/theory.m",
+        "coursework/README.md",
+        "coursework/check_practice.py",
+        "coursework/supplements/testPanels.m",
+        "coursework/verify.py",
+        "coursework/verifyCourse.m",
+        "coursework/verifyNative.m",
+        "coursework/verifySynthetic.m",
+        "optimalSeam.m",
+        "removeSeam.m",
+        "resizeSamples.m",
+        "sampleImage.m",
+        "testHW4.m",
+        "weeks/week-00.md",
+        "weeks/week-01.md",
+        "weeks/week-02.md",
+        "weeks/week-03.md",
+        "weeks/week-04.md",
+        "weeks/week-05.md",
+        "weeks/week-06.md",
+        "weeks/week-07.md",
+        "weeks/week-08.md",
+        "weeks/week-09.md",
+        "weeks/week-10.md"
+      ],
+      "packages": [
+        "06-cs583-images.zip",
+        "06-cs583-video.zip"
+      ],
       "id": "cs583-computer-vision",
       "term": "Spring 2023",
       "code": "CS 583",
@@ -1697,94 +6092,391 @@ const catalog = {
           "question": "Write down array dimensions, color channel order, coordinate origin and numeric range before processing an image.",
           "answer": "A pixel at row r and column c has Cartesian coordinates (c,r) under a matching origin. Convert indexing conventions explicitly.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/coursework/README.md",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-00.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-00.md",
+          "related": [
+            4
+          ],
+          "packages": []
         },
         {
           "title": "HW1 intensity",
           "question": "Compare thresholding an 8-bit image at 128 with thresholding a normalized image.",
           "answer": "Use 128/255 for the same cutoff after normalization. State whether equality belongs to the foreground.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-01.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-01.md",
+          "related": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            133
+          ],
+          "packages": []
         },
         {
           "title": "HW1 color",
           "question": "Shift hue by 50 degrees in normalized HSV. Test a starting angle of 340 degrees.",
           "answer": "Add 50/360 and wrap modulo one. The resulting angle is 30 degrees. Compare saturation and value separately.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW1",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-02.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-02.md",
+          "related": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            133
+          ],
+          "packages": []
         },
         {
           "title": "HW2 smoothing",
           "question": "Apply a normalized Gaussian to a constant patch, then compute the interior Sobel response.",
           "answer": "The constant interior stays constant, so its gradient should vanish. Border padding can introduce artificial responses at the edges.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-03.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-03.md",
+          "related": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            134
+          ],
+          "packages": []
         },
         {
           "title": "HW2 edges",
           "question": "Place weak responses next to a strong edge and add a disconnected weak pixel. Run hysteresis.",
           "answer": "Connected weak responses survive. The isolated weak response should disappear. Repeat with a chain longer than one pixel.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW2",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-04.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-04.md",
+          "related": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            134
+          ],
+          "packages": []
         },
         {
           "title": "HW3 Hough voting",
           "question": "Generate a line and a circle of known geometry. Compare a detected peak with its known parameters.",
           "answer": "Compare circles by center and radius. For lines, account for the equivalence of opposite normals with opposite signed distances.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW3",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-05.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-05.md",
+          "related": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            135
+          ],
+          "packages": []
         },
         {
           "title": "HW4 dynamic programming",
           "question": "For the energy rows [5,1,6], [1,9,2], [9,2,7], [6,8,1], find the cheapest connected vertical path.",
           "answer": "One-based columns 2,1,2,3 give cost 5. Confirm by enumerating all legal paths on the tiny array.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-06.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-06.md",
+          "related": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            136
+          ],
+          "packages": [
+            "06-cs583-video.zip"
+          ]
         },
         {
           "title": "HW4 video",
           "question": "Remove one seam per iteration and emit a frame before each removal. Stop at one remaining column.",
           "answer": "A 1,600-column input produces 1,599 frames. A 926-column input produces 925. Pad the display frame independently of the working image.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW4",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-07.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-07.md",
+          "related": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            136
+          ],
+          "packages": [
+            "06-cs583-video.zip"
+          ]
         },
         {
           "title": "HW5 classification",
           "question": "Compare grayscale and gradient histograms using the same training and validation image lists.",
           "answer": "The local car checks yielded 65.43% and 92.86% respectively. Keep these historical measurements distinct from results on generated samples.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-08.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-08.md",
+          "related": [
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            137
+          ],
+          "packages": [
+            "06-cs583-images.zip"
+          ]
         },
         {
           "title": "HW5 clustering",
           "question": "Test a graph partition after reversing the sign of the splitting eigenvector.",
           "answer": "Cluster names can swap without changing membership. Compare pairs assigned together rather than the literal numeric labels.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/HW5",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-09.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-09.md",
+          "related": [
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            137
+          ],
+          "packages": [
+            "06-cs583-images.zip"
+          ]
         },
         {
           "title": "Final project",
           "question": "Order four page corners, rectify to a rectangle and map the output back to the source. Compare two border detectors.",
           "answer": "Small projection error verifies the geometry. It does not prove that the chosen corners correspond to the physical page. Inspect both the outline and the rectified result.",
           "resource": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/Final%20Project%20CV583",
-          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-10.md"
+          "page": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/weeks/week-10.md",
+          "related": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            138
+          ],
+          "packages": []
         }
       ],
       "tests": [
         {
           "label": "Midterm",
           "title": "Detection practice",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/coursework/Guides/ASSESSMENTS.md"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/blob/main/06-spring-2023/cs583-computer-vision/coursework/Guides/ASSESSMENTS.md",
+          "related": [
+            26
+          ],
+          "packages": []
         },
         {
           "label": "Final",
           "title": "Final project. No separate written exam located",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/Final%20Project%20CV583"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/Final%20Project%20CV583",
+          "related": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            138
+          ],
+          "packages": []
         },
         {
           "label": "Project",
           "title": "Two-page rectification and border-selection experiments",
-          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/Final%20Project%20CV583"
+          "url": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision/coursework/Final%20Project%20CV583",
+          "related": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            138
+          ],
+          "packages": []
         }
       ],
       "guide": "https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics/tree/main/06-spring-2023/cs583-computer-vision",
@@ -1841,5 +6533,25 @@ const catalog = {
       "count": "5",
       "title": "Seam removal and MATLAB and Octave output"
     }
+  ],
+  "shared": [
+    "archive/COMPARISON.md",
+    "archive/DOWNLOADS.md",
+    "archive/Fall 2021/ORIGINALS.md",
+    "archive/Fall 2021/README.md",
+    "archive/Fall 2021/verify.py",
+    "archive/LOCAL-CHECKS.md",
+    "archive/README.md",
+    "archive/SHA256SUMS",
+    "archive/Spring 2022/README.md",
+    "archive/Spring 2023/README.md",
+    "archive/Summer 2022/README.md",
+    "archive/Tools/check_notebooks.py",
+    "archive/Tools/check_quarters.py",
+    "archive/Tools/render_course_figures.py",
+    "archive/Tools/requirements-coursework.txt",
+    "archive/Winter 2022/README.md",
+    "archive/Winter 2023/README.md",
+    "archive/run-coursework"
   ]
 };
