@@ -312,6 +312,7 @@ progopen(Chan *c, int omode)
 		if(ctl->q == nil) {
 			free(ctl);
 			error(Enomem);
+			return nil;
 		}
 		ctl->bpts = nil;
 		ctl->ref = 1;

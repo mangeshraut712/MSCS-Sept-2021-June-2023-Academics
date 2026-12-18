@@ -4,6 +4,7 @@ import re
 import subprocess
 import tempfile
 from xml.etree import ElementTree as ET
+from urllib.parse import urlsplit
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parent
@@ -47,7 +48,8 @@ for path in sorted(materials):
                 assert [int(w) for w in re.findall(r' · (\d+)% \|', guide)] == weights
             if path.name == 'Dataset.docx':
                 assert all('Part ' + part in text for part in 'ABCD')
-                assert 'data.cdc.gov' in text
+                links = re.findall(r'https://[^\s/]+', text)
+                assert any(urlsplit(link).hostname == 'data.cdc.gov' for link in links)
             if path.name.startswith('Reflective'):
                 assert 'Spring 2022' in text and text.count('ANS:') == 3
             pages = ET.fromstring(z.read('docProps/app.xml')).findtext('{*}Pages')

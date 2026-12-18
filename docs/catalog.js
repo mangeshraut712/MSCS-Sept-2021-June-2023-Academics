@@ -12560,8 +12560,8 @@ const catalog = {
       "size": 17164
     },
     "archive/README.md": {
-      "key": "1b52d220f1bea5a58a538b7e897036a7c8ccd18f01ac11ec27ba67385a2c1b6f",
-      "size": 8934
+      "key": "c261390c8489a9649af7cd335c75e8b8208c46ba4ce3d0ad22b54a3292b1ea7c",
+      "size": 8921
     },
     "archive/SHA256SUMS": {
       "key": "1130b3a5295edad4eaa0e53377c95fbddc3628d6b7bf0eb47d2949091b9abbb5",
@@ -13429,8 +13429,8 @@ const catalog = {
       "size": 2457
     },
     "archive/Spring 2022/INFO 648/verify.py": {
-      "key": "75aa9e47b91e76fd11ecd94195022759e83c9dae66c3be37034118ef3f57e6f5",
-      "size": 5015
+      "key": "b10216bf02e28e87d398d0cd1d438bd7ba4e7459f692302e0c91901cb325f2a5",
+      "size": 5152
     },
     "archive/Spring 2022/README.md": {
       "key": "49b136514579271c9cd8fa51404e3e64c016313516e164c846347c12ecd2fb68",
@@ -15778,8 +15778,8 @@ const catalog = {
       "size": 2031
     },
     "archive/Winter 2023/CS530/a0/run.py": {
-      "key": "21392f7289f770147b6834458bf49ab34d9435276c1a45705229bebf31d77b8b",
-      "size": 262
+      "key": "c783c8d51118f4d1d0059cb24e7c7b06fdf8113a61b6e73d973310719fdd6dcd",
+      "size": 263
     },
     "archive/Winter 2023/CS530/a0/static/img/goat1-sm.jpg": {
       "key": "f8e65a01b88d18c5af916b24bb0a03344907037ab52ebea2a1014791b5b78de9",
@@ -15830,8 +15830,8 @@ const catalog = {
       "size": 2705
     },
     "archive/Winter 2023/CS530/a1/run.py": {
-      "key": "4d88cf82b769c952f1ee47e327c53ca592e24c421f38e5914c24cd7eacc4b063",
-      "size": 3197
+      "key": "945de53cbfa51872232090168144e2259490a117c189881b01fb5801b56fde76",
+      "size": 3198
     },
     "archive/Winter 2023/CS530/a1/static/css/base.css": {
       "key": "e090e5464965f4a91f5dd6e9ac79d21016449f1db1d4eecb3ffc705d0da93d8a",
@@ -15978,8 +15978,8 @@ const catalog = {
       "size": 447
     },
     "archive/Winter 2023/CS530/a2/run.py": {
-      "key": "6893f6111d0425e09bb6b6cfcee295064f8334244a0db5f13e2ebe216ab2c0d7",
-      "size": 2046
+      "key": "ef8412438731c9f4671a33a75cdba43e2b155e3c3358e9ceefdb24849cf213eb",
+      "size": 2047
     },
     "archive/Winter 2023/CS530/a2/static/css/base.css": {
       "key": "bf9a5a0bf094af64eb5a3fda5fa24cdbab4ffecbda2a89b68c2f5d0d8506669b",
@@ -16122,8 +16122,8 @@ const catalog = {
       "size": 223018
     },
     "archive/Winter 2023/CS543/A2/devprog.c": {
-      "key": "e72cbb9902c2a2071ec182734230489b40f27e9c7318b043ad514ca89fbfb737",
-      "size": 26706
+      "key": "5bbcc3790deab99d263ba0a0d65786334e7007140ef0f53e25e7a14a01b27160",
+      "size": 26721
     },
     "archive/Winter 2023/CS543/A2/dis.c": {
       "key": "5ce31df95c7cc2ddcdde061e8da8ed33125d7bf48d259a6602abd137bffe401b",
@@ -16206,7 +16206,7 @@ const catalog = {
       "size": 1167
     },
     "archive/Winter 2023/CS543/integration/course.sha256": {
-      "key": "03d4d37a5a879f6c46fe73f2281ff92b978e19741fabc192643bbbcbe6245c9c",
+      "key": "c7b7fee3dc9c87486bd9ede503d7f1edb440aa0ec181f4c5c348620a511ab140",
       "size": 1743
     },
     "archive/Winter 2023/CS543/integration/debian.sha256": {

@@ -232,8 +232,9 @@ function chromeUI(c) {
  <button data-go="-1" aria-label="Back" ${cursor === 0 ? "disabled" : ""}>${icon("left", 18)}</button>
  <button data-go="1" aria-label="Forward" ${cursor === visits.length - 1 ? "disabled" : ""}>${icon("right", 18)}</button></div>
  <div class="crumb"><a href="#courses">Library</a>${icon("right", 13)}<a href="${c ? "#quarter/" + termId(c.term) : location.hash === "#saved" ? "#saved" : page === "downloads" ? "#downloads" : term === "All quarters" ? "#courses" : "#quarter/" + termId(term)}">${scope}</a>${c ? icon("right", 13) + esc(c.code) : ""}</div>
- <div class="toolbar">${!c && page !== "downloads" ? switcher() : ""}<label class="search global">${icon("search", 17)}<input type="search" placeholder="Search courses" aria-label="Search courses or topics" value="${esc(query)}"><kbd>⌘ K</kbd></label></div>`;
+ <div class="toolbar">${!c && page !== "downloads" ? switcher() : ""}<label class="search global">${icon("search", 17)}<input type="search" placeholder="Search courses" aria-label="Search courses or topics"><kbd>⌘ K</kbd></label></div>`;
   const search = document.querySelector("#bar input");
+  search.value = query;
   search.oninput = () => {
     query = search.value;
     if (c || page === "downloads") {
