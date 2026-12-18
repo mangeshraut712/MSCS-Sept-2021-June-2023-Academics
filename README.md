@@ -185,3 +185,5 @@ This is a personal learning resource. Drexel University does not maintain this r
 See the [reuse guide](REUSE.md) for the scope of the MIT license, third-party materials and attribution. If you are taking a related course, follow its collaboration rules and write your own solutions.
 
 My code and notes are free to use, adapt and share under the [MIT License](LICENSE). Contributions are welcome. See [how to contribute](CONTRIBUTING.md).
+
+[Repository guide](REPOSITORY_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
