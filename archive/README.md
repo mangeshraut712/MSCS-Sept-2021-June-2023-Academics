@@ -69,6 +69,6 @@ For the revised notebooks, open the [Winter data science guide](Winter%202022/DS
 
 ## Archive information
 
-Maintained by [Mangesh Raut](https://github.com/mangeshraut712) · [Repository](https://github.com/mangeshraut712/Drexel-University-MSCS-Academics-Quarter-System)
+Maintained by [Mangesh Raut](https://github.com/mangeshraut712) · [Repository](https://github.com/mangeshraut712/MSCS-Sept-2021-June-2023-Academics)
 
 There is no root license for general redistribution. Keep personal work, datasets and third-party course materials private.
